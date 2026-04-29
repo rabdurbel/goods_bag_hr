@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_hr_contract_form_inherit_salary_increment" model="ir.ui.view">
+    <field name="name">hr.contract.form.inherit.salary.increment</field>
+    <field name="model">hr.contract</field>
+    <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+    <field name="arch" type="xml">
+        <!-- Add the new page after the Salary Information page -->
+        <xpath expr="//page[@name='information']" position="after">
+            <page string="Increment History" name="salary_increment_history">
+                <field name="salary_increment_ids" context="{'default_contract_id': id}">
+                    <tree string="Salary Increments" editable="false">
+                        <field name="increment_date" string="Increment Date" readonly="1"/>
+                        <field name="effective_date" string="Effective Date" readonly="1"/>
+                        <field name="applied_date" string="Applied Date" readonly="1"/>
+                        <field name="previous_salary" readonly="1"/>
+                        <field name="increment_amount" string="Increment" readonly="1"/>
+                        <field name="salary" readonly="1"/>
+                        <field name="state" readonly="1"/>
+                    </tree>
+                </field>
+            </page>
+        </xpath>
+    </field>
+</record>
+</odoo>

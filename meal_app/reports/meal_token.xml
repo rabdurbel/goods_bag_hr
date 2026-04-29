@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="meal_token_format" model="report.paperformat">
+        <field name="name">Meal Token</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">1</field>
+    </record>
+    <report
+            id="action_meal_token_report"
+            model="guest.meal.wizard"
+            string="Meal Token Report"
+            report_type="qweb-pdf"
+            name="meal_app.report_meal_token"
+            file="meal_app.report_meal_token"
+            print_report_name="'Meal_Token_Report_' + object.meal_date.strftime('%Y%m%d')"
+            attachment_use="False"
+            paperformat="meal_token_format"
+    />
+
+    <template id="report_meal_token">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <style>
+                    .token-box {
+                    width: 100%;
+                    height: 50mm;
+                    border: 1px solid #000;
+                    padding: 5px;
+                    text-align: center;
+                    box-sizing: border-box;
+                    font-size: 10px;
+                    }
+                    .company-name {
+                    font-size: 12px;
+                    font-weight: bold;
+                    margin-bottom: 3px;
+                    }
+                    .token-title {
+                    font-size: 11px;
+                    font-weight: bold;
+                    margin: 3px 0;
+                    }
+                    .divider {
+                    border-top: 1px solid #000;
+                    margin: 3px 0;
+                    }
+                    .token-details {
+                    text-align: center;
+                    margin-left: 10px;
+                    margin-bottom: 3px;
+                    font-size: 9px;
+                    }
+                    .token-footer {
+                    margin-top: 5px;
+                    font-size: 9px;
+                    font-weight: bold;
+                    }
+                    .token-emoji {
+                    font-size: 12px;
+                    }
+                </style>
+
+                <div class="token-container">
+                    <t t-set="tokens" t-value="tokens or []"/>
+                    <t t-if="tokens">
+                        <table style="width:100%; border-collapse: collapse;">
+                            <t t-foreach="range(0, len(tokens), 4)" t-as="i">
+                                <tr>
+                                    <!-- First token -->
+                                    <td style="width:25%; vertical-align: top; padding:5px;">
+                                        <t t-if="i &lt; len(tokens)">
+                                            <div class="token-box">
+                                                <div class="company-name">
+                                                    <t t-esc="tokens[i].get('company_name', '')"/>
+                                                </div>
+                                                <div class="divider"/>
+                                                <div class="token-title">LUNCH TOKEN</div>
+                                                <div class="divider"/>
+                                                <div>Guest</div>
+                                                <div class="divider"/>
+                                                <div class="token-details">
+                                                    <div>Date:
+                                                        <t t-esc="tokens[i].get('date_str', '')"/>
+                                                    </div>
+                                                    <div>Time:
+                                                        <t t-esc="tokens[i].get('time_str', '')"/>
+                                                    </div>
+                                                    <div>Token No:
+                                                        <t t-esc="tokens[i].get('token_number', '')"/>
+                                                    </div>
+                                                </div>
+                                                <div class="divider"/>
+                                                <div class="token-footer">Thank You!</div>
+                                                <div class="token-emoji">🍽️ LUNCH TOKEN 🍽️</div>
+                                            </div>
+                                        </t>
+                                    </td>
+
+                                    <!-- Second token -->
+                                    <td style="width:25%; vertical-align: top; padding:5px;">
+                                        <t t-if="i+1 &lt; len(tokens)">
+                                            <div class="token-box">
+                                                <div class="company-name">
+                                                    <t t-esc="tokens[i+1].get('company_name', '')"/>
+                                                </div>
+                                                <div class="divider"/>
+                                                <div class="token-title">LUNCH TOKEN</div>
+                                                <div class="divider"/>
+                                                <div>Guest</div>
+                                                <div class="divider"/>
+                                                <div class="token-details">
+                                                    <div>Date:
+                                                        <t t-esc="tokens[i+1].get('date_str', '')"/>
+                                                    </div>
+                                                    <div>Time:
+                                                        <t t-esc="tokens[i+1].get('time_str', '')"/>
+                                                    </div>
+                                                    <div>Token No:
+                                                        <t t-esc="tokens[i+1].get('token_number', '')"/>
+                                                    </div>
+                                                </div>
+                                                <div class="divider"/>
+                                                <div class="token-footer">Thank You!</div>
+                                                <div class="token-emoji">🍽️ LUNCH TOKEN 🍽️</div>
+                                            </div>
+                                        </t>
+                                    </td>
+
+                                    <!-- Third token -->
+                                    <td style="width:25%; vertical-align: top; padding:5px;">
+                                        <t t-if="i+2 &lt; len(tokens)">
+                                            <div class="token-box">
+                                                <div class="company-name">
+                                                    <t t-esc="tokens[i+2].get('company_name', '')"/>
+                                                </div>
+                                                <div class="divider"/>
+                                                <div class="token-title">LUNCH TOKEN</div>
+                                                <div class="divider"/>
+                                                <div>Guest</div>
+                                                <div class="divider"/>
+                                                <div class="token-details">
+                                                    <div>Date:
+                                                        <t t-esc="tokens[i+2].get('date_str', '')"/>
+                                                    </div>
+                                                    <div>Time:
+                                                        <t t-esc="tokens[i+2].get('time_str', '')"/>
+                                                    </div>
+                                                    <div>Token No:
+                                                        <t t-esc="tokens[i+2].get('token_number', '')"/>
+                                                    </div>
+                                                </div>
+                                                <div class="divider"/>
+                                                <div class="token-footer">Thank You!</div>
+                                                <div class="token-emoji">🍽️ LUNCH TOKEN 🍽️</div>
+                                            </div>
+                                        </t>
+                                    </td>
+
+                                    <!-- Fourth token -->
+                                    <td style="width:25%; vertical-align: top; padding:5px;">
+                                        <t t-if="i+3 &lt; len(tokens)">
+                                            <div class="token-box">
+                                                <div class="company-name">
+                                                    <t t-esc="tokens[i+3].get('company_name', '')"/>
+                                                </div>
+                                                <div class="divider"/>
+                                                <div class="token-title">LUNCH TOKEN</div>
+                                                <div class="divider"/>
+                                                <div>Guest</div>
+                                                <div class="divider"/>
+                                                <div class="token-details">
+                                                    <div>Date:
+                                                        <t t-esc="tokens[i+3].get('date_str', '')"/>
+                                                    </div>
+                                                    <div>Time:
+                                                        <t t-esc="tokens[i+3].get('time_str', '')"/>
+                                                    </div>
+                                                    <div>Token No:
+                                                        <t t-esc="tokens[i+3].get('token_number', '')"/>
+                                                    </div>
+                                                </div>
+                                                <div class="divider"/>
+                                                <div class="token-footer">Thank You!</div>
+                                                <div class="token-emoji">🍽️ LUNCH TOKEN 🍽️</div>
+                                            </div>
+                                        </t>
+                                    </td>
+                                </tr>
+
+                                <!-- Page break after 5 rows (20 tokens) -->
+                                <t t-if="(i + 4) % 20 == 0">
+                                    <tr style="page-break-after: always;"></tr>
+                                </t>
+                            </t>
+                        </table>
+                    </t>
+                    <t t-else="">
+                        <p style="text-align: center; font-size: 16px; color: red;">
+                            No tokens available to display.
+                        </p>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!--    <template id="report_meal_token">-->
+    <!--        <t t-call="web.html_container">-->
+    <!--            <t t-call="web.internal_layout">-->
+    <!--                <style>-->
+    <!--                    .token-container {-->
+    <!--                    width: 100%;-->
+    <!--                    margin: 0 auto;-->
+    <!--                    font-family: Arial, sans-serif;-->
+    <!--                    }-->
+    <!--                    .token-row {-->
+    <!--                    width: 100%;-->
+    <!--                    display: flex;-->
+    <!--                    flex-wrap: wrap;-->
+    <!--                    margin-bottom: 5px;-->
+    <!--                    page-break-inside: avoid;-->
+    <!--                    }-->
+    <!--                    .token-box {-->
+    <!--                    width: 23%; /* 4 boxes in a row with some margin */-->
+    <!--                    height: 50mm; /* Reduced height */-->
+    <!--                    border: 1px solid #000;-->
+    <!--                    margin: 5px;-->
+    <!--                    padding: 5px;-->
+    <!--                    text-align: center;-->
+    <!--                    box-sizing: border-box;-->
+    <!--                    font-size: 10px; /* Smaller font size */-->
+    <!--                    }-->
+    <!--                    .company-name {-->
+    <!--                    font-size: 12px;-->
+    <!--                    font-weight: bold;-->
+    <!--                    margin-bottom: 3px;-->
+    <!--                    }-->
+    <!--                    .token-title {-->
+    <!--                    font-size: 11px;-->
+    <!--                    font-weight: bold;-->
+    <!--                    margin: 3px 0;-->
+    <!--                    }-->
+    <!--                    .divider {-->
+    <!--                    border-top: 1px solid #000;-->
+    <!--                    margin: 3px 0;-->
+    <!--                    }-->
+    <!--                    .token-details {-->
+    <!--                    text-align: center;-->
+    <!--                    margin-left: 10px;-->
+    <!--                    margin-bottom: 3px;-->
+    <!--                    font-size: 9px;-->
+    <!--                    }-->
+    <!--                    .token-footer {-->
+    <!--                    margin-top: 5px;-->
+    <!--                    font-size: 9px;-->
+    <!--                    font-weight: bold;-->
+    <!--                    }-->
+    <!--                    .token-emoji {-->
+    <!--                    font-size: 12px;-->
+    <!--                    }-->
+    <!--                </style>-->
+
+    <!--                <div class="token-container">-->
+    <!--                    <t t-set="tokens" t-value="tokens or []"/>-->
+    <!--                    <t t-if="tokens">-->
+    <!--                        <t t-foreach="range(0, len(tokens), 4)" t-as="i">-->
+    <!--                            <div class="token-row">-->
+    <!--                                &lt;!&ndash; First token in row &ndash;&gt;-->
+    <!--                                <div class="token-box">-->
+    <!--                                    <div class="company-name">-->
+    <!--                                        <t t-esc="tokens[i].get('company_name', '')"/>-->
+    <!--                                    </div>-->
+    <!--                                    <div class="divider"/>-->
+    <!--                                    <div class="token-title">LUNCH TOKEN</div>-->
+    <!--                                    <div class="divider"/>-->
+    <!--                                    <div>Guest</div>-->
+    <!--                                    <div class="divider"/>-->
+    <!--                                    <div class="token-details">-->
+    <!--                                        <div>Date:-->
+    <!--                                            <t t-esc="tokens[i].get('date_str', '')"/>-->
+    <!--                                        </div>-->
+    <!--                                        <div>Time:-->
+    <!--                                            <t t-esc="tokens[i].get('time_str', '')"/>-->
+    <!--                                        </div>-->
+    <!--                                        <div>Token No:-->
+    <!--                                            <t t-esc="tokens[i].get('token_number', '')"/>-->
+    <!--                                        </div>-->
+    <!--                                    </div>-->
+    <!--                                    <div class="divider"/>-->
+    <!--                                    <div class="token-footer">Thank You!</div>-->
+    <!--                                    <div class="token-emoji">🍽️ LUNCH TOKEN 🍽️</div>-->
+    <!--                                </div>-->
+
+    <!--                                &lt;!&ndash; Second token in row if exists &ndash;&gt;-->
+    <!--                                <t t-if="i + 1 &lt; len(tokens)">-->
+    <!--                                    <div class="token-box">-->
+    <!--                                        <div class="company-name">-->
+    <!--                                            <t t-esc="tokens[i + 1].get('company_name', '')"/>-->
+    <!--                                        </div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-title">LUNCH TOKEN</div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div>Guest</div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-details">-->
+    <!--                                            <div>Date:-->
+    <!--                                                <t t-esc="tokens[i + 1].get('date_str', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                            <div>Time:-->
+    <!--                                                <t t-esc="tokens[i + 1].get('time_str', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                            <div>Token No:-->
+    <!--                                                <t t-esc="tokens[i + 1].get('token_number', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                        </div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-footer">Thank You!</div>-->
+    <!--                                        <div class="token-emoji">🍽️ LUNCH TOKEN 🍽️</div>-->
+    <!--                                    </div>-->
+    <!--                                </t>-->
+
+    <!--                                &lt;!&ndash; Third token in row if exists &ndash;&gt;-->
+    <!--                                <t t-if="i + 2 &lt; len(tokens)">-->
+    <!--                                    <div class="token-box">-->
+    <!--                                        <div class="company-name">-->
+    <!--                                            <t t-esc="tokens[i + 2].get('company_name', '')"/>-->
+    <!--                                        </div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-title">LUNCH TOKEN</div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div>Guest</div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-details">-->
+    <!--                                            <div>Date:-->
+    <!--                                                <t t-esc="tokens[i + 2].get('date_str', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                            <div>Time:-->
+    <!--                                                <t t-esc="tokens[i + 2].get('time_str', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                            <div>Token No:-->
+    <!--                                                <t t-esc="tokens[i + 2].get('token_number', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                        </div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-footer">Thank You!</div>-->
+    <!--                                        <div class="token-emoji">🍽️ LUNCH TOKEN 🍽️</div>-->
+    <!--                                    </div>-->
+    <!--                                </t>-->
+
+    <!--                                &lt;!&ndash; Fourth token in row if exists &ndash;&gt;-->
+    <!--                                <t t-if="i + 3 &lt; len(tokens)">-->
+    <!--                                    <div class="token-box">-->
+    <!--                                        <div class="company-name">-->
+    <!--                                            <t t-esc="tokens[i + 3].get('company_name', '')"/>-->
+    <!--                                        </div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-title">LUNCH TOKEN</div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div>Guest</div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-details">-->
+    <!--                                            <div>Date:-->
+    <!--                                                <t t-esc="tokens[i + 3].get('date_str', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                            <div>Time:-->
+    <!--                                                <t t-esc="tokens[i + 3].get('time_str', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                            <div>Token No:-->
+    <!--                                                <t t-esc="tokens[i + 3].get('token_number', '')"/>-->
+    <!--                                            </div>-->
+    <!--                                        </div>-->
+    <!--                                        <div class="divider"/>-->
+    <!--                                        <div class="token-footer">Thank You!</div>-->
+    <!--                                        <div class="token-emoji">🍽️ LUNCH TOKEN 🍽️</div>-->
+    <!--                                    </div>-->
+    <!--                                </t>-->
+    <!--                            </div>-->
+
+    <!--                            &lt;!&ndash; Page break after every 20 tokens (5 rows) &ndash;&gt;-->
+    <!--                            <t t-if="(i + 4) % 24 == 0">-->
+    <!--                                <div style="page-break-after: always;"/>-->
+    <!--                            </t>-->
+    <!--                        </t>-->
+    <!--                    </t>-->
+    <!--                    <t t-else="">-->
+    <!--                        <p style="text-align: center; font-size: 16px; color: red;">-->
+    <!--                            No tokens available to display.-->
+    <!--                        </p>-->
+    <!--                    </t>-->
+    <!--                </div>-->
+    <!--            </t>-->
+    <!--        </t>-->
+    <!--    </template>-->
+</odoo>

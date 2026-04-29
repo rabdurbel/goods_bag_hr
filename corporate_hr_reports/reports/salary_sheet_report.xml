@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_template_salary_top_sheet">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="company-info text-center" style="line-height: 1;">
+                                <p>
+                                    <b>
+                                        <t t-esc="company_data['company_name']"/>
+                                    </b>
+                                </p>
+                                <p><t t-esc="company_data['company_street']"/>,<t
+                                        t-esc="company_data['company_street2']"/>,<t
+                                        t-esc="company_data['company_city']"/>,
+                                    <t t-esc="company_data['company_country']"/>
+                                </p>
+                                <p>
+
+                                    <b>Salary for the month of:</b>
+                                    <t t-esc="company_data['date_from']"/>
+                                </p>
+                            </div>
+                            <style>
+                                .table-bordered {
+                                border: 1px solid black; /* Set the border for the table */
+                                border-collapse: collapse; /* Ensure borders don't double up */
+                                }
+
+                                .table-bordered th,
+                                .table-bordered td {
+                                border: 1px solid black; /* Set the border for table cells */
+                                }
+                            </style>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>SL</th>
+                                        <th>Particulars</th>
+                                        <th>No of Human Resources</th>
+                                        <th>Gross Salary</th>
+                                        <th>Absent/Late Dedct</th>
+                                        <th>Attendance Salary</th>
+                                        <th>Inc Arrear</th>
+                                        <th>Arrear / Others</th>
+                                        <th>Other Allowance</th>
+                                        <th>Total Salary</th>
+                                        <th>Advance/Shortage Deducte</th>
+                                        <th>TDS</th>
+                                        <th>Lunch Contr.</th>
+                                        <th>Net pay</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="counter" t-value="1"/>
+                                    <t t-foreach="department_total" t-as="department_name">
+                                        <tr>
+                                            <td>
+                                                <t t-esc="counter"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_name"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="len(department_total[department_name]['records'])"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['gross_salary']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['absent_late_deduct']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['attendance_salary']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['increment_arrear']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['ot']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['allowance']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['salary_pay']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['advance']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['tds']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['lunch_contribution']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="department_total[department_name]['subtotal']['consolidated']"/>
+                                            </td>
+                                        </tr>
+                                        <t t-set="counter" t-value="counter + 1"/>
+                                    </t>
+                                    <tr>
+                                        <td colspan="2">
+                                            <b>Sub Total</b>
+                                        </td>
+                                        <td>
+                                            <t t-set="total_resources"
+                                               t-value="sum(len(department_total[department_name]['records']) for department_name in department_total)"/>
+                                            <t t-esc="total_resources"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['gross_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['absent_late_deduct']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['attendance_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['increment_arrear']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['ot']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['allowance']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['salary_pay']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['advance']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['tds']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['lunch_contribution']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['consolidated']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <b>Less Held Up</b>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['held_up_qty']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['gross_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['absent_late_deduct']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['attendance_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['increment_arrear']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['ot']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['allowance']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['salary_pay']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['advance']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['tds']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['lunch_contribution']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="held_up_data['sum_held_up_salary']['consolidated']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <b>Grand Total</b>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_resources - held_up_data['held_up_qty']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['gross_salary'] - held_up_data['sum_held_up_salary']['gross_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['absent_late_deduct'] - held_up_data['sum_held_up_salary']['absent_late_deduct']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['attendance_salary'] - held_up_data['sum_held_up_salary']['attendance_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['increment_arrear'] - held_up_data['sum_held_up_salary']['increment_arrear']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['ot'] - held_up_data['sum_held_up_salary']['ot']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['allowance'] - held_up_data['sum_held_up_salary']['allowance']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['salary_pay'] - held_up_data['sum_held_up_salary']['salary_pay']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['advance'] - held_up_data['sum_held_up_salary']['advance']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['tds'] - held_up_data['sum_held_up_salary']['tds']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['lunch_contribution'] - held_up_data['sum_held_up_salary']['lunch_contribution']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="total_subtotal['consolidated'] - held_up_data['sum_held_up_salary']['consolidated']"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row" style="height:400px; padding-bottom: 30px !important;">
+                        <div class="col-xs-12">
+                            <div class="footer" style="padding-top: 5px;">
+                                <div class="row"
+                                     style="height:400px; padding-bottom: 30px !important; padding-left:50px">
+                                    <div class="col-2">
+                                        <t t-set="employee" t-value="env['hr.employee'].browse(116)"/>
+                                        <t t-if="employee.signature">
+                                            <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                                 alt="Signature" style="width: 80px; height: 15px;"/>
+                                        </t>
+                                        <t t-if="not employee.signature">
+                                            <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['confirm_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            <t t-esc="employee.name"/>
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                        Prepared by
+                                        </div>
+                                    </div>
+                                    <div class="col-3">
+                                        <t t-set="employee" t-value="env['hr.employee'].browse(97)"/>
+                                        <t t-if="employee.signature">
+                                            <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                                 alt="Signature" style="width: 50px; height: 30px;"/>
+                                        </t>
+                                        <t t-if="not employee.signature">
+                                            <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['accounts_approved_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            <t t-esc="employee.name"/>
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            Checked BY(F/A)
+                                        </div>
+                                    </div>
+                                    <div class="col-2">
+                                        <t t-set="employee" t-value="env['hr.employee'].browse(110)"/>
+                                        <t t-if="employee.signature">
+                                            <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                                 alt="Signature" style="width: 50px; height: 30px;"/>
+                                        </t>
+                                        <t t-if="not employee.signature">
+                                            <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['hr_approved_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            <t t-esc="employee.name"/>
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            AGM(HR)
+                                        </div>
+                                    </div>
+                                    <div class="col-2">
+                                        <t t-set="employee" t-value="env['hr.employee'].browse(94)"/>
+                                        <t t-if="employee.signature">
+                                            <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                                 alt="Signature" style="width: 50px; height: 30px;"/>
+                                        </t>
+                                        <t t-if="not employee.signature">
+                                            <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['finance_approved_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            <t t-esc="employee.name"/>
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            AGM(F/T)
+                                        </div>
+                                    </div>
+                                    <div class="col-3">
+                                        <t t-if="company_data['signatory'] or company_data['signatory_two']">
+                                            <img t-att-src="'data:image/png;base64,' + company_data['signatory']"
+                                                 alt="Signature" style="width: 50px; height: 30px;"/>
+                                        </t>
+                                        <t t-if="company_data['signatory_two']">
+                                            <img t-att-src="'data:image/png;base64,' + company_data['signatory_two']"
+                                                 alt="Signature" style="width: 50px; height: 30px;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['management_approved_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            Asifur Rahman / Ziaur Rahman
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            <t t-esc="company_data['signatory_designation']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="report_template_salary_sheet">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page" style="padding-bottom:0px;">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="company-info text-center" style="line-height: 1;">
+                                <p>
+                                    <b>
+                                        <t t-esc="company_data['company_name']"/>
+                                    </b>
+                                </p>
+                                <p><t t-esc="company_data['company_street']"/>,<t
+                                        t-esc="company_data['company_street2']"/>,<t
+                                        t-esc="company_data['company_city']"/>,
+                                    <t t-esc="company_data['company_country']"/>
+                                </p>
+                                <p>
+                                    <b>Salary for the month of:</b>
+                                    <t t-esc="company_data['date_from']"/>
+                                </p>
+                            </div>
+                            <style>
+                                .table-bordered {
+                                border: 1px solid black; /* Set the border for the table */
+                                border-collapse: collapse; /* Ensure borders don't double up */
+                                }
+
+                                .table-bordered th,
+                                .table-bordered td {
+                                border: 1px solid black; /* Set the border for table cells */
+                                }
+                            </style>
+                            <table class="table table-bordered">
+                                <thead class="text-center">
+                                    <tr>
+                                        <th rowspan="2">SL</th>
+                                        <th rowspan="2">Name</th>
+                                        <th rowspan="2">Designation</th>
+                                        <th rowspan="2">Join Date</th>
+                                        <th rowspan="2">Payable Days</th>
+                                        <th colspan="10">Payable</th>
+                                        <th rowspan="2">Salary Pay</th>
+                                        <th colspan="4">Deduction</th>
+                                        <th rowspan="2">Net Payable</th>
+                                        <th rowspan="2">Remarks</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Basic</th>
+                                        <th>H Rent</th>
+                                        <th>Medical</th>
+                                        <th>Transport</th>
+                                        <th>Gross</th>
+                                        <th>Absent/Late</th>
+                                        <th>Attend salary</th>
+                                        <th>Inc Arrear</th>
+                                        <th>Arrear/Others</th>
+                                        <th>Allowance</th>
+                                        <th>Advance</th>
+                                        <th>TDS</th>
+                                        <th>Lunch Cont</th>
+                                        <th>Total Deduct</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="subtotal_index" t-value="0"/>
+                                    <t t-foreach="report_data" t-as="record">
+                                        <t t-if="record.get('SL') != 'Sub-Total'">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="record.get('SL', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('employee', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('designation', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('join_date', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('payable_days', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('basic_salary', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('house_rent', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('medical', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('transport', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('gross_salary', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('absent_late_deduct', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('attendance_salary', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('increment_arrear', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('ot', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('allowance', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('salary_pay', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('advance', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('tds', '')"/>
+                                                </td>
+                                                <td>
+                                                    <!--<t t-esc="record.get('lunch_contribution', '')"/>-->
+<!--                                                    <t t-esc="'{:.2f}'.format(record.get('lunch_contribution', 0))"/>-->
+                                                    <t t-esc="record.get('lunch_contribution', '0.00')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('total_deduction', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('consolidated', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('remarks', '')"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <!-- Check if the current record is a subtotal -->
+                                        <t t-if="record.get('SL') == 'Sub-Total'">
+                                            <tr style="font-weight: bold;">
+                                                <td colspan="5">Sub-Total
+                                                    <t t-esc="record.get('department', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('basic_salary', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('house_rent', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('medical', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('transport', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('gross_salary', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('absent_late_deduct', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('attendance_salary', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('increment_arrear', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('ot', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('allowance', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('salary_pay', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('advance', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('tds', '')"/>
+                                                </td>
+                                                <td>
+                                                    <!--<t t-esc="record.get('lunch_contribution', '')"/>-->
+<!--                                                    <t t-esc="'{:.2f}'.format(record.get('lunch_contribution', 0))"/>-->
+                                                    <t t-esc="record.get('lunch_contribution', '0.00')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('total_deduction', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('consolidated', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="record.get('remarks', '')"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row" style="height:400px; padding-bottom: 30px !important;">
+                        <div class="col-xs-12">
+                            <div class="footer" style="padding-top: 5px; margin-bottom:30px;">
+                                <div class="row" style="padding-bottom: 30px !important;">
+                                    <div class="col-2">
+                                        <t t-set="employee" t-value="env['hr.employee'].browse(116)"/>
+                                        <t t-if="employee.signature">
+                                            <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                                 alt="Signature"
+                                                 style="width: 80px; height: 15px; margin:0px; padding:0px;"/>
+                                        </t>
+                                        <t t-if="not employee.signature">
+                                            <span style="border-bottom: 1px solid black; display: block;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['confirm_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            <t t-esc="employee.name"/>
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            Prepared by
+                                        </div>
+                                    </div>
+                                    <div class="col-2">
+                                        <t t-set="employee" t-value="env['hr.employee'].browse(97)"/>
+                                        <t t-if="employee.signature">
+                                            <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                                 alt="Signature" style="width: 80px; height: 15px;"/>
+                                        </t>
+                                        <t t-if="not employee.signature">
+                                            <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['accounts_approved_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            <t t-esc="employee.name"/>
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            Checked BY(F/A)
+                                        </div>
+                                    </div>
+                                    <div class="col-2">
+                                        <t t-set="employee" t-value="env['hr.employee'].browse(110)"/>
+                                        <t t-if="employee.signature">
+                                            <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                                 alt="Signature" style="width: 80px; height: 15px;"/>
+                                        </t>
+                                        <t t-if="not employee.signature">
+                                            <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['hr_approved_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            <t t-esc="employee.name"/>
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            AGM(HR)
+                                        </div>
+                                    </div>
+                                    <div class="col-2">
+                                        <t t-set="employee" t-value="env['hr.employee'].browse(94)"/>
+                                        <t t-if="employee.signature">
+                                            <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                                 alt="Signature" style="width: 80px; height: 15px;"/>
+                                        </t>
+                                        <t t-if="not employee.signature">
+                                            <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['finance_approved_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            <t t-esc="employee.name"/>
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            AGM(F/T)
+                                        </div>
+                                    </div>
+                                    <div class="col-1">
+                                    </div>
+                                    <div class="col-3">
+                                        <t t-if="company_data['signatory'] or company_data['signatory_two']">
+                                            <img t-att-src="'data:image/png;base64,' + (company_data['signatory'] if company_data['signatory'] else '')"
+                                                 alt="Signature" style="width: 80px; height: 15px;"/>
+                                        </t>
+                                        <t t-if="company_data['signatory_two']">
+                                            <img t-att-src="'data:image/png;base64,' + (company_data['signatory_two'] if company_data['signatory_two'] else '')"
+                                                 alt="Signature" style="width: 80px; height: 15px;"/>
+                                        </t>
+                                        <span style="font-size: 10px;">
+                                            <t t-esc="approval_dates['management_approved_date']"/>
+                                        </span>
+                                        <div class="row" style="font-size: 10px;">
+                                            Asifur Rahman / Ziaur Rahman
+                                        </div>
+                                        <div class="row" style="font-size: 13px;">
+                                            <t t-esc="company_data['signatory_designation']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

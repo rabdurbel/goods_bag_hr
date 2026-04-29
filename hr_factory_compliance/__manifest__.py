@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Hr Factory Compliance',
+    'version': '1.0',
+    'summary': 'Compliance factory module',
+    'description': '''
+        Detailed description of the module
+    ''',
+    'category': 'HR',
+    'author': 'Dipok RAy',
+    'company': 'Bay',
+    'maintainer': 'Dipok Ray',
+    'website': 'https://www.dipokray.com',
+    'depends': ['base', 'mail', 'hr','hr_attendance','bay_hr_employee'],
+    'data': [
+        'data/sequence.xml',
+        'security/ir.model.access.csv',
+        'views/compliance_menu.xml',
+        'views/attendance_card_wizard.xml',
+        'views/hr_section_view.xml',
+        'views/hr_line_view.xml',
+        'views/hr_process_view.xml',
+        'views/hr_employee_compliance_view.xml',
+        'reports/attendance_card_pdf.xml',
+        'reports/attendance_card_template.xml',
+        # 'reports/id_card_template.xml',
+        'views/attendance_missing_wizard.xml',
+        'views/continuous_absent_report_wizard.xml',
+        'views/employee_excel_wizard_views.xml',
+        'views/daily_attendance_wizard_view.xml',
+        # 'views/id_card_wizard_view.xml',
+        # 'views/active_employee_report_wizard_view.xml',
+        'reports/employee_report_template.xml',
+
+        # 'views/hr_factory_compliance_views.xml',
+    ],
+    'license': 'LGPL-3',
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

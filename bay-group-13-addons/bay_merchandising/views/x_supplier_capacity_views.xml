@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <data>
+        <record id="supplier_capacity_view_form" model="ir.ui.view">
+            <field name="name">supplier.capacity.form</field>
+            <field name="model">supplier.capacity</field>
+            <field name="arch" type="xml">
+                <form string="Supplier Capacity Form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="description"/>
+                            </group>
+                            <group></group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="supplier_capacity_view_tree" model="ir.ui.view">
+            <field name="name">supplier.capacity.tree</field>
+            <field name="model">supplier.capacity</field>
+            <field name="arch" type="xml">
+                <tree string="Supplier Capacity tree">
+                    <field name="name"/>
+                    <field name="active"/>
+                   <!--  <field name="description"/> -->
+                </tree>
+            </field>
+        </record>
+
+        <record id="supplier_capacity_view_search" model="ir.ui.view">
+            <field name="name">supplier.capacity.search</field>
+            <field name="model">supplier.capacity</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <filter string="Active" name="active" domain="[('active','=',True)]" help="Filtered by Active Status" />
+                    <filter string="Inactive" name="inactive" domain="[('active','=',False)]" help="Filtered by Inactive Status" />
+                </search>
+            </field>
+        </record>
+
+
+        <record id="supplier_capacity_list_action" model="ir.actions.act_window">
+            <field name="name">Supplier Capacities</field>
+            <field name="res_model">supplier.capacity</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create Supplier Capacities
+                </p>
+            </field>
+        </record>
+
+
+        <menuitem id="supplier_capacity_menu" name="Capacities"
+                  parent="supplier_setting_menu" action="supplier_capacity_list_action"
+                  sequence="9"/>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="tds_certificate_wizard_form" model="ir.ui.view">
+        <field name="name">tds.certificate.wizard.form</field>
+        <field name="model">tds.certificate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="TDS-Certificate">
+                <div>
+                    <p>TDS Certificate.</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="employee" options="{'no_create': True}"/>
+                        <field name="company" options="{'no_create': True}"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="date"/>
+                        <field name="reference"/>
+                        <field name="signatory" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="TDS-Certificate" class="btn btn-primary" type="object"
+                            name="tds_certificate_generate" icon="fa-file"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="employee_tds_certificate_wizard_action" model="ir.actions.act_window">
+        <field name="name">TDS Certificate</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">tds.certificate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

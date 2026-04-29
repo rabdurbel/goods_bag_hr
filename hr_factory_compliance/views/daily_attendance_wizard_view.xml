@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_daily_attendance_wizard_form" model="ir.ui.view">
+        <field name="name">daily.attendance.wizard.form</field>
+        <field name="model">daily.attendance.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Daily Attendance Report">
+                <group>
+                    <field name="company_id"/>
+                    <field name="date"/>
+                </group>
+                <footer>
+                    <button
+                        string="Download Excel"
+                        name="action_download_excel"
+                        type="object"
+                        class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_daily_attendance_wizard" model="ir.actions.act_window">
+        <field name="name">Daily Attendance Excel</field>
+        <field name="res_model">daily.attendance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_daily_attendance_excel"
+        name="Daily Attendance Excel"
+        action="action_daily_attendance_wizard"
+    parent="menu_hr_complience_attendance_reports_root" sequence="4"/>
+</odoo>

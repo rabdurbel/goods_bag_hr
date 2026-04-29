@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="salary_comparison_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <main>
+                        <div style="text-align: right; font-size: small;">
+                            Print Date: <span><t t-esc="current_datetime"/></span>
+                        </div>
+                        <h2 style="text-align:center;">Salary Comparison Report</h2>
+                        <style>
+                                .table-bordered {
+                                border: 1px solid black; /* Set the border for the table */
+                                border-collapse: collapse; /* Ensure borders don't double up */
+                                }
+
+                                .table-bordered th,
+                                .table-bordered td {
+                                border: 1px solid black; /* Set the border for table cells */
+                                }
+                            </style>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="7" style="text-align:center;">
+                                        <t t-esc="month_one"/>
+                                    </th>
+                                    <th></th> <!-- Empty column for separation -->
+                                    <th colspan="7" style="text-align:center;">
+                                        <t t-esc="month_two"/>
+                                    </th>
+                                </tr>
+                                <!-- Second Row: Column Headers -->
+                                <tr>
+                                    <th>Sl</th>
+                                    <th>Company Name</th>
+                                    <th>No. of Human Resources</th>
+                                    <th>Gross Salary</th>
+                                    <th>Bank Salary</th>
+                                    <th>Cash Salary</th>
+                                    <th>Total</th>
+                                    <th>  </th> <!-- Empty column for separation -->
+                                    <th>Company Name</th>
+                                    <th>No. of Human Resources</th>
+                                    <th>Gross Salary</th>
+                                    <th>Bank Salary</th>
+                                    <th>Cash Salary</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="summary" t-as="data">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="data['sl']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['company_name']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_one_summary']['human_resources']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_one_summary']['gross_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_one_summary']['bank_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_one_summary']['cash_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_one_summary']['total_net_pay']"/>
+                                        </td>
+
+                                        <!-- Empty Cell for Month One to separate from Month Two -->
+                                        <td></td>
+
+                                        <td>
+                                            <t t-esc="data['company_name']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_two_summary']['human_resources']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_two_summary']['gross_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_two_summary']['bank_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_two_summary']['cash_salary']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="data['month_two_summary']['total_net_pay']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </main>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

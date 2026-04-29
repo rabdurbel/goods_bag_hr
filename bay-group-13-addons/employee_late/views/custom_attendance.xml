@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="custom_attendance_tree_view" model="ir.ui.view">
+        <field name="name">custom.attendance.tree</field>
+        <field name="model">custom.attendance</field>
+        <field name="arch" type="xml">
+            <tree string="Attendance" >
+                <field name="employee"/>
+                <field name="date_time"/>
+                <field name="emp_status"/>
+                <field name="comment"/>
+            </tree>
+        </field>
+    </record>
+    <record id="custom_attendance_form_view" model="ir.ui.view">
+        <field name="name">custom.attendance.form</field>
+        <field name="model">custom.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Attendance">
+                <header>
+                    <button name="attendance_data_get" type="object" string="atten"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee"/>
+                            <field name="date_time"/>
+                        </group>
+                        <group>
+                            <field name="emp_status"/>
+                            <field name="comment"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_attendance_action" model="ir.actions.act_window">
+        <field name="name">Custom Attendance</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">custom.attendance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+<!--    <menuitem name="Custom Attendances" id="custom_attendance_menu_id"-->
+<!--              parent="hr_attendance.menu_hr_attendance_root"-->
+<!--              sequence="17"/>-->
+<!--    <menuitem name="Custom Attendance" id="custom_attendance_id" action="employee_late.custom_attendance_action"-->
+<!--              parent="custom_attendance_menu_id"-->
+<!--              sequence="18"/>-->
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="meal_view_tree" model="ir.ui.view">
+        <field name="name">meal.tree</field>
+        <field name="model">meal.meal</field>
+        <field name="arch" type="xml">
+            <tree string="Meal" editable="bottom">
+                <field name="employee_id"/>
+                <field name="employee"/>
+                <field name="company"/>
+                <field name="meal_date_from"/>
+                <field name="meal_date_to"/>
+                <field name="meal_qty"/>
+                <field name="per_meal_cost"/>
+                <field name="meal_cost"/>
+                <field name="company_contribution"/>
+                <field name="emp_contribution"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="meal_meal_search">
+        <field name="name">meal.meal.search</field>
+        <field name="model">meal.meal</field>
+        <field name="arch" type="xml">
+            <search string="Meal Details">
+                <field name="employee" string="Employee"/>
+                <field name="meal_date_from"/>
+                <field name="company"/>
+                <separator/>
+<!--                <filter string="Approved" name="approved" domain="[('state', '=', 'm_approved')]"-->
+<!--                        help="Confirmed events"/>-->
+<!--                <separator/>-->
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="company" context="{'group_by': 'company'}"/>
+<!--                    <filter string="Department" name="department" context="{'group_by': 'department'}"/>-->
+                    <filter string="Salary Month" name="meal_date_from" domain="[]"
+                            context="{'group_by': 'meal_date_from'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="meal_action" model="ir.actions.act_window">
+        <field name="name">Meal</field>
+        <field name="res_model">meal.meal</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--Add Menu Item-->
+    <menuitem id="menu_meal" name="Meal" sequence="25"/>
+    <menuitem id="menu_meal_view" name="Meal Details" parent="meal_app.menu_meal"
+              sequence="1" action="meal_action"/>
+</odoo>

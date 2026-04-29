@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<odoo>
+    <template id="monthly_employee_attendance_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="row mt32">
+                        <div class="col-xs-12">
+                            <h2>Monthly Employee Attendance Report</h2>
+                            <p>
+                                <t t-esc="date_from"/>
+                                to
+                                <t t-esc="date_to"/>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div t-foreach="attendance_data" t-as="employee_data">
+                        <div class="row mt16">
+                            <div class="col-xs-12">
+                                <!--                                <h3><t t-esc="employee_data.name" /></h3>-->
+                            </div>
+                        </div>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <!--                                    <th>ID</th>-->
+                                    <th>Name</th>
+                                    <th>Designation</th>
+                                    <th t-foreach="attendance_day" t-as="day">
+                                        <t t-esc="day"/>
+                                    </th>
+                                    <th><div class="vertical-text">Late Day</div></th>
+                                    <th>Weekend Total</th>
+                                    <th>Public Holiday</th>
+                                    <th>Casual Leave</th>
+                                    <th>Sick Leave</th>
+                                    <th>LWP</th>
+                                    <th>Lieu</th>
+                                    <th>Total Leave</th>
+                                    <th>Total Absent</th>
+                                    <th>Total Working Day</th>
+                                    <th>Payable Days</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <!--                                    <td><t t-esc="employee_data.id"/></td>-->
+                                    <td>
+                                        <t t-esc="employee_data['name']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['designation']"/>
+                                    </td>
+                                    <td t-foreach="employee_data['dates']" t-as="day">
+                                        <t t-esc="employee_data['dates'][day]['status']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['late_days']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['weekend_total']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['public_holiday']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['casual_leave']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['sick_leave']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['lwp']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['lieu']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['total_leave']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['total_absent']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['total_working_day']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="employee_data['payable_days']"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

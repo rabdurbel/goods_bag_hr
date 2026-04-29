@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+		<!-- Menu Item -->
+		<menuitem id="hr.menu_hr_employee" name="Directory"
+			action="hr.hr_employee_public_action" parent="hr.menu_hr_root"
+			sequence="4" />
+
+		<menuitem id="menu_hr_employee_settings_root"
+			name="HR Settings" parent="hr.menu_hr_root" sequence="98"
+			groups="hr.group_hr_manager" />
+
+		<menuitem id="menu_hr_employee_operations" name="Operations"
+			parent="hr.menu_hr_root" sequence="10" groups="hr.group_hr_manager" />
+<!-- bay_hr_employee_requisition.bay_hr_group_recruiter, -->
+		<menuitem id="hr_contract.hr_menu_contract" name="Contracts"
+			action="hr_contract.action_hr_contract" parent="hr.menu_hr_root"
+			sequence="4" groups="base.group_system" />
+
+		<menuitem action="hr.open_module_tree_department"
+			id="hr.menu_hr_department_tree"
+			parent="hr.menu_human_resources_configuration" sequence="1"
+			groups="hr.group_hr_manager" />
+
+		<!--Menu for Designation -->
+		<record id="hr.action_hr_job" model="ir.actions.act_window">
+			<field name="name">Designations(Job Positions)</field>
+		</record>
+		<!--parent="hr.menu_human_resources_configuration" -->
+		<menuitem id="menu_designation_config" name="Designations"
+			parent="menu_hr_employee_settings_root" sequence="5"
+			action="hr.action_hr_job" groups="hr.group_hr_manager" />
+
+		<!--Rename Employee Tags menu -->
+		<!--parent="hr.menu_human_resources_configuration" -->
+		<menuitem id="hr.menu_view_employee_category_form"
+			name="Employee Tag" action="hr.open_view_categ_form"
+			parent="menu_hr_employee_settings_root" groups="hr.group_hr_manager"
+			sequence="15" />
+
+		<!--Job grade settings root menu -->
+		<!-- parent="hr.menu_human_resources_configuration" -->
+		<menuitem id="menu_hr_job_grade_root"
+			name="Job Grade Settings" parent="menu_hr_employee_settings_root"
+			sequence="99" groups="hr.group_hr_manager" />
+
+		<!-- menu access or hide -->
+		<!-- <record model="ir.ui.menu" id="hr.menu_hr_department_tree"> <field 
+			name="action" eval="False" /> </record> -->
+
+		<menuitem id="menu_hr_department_tree"
+			action="hr.open_module_tree_department"
+			parent="menu_hr_employee_settings_root" sequence="1"
+			groups="hr.group_hr_user" />
+		
+		<menuitem id="bay_hr_resume_line_type_menu" name="Resumé Types"
+			action="hr_skills.hr_resume_type_action"
+			parent="menu_hr_employee_settings_root"
+			sequence="47" groups="base.group_no_one,base.group_erp_manager" />
+			
+		<menuitem id="bay_hr_skill_type_menu" name="Skills"
+			action="hr_skills.hr_skill_type_action"
+			parent="menu_hr_employee_settings_root" sequence="48"
+			groups="base.group_no_one,base.group_erp_manager" />
+
+		
+
+	</data>
+</odoo>

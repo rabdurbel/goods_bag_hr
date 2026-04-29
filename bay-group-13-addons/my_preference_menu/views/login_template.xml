@@ -1,0 +1,24 @@
+<odoo>
+    <!--    This Part is for hide manage database-->
+    <template id="custom_login" name="Custom login" inherit_id="web.login_layout">
+        <xpath expr="//t/div/div/div/div[2]" position="replace">
+
+        </xpath>
+
+    </template>
+
+    <template id="custom_login_signup" name="Custom login" inherit_id="web.login">
+<!--        This part is for hide reset Password-->
+        <xpath expr="//t/form/div[4]/t" position="replace">
+
+        </xpath>
+
+<!--        This part is for hide Login as superuser -->
+        <xpath expr="//t/form/div[4]/div" position="replace">
+<!--        <xpath expr="//button[@name='redirect'" position="replace">-->
+
+        </xpath>
+
+
+    </template>
+</odoo>

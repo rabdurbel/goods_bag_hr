@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="custom_attendance_tree_view" model="ir.ui.view">
+        <field name="name">custom.attendance.tree</field>
+        <field name="model">custom.attendance</field>
+        <field name="arch" type="xml">
+            <tree string="Attendance">
+                <field name="employee"/>
+                <field name="date_time"/>
+                <field name="emp_status"/>
+                <field name="comment"/>
+            </tree>
+        </field>
+    </record>
+    <record id="custom_attendance_form_view" model="ir.ui.view">
+        <field name="name">custom.attendance.form</field>
+        <field name="model">custom.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Attendance">
+                <header>
+                    <button name="attendance_data_get" type="object" string="atten"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee"/>
+                            <field name="date_time"/>
+                        </group>
+                        <group>
+                            <field name="emp_status"/>
+                            <field name="comment"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_attendance_action" model="ir.actions.act_window">
+        <field name="name">Custom Attendance</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">custom.attendance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_custom_out_punch_time_tree" model="ir.ui.view">
+        <field name="name">custom.out.punch.time.tree</field>
+        <field name="model">custom.out.punch.time</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="out_punch_time" widget="float_time"/>
+                <field name="company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_custom_out_punch_time_form" model="ir.ui.view">
+        <field name="name">custom.out.punch.time.form</field>
+        <field name="model">custom.out.punch.time</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="out_punch_time" widget="float_time"/>
+                        <field name="company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_custom_out_punch_time" model="ir.actions.act_window">
+        <field name="name">Custom Out Punch Time</field>
+        <field name="res_model">custom.out.punch.time</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_custom_in_punch_time_tree" model="ir.ui.view">
+        <field name="name">custom.in.punch.time.tree</field>
+        <field name="model">custom.in.punch.time</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="in_punch_time" widget="float_time"/>
+                <field name="company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_custom_in_punch_time_form" model="ir.ui.view">
+        <field name="name">custom.in.punch.time.form</field>
+        <field name="model">custom.in.punch.time</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="in_punch_time" widget="float_time"/>
+                        <field name="company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_custom_in_punch_time" model="ir.actions.act_window">
+        <field name="name">Custom in Punch Time</field>
+        <field name="res_model">custom.in.punch.time</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_custom_day_status_tree" model="ir.ui.view">
+        <field name="name">custom.day.status.tree</field>
+        <field name="model">custom.day.status</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="day_status"/>
+                <field name="ot_applied"/>
+                <field name="company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_custom_day_status_form" model="ir.ui.view">
+        <field name="name">custom.day.status.form</field>
+        <field name="model">custom.day.status</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="day_status"/>
+                        <field name="ot_applied"/>
+                        <field name="company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_custom_day_status" model="ir.actions.act_window">
+        <field name="name">Custom Day Status</field>
+        <field name="res_model">custom.day.status</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="absent_start_from_tree" model="ir.ui.view">
+        <field name="name">absent.start.tree</field>
+        <field name="model">absent.start</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="time" widget="float_time"/>
+                <field name="company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="absent_start_from_form" model="ir.ui.view">
+        <field name="name">absent.start.form</field>
+        <field name="model">absent.start</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="time" widget="float_time"/>
+                        <field name="company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_absent_start_time" model="ir.actions.act_window">
+        <field name="name">Absent Start</field>
+        <field name="res_model">absent.start</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+
+    <menuitem id="menu_hr_custom_out_punch_time" name="Custom Out Punch Time" action="action_custom_out_punch_time" parent="hr_attendance.menu_hr_attendance_settings"/>
+    <menuitem id="menu_hr_custom_in_punch_time" name="Custom In Punch Time" action="action_custom_in_punch_time" parent="hr_attendance.menu_hr_attendance_settings"/>
+    <menuitem id="menu_hr_custom_day_status" name="Custom Day Status" action="action_custom_day_status" parent="hr_attendance.menu_hr_attendance_settings"/>
+    <menuitem id="menu_hr_absent_start_time" name="Absent Time Define" action="action_absent_start_time" parent="hr_attendance.menu_hr_attendance_settings"/>
+</odoo>

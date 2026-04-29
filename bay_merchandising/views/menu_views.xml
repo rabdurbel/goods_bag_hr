@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data>
+		<!-- top level menu: no parent -->
+		<menuitem id="main_merchandising_menu" name="Merchandising"
+			groups="merchandising_group_user,merchandising_group_manager" />
+
+		<!-- A first level in the left side menu is needed before using action= 
+			attribute -->
+		<menuitem id="merchandising_menu" name="Merchandising"
+			parent="main_merchandising_menu" sequence="1" />
+				
+		<!-- under planning menu -->
+		<menuitem id="merchandising_common_menu" name="Locations"
+			parent="bay_common.root_common_menu" sequence="2" />
+
+		<menuitem id="merchandising_setting_menu" name="Settings"
+			parent="bay_common.root_common_menu" sequence="50" />
+		
+		<menuitem id="store_setting_menu" name="Locations/Store"
+			parent="merchandising_setting_menu" sequence="4" />
+
+	</data>
+</odoo>

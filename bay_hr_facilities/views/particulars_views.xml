@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- particulars View Tree -->
+        <record id="bay_hr_particulars_view_tree" model="ir.ui.view">
+            <field name="name">bay.hr.particulars.tree</field>
+            <field name="model">bay.hr.particulars</field>
+            <field name="arch" type="xml">
+                <tree string="Particulars">
+                    <field name="name"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- particulars View form-->
+        <record id="bay_hr_particulars_view_form" model="ir.ui.view">
+            <field name="name">bay.hr.particulars.form</field>
+            <field name="model">bay.hr.particulars</field>
+            <field name="arch" type="xml">
+                <form string="Particulars">
+                    <sheet>
+                        <group name="main">
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="active" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--particulars View Search -->
+<!--        <record id="bay_hr_particulars_view_search" model="ir.ui.view">-->
+<!--            <field name="name">bay.hr.particulars.search</field>-->
+<!--            <field name="model">bay.hr.particulars</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <search string="Particulars">-->
+<!--                    <filter string="Active" name="active" domain="[('active','=',True)]" help="Filtered by Active Status" />-->
+<!--                    <filter string="Inactive" name="inactive" domain="[('active','=',False)]" help="Filtered by Inactive Status" />-->
+<!--                </search>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <!--Action View-->
+        <record id="bay_hr_particulars_list_action" model="ir.actions.act_window">
+            <field name="name">Fringe Benefits Particulars</field>
+            <field name="res_model">bay.hr.particulars</field>
+<!--            <field name="view_type">form</field>-->
+<!--            <field name="view_mode">tree,form</field>-->
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first particulars</p>
+            </field>
+        </record>
+
+        <!--Add Menu Item-->
+        <menuitem id="menu_hr_particulars_config" name="Fringe Benefits Particulars" parent="bay_hr_employee.menu_hr_employee_settings_root"
+        sequence="35" action="bay_hr_particulars_list_action" groups="hr.group_hr_manager,hr.group_hr_user"/>
+
+    </data>
+</odoo>

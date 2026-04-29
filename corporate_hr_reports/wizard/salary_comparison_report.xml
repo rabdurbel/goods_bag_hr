@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="salary_comparison_wizard_form" model="ir.ui.view">
+        <field name="name">salary.comparison.wizard.form</field>
+        <field name="model">salary.comparison.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Salary Comparison Report">
+                <div>
+                    <p>Salary Comparison report will show selected two month comparison.</p>
+                </div>
+                <group>
+                    <field name="month_one_selection"/>
+                    <field name="month_two_selection"/>
+                    <field name="year"/>
+                    <field name="month_one" invisible="1"/>
+                    <field name="month_two" invisible="1"/>
+                </group>
+                <group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Salary-Comparison" class="btn btn-primary" type="object"
+                            name="generate_salary_comparison_report" icon="fa-file-excel-o"/>
+                    <button string="Salary-Comparison" class="btn btn-primary" type="object"
+                            name="salary_comparison_report" icon="fa-file-pdf-o"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="salary_comparison_wizard_action" model="ir.actions.act_window">
+        <field name="name">Salary Comparison Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.comparison.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

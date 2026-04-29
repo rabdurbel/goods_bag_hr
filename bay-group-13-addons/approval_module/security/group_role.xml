@@ -1,0 +1,182 @@
+<odoo>
+    <data>
+        <!--Attendance generate Access Special access-->
+        <record id="module_attendance_generate_access" model="ir.module.category">
+            <field name="name">Attendance Generate Access</field>
+            <field name="sequence">92</field>
+        </record>
+
+        <record id="attendance_access_user" model="res.groups">
+            <field name="name">Attendance Access</field>
+            <field name="category_id" ref="module_attendance_generate_access"/>
+        </record>
+
+        <!--Leave Create Access Special access-->
+        <record id="module_leave_create_access" model="ir.module.category">
+            <field name="name">Leave Create Access</field>
+            <field name="sequence">93</field>
+        </record>
+
+        <record id="leave_create_access_user" model="res.groups">
+            <field name="name">leave Access</field>
+            <field name="category_id" ref="module_leave_create_access"/>
+        </record>
+
+        <!--Salary Access Special access-->
+        <record id="module_salary_access" model="ir.module.category">
+            <field name="name">Salary Access</field>
+            <field name="sequence">91</field>
+        </record>
+        <record id="salary_access_prepared_level" model="res.groups">
+            <field name="name">Salary Prepared By</field>
+            <field name="category_id" ref="module_salary_access"/>
+        </record>
+
+        <record id="salary_access_hr_level" model="res.groups">
+            <field name="name">HR Manager</field>
+            <field name="category_id" ref="module_salary_access"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.salary_access_prepared_level'))]"/>
+        </record>
+
+        <record id="salary_access_accounce_level" model="res.groups">
+            <field name="name">Account Department</field>
+            <field name="category_id" ref="module_salary_access"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.salary_access_hr_level'))]"/>
+        </record>
+        <record id="salary_access_management_level" model="res.groups">
+            <field name="name">Management</field>
+            <field name="category_id" ref="module_salary_access"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.salary_access_accounce_level'))]"/>
+        </record>
+
+        <record id="salary_access_super_level" model="res.groups">
+            <field name="name">Super Access</field>
+            <field name="category_id" ref="module_salary_access"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.salary_access_management_level'))]"/>
+        </record>
+
+        <!-- Menu access special -->
+        <record id="module_menu_access" model="ir.module.category">
+            <field name="name">Menu Access</field>
+            <field name="sequence">90</field>
+        </record>
+        <record id="menu_access_user" model="res.groups">
+            <field name="name">Menu Access</field>
+            <field name="category_id" ref="module_menu_access"/>
+        </record>
+
+
+
+        <record id="module_category_leave_approval" model="ir.module.category">
+            <field name="name">Leave and Travel Approval</field>
+            <field name="sequence">99</field>
+        </record>
+
+        <!--level1 for employee -->
+        <record id="leave_approve_group_officer_user" model="res.groups">
+            <field name="name">Level1</field>
+            <field name="category_id" ref="module_category_leave_approval"/>
+        </record>
+        <!--level2 for Department -->
+        <record id="leave_approve_group_department_user" model="res.groups">
+            <field name="name">Level2_Dept</field>
+            <field name="category_id" ref="module_category_leave_approval"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.leave_approve_group_officer_user'))]"/>
+        </record>
+        <!--level3 for HR -->
+        <record id="leave_approve_group_hr_manager_user" model="res.groups">
+            <field name="name">Level3_HR</field>
+            <field name="category_id" ref="module_category_leave_approval"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.leave_approve_group_department_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+        <!--level4 for Unit -->
+        <record id="leave_approve_group_unit_user" model="res.groups">
+            <field name="name">Level4_UNIT</field>
+            <field name="category_id" ref="module_category_leave_approval"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.leave_approve_group_hr_manager_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+        <!--level5 for Management -->
+        <record id="leave_approve_group_management_user" model="res.groups">
+            <field name="name">Level5_MANAGEMENT</field>
+            <field name="category_id" ref="module_category_leave_approval"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.leave_approve_group_unit_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+
+        <!--Common Group-->
+        <record id="module_category_general_access" model="ir.module.category">
+            <field name="name">General Permission</field>
+            <field name="sequence">100</field>
+        </record>
+        <record id="general_group_officer_user" model="res.groups">
+            <field name="name">Level1</field>
+            <field name="category_id" ref="module_category_general_access"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <!--            <field name="users" eval="[(4, ref('base.user_root'))]"/>-->
+        </record>
+        <record id="general_group_department_user" model="res.groups">
+            <field name="name">Level2_Dept</field>
+            <field name="category_id" ref="module_category_general_access"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.general_group_officer_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+        <record id="general_group_hr_manager_user" model="res.groups">
+            <field name="name">Level3_HR</field>
+            <field name="category_id" ref="module_category_general_access"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.general_group_department_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+        <!--level4 for Unit -->
+        <record id="general_group_unit_user" model="res.groups">
+            <field name="name">Level4_UNIT</field>
+            <field name="category_id" ref="module_category_general_access"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.general_group_hr_manager_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+        <!--level5 for Management -->
+        <record id="general_group_management_user" model="res.groups">
+            <field name="name">Level5_MANAGEMENT</field>
+            <field name="category_id" ref="module_category_general_access"/>
+            <field name="implied_ids" eval="[(4, ref('approval_module.general_group_unit_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+
+        <!--Access rule assign for leave approval assign -->
+        <record id="rule_general_user_access" model="ir.rule">
+            <field name="name">Access Rule for leave approval</field>
+            <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+            <field name="domain_force">['|', ('user_id', '=', user.id), ('employee_id', 'in',
+                user.responsible_for_employee.ids)]
+            </field>
+            <field name="groups" eval="[(6, 0, [ref('approval_module.general_group_officer_user'),
+                                   ref('approval_module.general_group_department_user'),
+                                   ref('approval_module.general_group_hr_manager_user'),
+                                   ref('approval_module.general_group_unit_user'),
+                                   ref('approval_module.general_group_management_user')])]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_general_user_access_lieu_attendance" model="ir.rule">
+            <field name="name">Access Rule for Lieu approval</field>
+            <field name="model_id" ref="employee_late.model_lieu_attendance"/>
+            <field name="domain_force">['|', ('create_uid', '=', user.id), ('employee', 'in',
+                user.responsible_for_employee.ids)]
+            </field>
+            <field name="groups" eval="[(6, 0, [ref('approval_module.general_group_officer_user'),
+                                   ref('approval_module.general_group_department_user'),
+                                   ref('approval_module.general_group_hr_manager_user'),
+                                   ref('approval_module.general_group_unit_user'),
+                                   ref('approval_module.general_group_management_user')])]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

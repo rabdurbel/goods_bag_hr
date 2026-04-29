@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="late_details_view_tree_view" model="ir.ui.view">
+        <field name="name">late.details.view.tree</field>
+        <field name="model">late.details</field>
+        <field name="arch" type="xml">
+            <tree string="Late" create="false" decoration-success="state == 'validate'" decoration-warning="state != 'validate'">
+                <field name="employee" options='{"no_create": True}'/>
+                <field name="company" options='{"no_create": True}'/>
+                <field name="late_dates"/>
+                <field name="late_time"/>
+                <field name="late_reason"/>
+                <field name="adjust_lieu_date"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="late_approve" readonly="1"/>
+                <field name="approve_mode"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="late_details_view_form" model="ir.ui.view">
+        <field name="name">late.details.view.form</field>
+        <field name="model">late.details</field>
+        <field name="arch" type="xml">
+            <form string="Late">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            groups="approval_module.leave_approve_group_officer_user"
+                            attrs="{'invisible': [('state', 'in', ['department', 'hr','unit', 'validate'])]}"/>
+                    <button name="confirm_department" type="object" string="Approve"
+                            groups="approval_module.leave_approve_group_department_user"
+                            attrs="{'invisible': [('state', 'in', ['draft', 'confirm', 'hr','unit', 'validate'])]}"/>
+                    <button name="confirm_hr" type="object" string="Approve"
+                            groups="approval_module.leave_approve_group_hr_manager_user"
+                            attrs="{'invisible': [('state', 'in', ['draft', 'confirm', 'department','unit', 'validate'])]}"/>
+                    <button name="confirm_unit" type="object" string="Approve"
+                            groups="approval_module.leave_approve_group_unit_user"
+                            attrs="{'invisible': [('state', 'in', ['draft', 'confirm', 'department','hr', 'validate'])]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirm,department,hr,validate"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee" options='{"no_create": True}'/>
+                            <field name="company" options='{"no_create": True}'/>
+                            <field name="late_dates"/>
+                            <field name="late_time"/>
+                            <field name="adjust_lieu_date"/>
+                            <field name="late_reason"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="late_approve"/>
+                            <field name="approve_mode"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="late_details_approve_action" model="ir.actions.act_window">
+        <field name="name">Late Approve Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">late.details</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Late Details" id="late_approve_manu_id"
+              parent="hr_attendance.menu_hr_attendance_root"
+              sequence="25"/>
+    <menuitem name="Late Approve" id="late_details_create_manu_id"
+              action="employee_late.late_details_approve_action"
+              parent="employee_late.late_approve_manu_id"
+              sequence="1"/>
+</odoo>

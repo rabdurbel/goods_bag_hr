@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="module_category_query_deluxe" model="ir.module.category">
+        <field name="name">Query Deluxe</field>
+        <field name="description">Query Deluxe permissions</field>
+        <field name="sequence">120</field>
+    </record>
+
+    <record id="query_deluxe_access" model="res.groups">
+        <field name="name">Access query</field>
+        <field name="category_id" ref="module_category_query_deluxe"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_no_one'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root'))]"/>
+    </record>
+
+</odoo>

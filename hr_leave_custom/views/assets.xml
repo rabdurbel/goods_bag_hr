@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="assets_backend_fixed_menu_color" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" href="/hr_leave_custom/static/src/css/custom_styles.css"/>
+        </xpath>
+    </template>
+
+</odoo>

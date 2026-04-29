@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="custom_document_management_rule" model="ir.rule">
+        <field name="name">Document Access Rule</field>
+        <field name="model_id" ref="model_custom_document_management"/>
+        <field name="domain_force">
+            ['|',
+            ('accessible_by', 'in', [user.employee_ids.id]),
+            ('uploaded_by', '=', user.employee_ids.id)
+            ]
+        </field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

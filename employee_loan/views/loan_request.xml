@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="loan_tree_view" model="ir.ui.view">
+        <field name="name">loan.tree</field>
+        <field name="model">loan.loan</field>
+        <field name="arch" type="xml">
+            <tree string="Loan">
+                <field name="employee"/>
+                <field name="loan_type"/>
+                <field name="payment_type"/>
+                <field name="loan_date"/>
+                <field name="deduction_date"/>
+                <field name="company"/>
+<!--                <field name="previous_due"/>-->
+                <field name="loan_amount"/>
+                <field name="installment_amount"/>
+                <field name="number_of_month"/>
+            </tree>
+        </field>
+    </record>
+    <record id="loan_form_view" model="ir.ui.view">
+        <field name="name">loan.form</field>
+        <field name="model">loan.loan</field>
+        <field name="arch" type="xml">
+            <form string="Loan">
+                <header>
+                    <button name="loan_confirm" type="object" string="Confirm" attrs="{'invisible': ['|', ('state', '=', 'confirm'), ('state', '=', 'approved')]}"/>
+                    <button name="loan_approved" type="object" string="Approved" attrs="{'invisible': ['|', ('state', '=', 'draft'), ('state', '=', 'approved')]}"/>
+                    <button name="clear_installment_lines" type="object" string="Clear" attrs="{'invisible': ['|', ('state', '=', 'draft'), ('state', '=', 'approved')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,approved"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee"/>
+                            <field name="loan_type"/>
+                            <field name="payment_type"/>
+                            <field name="loan_date"/>
+                            <field name="deduction_date"/>
+                        </group>
+                        <group>
+                            <field name="company"/>
+<!--                            <field name="previous_due"/>-->
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="loan_amount"/>
+                            <field name="installment_amount"/>
+                        </group>
+                        <group>
+                            <field name="number_of_month"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Installment">
+                            <field name="loan_installment_line_ids">
+                                <tree string="Installment" editable="bottom">
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                    <field name="paid"/>
+                                    <field name="deposit"/>
+                                    <field name="loan_installment_line_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="loan_action" model="ir.actions.act_window">
+        <field name="name">Loan</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">loan.loan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Employee Loan" id="employee_loan_menu" sequence="17"/>
+    <menuitem name="Loan" id="employee_loan_apply" action="employee_loan.loan_action" parent="employee_loan_menu"
+              sequence="18"/>
+</odoo>

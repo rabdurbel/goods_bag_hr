@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    <menuitem id="salary_details_app" name="Salary Details"-->
+<!--              groups="corporate_hr_reports.corporate_report_payroll_group_user"/>-->
+    <menuitem id="salary_details_id" name="Details" groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              action="salary_details_action"
+    />
+    <menuitem id="salary_details_approval_id" name="Approval"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              action="salary_details_approval_action"
+    />
+    <!--  Factory Salary -->
+    <menuitem id="factory_salary_details_approval_id" name="Factory Payroll"
+              groups="approval_module.factory_payroll_generate_access"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+    />
+    <menuitem id="factory_salary_details_menu_id" name="Payroll Details"
+              groups="approval_module.factory_payroll_generate_access"
+              parent="salary_details.factory_salary_details_approval_id"
+              action="factory_salary_details_action"
+              sequence="1"
+    />
+    <menuitem id="factory_salary_approval_id" name="Payroll Approval"
+              groups="approval_module.factory_payroll_generate_access"
+              parent="salary_details.factory_salary_details_approval_id"
+              action="factory_salary_details_approval_action"
+              sequence="2"
+    />
+    <menuitem id="menu_hr_factory_festival_bonus" name="Factory Festival Bonus"
+              groups="approval_module.factory_payroll_generate_access"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              action="action_hr_factory_festival_bonus"
+    />
+    <menuitem id="menu_hr_festival_bonus" name="Festival Bonus"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              action="action_hr_festival_bonus"
+    />
+
+    <!--  Foreign Salary -->
+    <menuitem id="foreign_salary_details_approval_id" name="Foreign Payroll"
+               groups="corporate_hr_reports.corporate_report_payroll_group_user"
+                parent="hr_payroll_community.menu_hr_payroll_community_root"
+    />
+    <menuitem id="foreign_salary_bida_menu_id" name="BIDA Salary"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="salary_details.foreign_salary_details_approval_id"
+              action="action_foreign_salary_bida"
+              sequence="1"/>
+    <menuitem id="foreign_salary_cash_menu_id" name="Cash Salary"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="salary_details.foreign_salary_details_approval_id"
+              action="action_foreign_cash_salary"
+              sequence="2"/>
+    <menuitem id="menu_foreign_salary_config" name="Foreign Salary Configurations"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="salary_details.foreign_salary_details_approval_id"
+              action="action_foreign_salary_config"
+              sequence="3"/>
+
+    <!--    Hided these menu from payroll app -->
+    <record model="ir.ui.menu" id="hr_payroll_community.menu_department_tree">
+        <field name="action" eval="False"/>
+    </record>
+
+    <record model="ir.ui.menu" id="hr_payroll_community.menu_hr_payslip_run">
+        <field name="action" eval="False"/>
+    </record>
+
+    <record model="ir.ui.menu" id="hr_payroll_community.menu_hr_payroll_community_root">
+        <field name="action" eval="False"/>
+    </record>
+
+</odoo>

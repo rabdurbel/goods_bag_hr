@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="factory_bonus_top_sheet_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <div class="company-info text-center" style="line-height: 1;">
+                        <p>
+                            <b>
+                                <t t-esc="company_data['company_name']"/>
+                            </b>
+                        </p>
+                        <p><t t-esc="company_data['company_street']"/>,<t
+                                t-esc="company_data['company_street2']"/>,<t
+                                t-esc="company_data['company_city']"/>,
+                            <t t-esc="company_data['company_country']"/>
+                        </p>
+                        <p>
+                            <b>Bonus Salary for the month of:</b>
+                            <t t-esc="company_data['bonus_month']"/>
+                        </p>
+                    </div>
+                    <table class="table table-bordered" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Department</th>
+                                <th>Number of Human Resources</th>
+                                <th>Gross Salary</th>
+                                <th>Festival Bonus</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report_data" t-as="dept_data">
+                                <tr>
+                                    <td>
+                                        <t t-esc="dept_data.get('sl_no', '')"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="dept_data.get('department', '')"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="dept_data.get('employee_count', '')"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="dept_data.get('total_gross_salary', '')"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="dept_data.get('total_festival_bonus', '')"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="dept_data.get('remarks', '')"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <div class="row"
+                         style="padding-bottom: 30px !important; padding-top:50px; padding-left:50px; margin-top: 50px">
+                        <div class="col-2">
+                            <t t-set="employee" t-value="env['hr.employee'].browse(116)"/>
+                            <t t-if="employee.signature">
+                                <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                     alt="Signature" style="width: 80px; height: 20px;"/>
+                            </t>
+                            <t t-if="not employee.signature">
+                                <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                            </t>
+                            <span style="font-size: 10px;">
+                                <!-- <t t-esc="approval_dates['confirm_date']"/>-->
+                                <t t-esc="approval_dates.get('confirm_date', '')"/>
+                            </span>
+                            <div class="row" style="font-size: 10px;">
+                                <t t-esc="employee.name"/>
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                Prepared by
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <t t-set="employee" t-value="env['hr.employee'].browse(97)"/>
+                            <t t-if="employee.signature">
+                                <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                     alt="Signature" style="width: 50px; height: 30px;"/>
+                            </t>
+                            <t t-if="not employee.signature">
+                                <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                            </t>
+                            <span style="font-size: 10px;">
+                                <!--                                <t t-esc="approval_dates['accounts_approved_date']"/>-->
+                                <t t-esc="approval_dates.get('accounts_approved_date', '')"/>
+                            </span>
+                            <div class="row" style="font-size: 10px;">
+                                <t t-esc="employee.name"/>
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                Checked BY(F/A)
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <t t-set="employee" t-value="env['hr.employee'].browse(110)"/>
+                            <t t-if="employee.signature">
+                                <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                     alt="Signature" style="width: 50px; height: 30px;"/>
+                            </t>
+                            <t t-if="not employee.signature">
+                                <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                            </t>
+                            <span style="font-size: 10px;">
+                                <!--                                <t t-esc="approval_dates['hr_approved_date']"/>-->
+                                <t t-esc="approval_dates.get('hr_approved_date', '')"/>
+                            </span>
+                            <div class="row" style="font-size: 10px;">
+                                <t t-esc="employee.name"/>
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                AGM(HR)
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <t t-set="employee" t-value="env['hr.employee'].browse(94)"/>
+                            <t t-if="employee.signature">
+                                <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                     alt="Signature" style="width: 50px; height: 30px;"/>
+                            </t>
+                            <t t-if="not employee.signature">
+                                <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                            </t>
+                            <span style="font-size: 10px;">
+                                <!--                                <t t-esc="approval_dates['finance_approved_date']"/>-->
+                                <t t-esc="approval_dates.get('finance_approved_date', '')"/>
+                            </span>
+                            <div class="row" style="font-size: 10px;">
+                                <t t-esc="employee.name"/>
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                AGM(F/T)
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <t t-if="company_data['signatory'] or company_data['signatory_two']">
+                                <img t-att-src="'data:image/png;base64,' + company_data['signatory']"
+                                     alt="Signature" style="width: 50px; height: 30px;"/>
+                            </t>
+                            <t t-if="company_data['signatory_two']">
+                                <img t-att-src="'data:image/png;base64,' + company_data['signatory_two']"
+                                     alt="Signature" style="width: 50px; height: 30px;"/>
+                            </t>
+                            <span style="font-size: 10px;">
+                                <!--                                <t t-esc="approval_dates['management_approved_date']"/>-->
+                                <t t-esc="approval_dates.get('management_approved_date', '')"/>
+                            </span>
+                            <div class="row" style="font-size: 10px;">
+                                Asifur Rahman / Ziaur Rahman
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                <t t-esc="company_data['signatory_designation']"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </t>
+        </t>
+    </template>
+</odoo>

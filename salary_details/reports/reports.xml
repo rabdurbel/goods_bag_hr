@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="salary_increment_promotion_paperformat" model="report.paperformat">
+        <field name="name">Increment and promotion</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">40</field>
+        <field name="margin_left">15</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Daily attendance report action-->
+    <report
+            id="action_salary_increment_promotion_report"
+            string="Increments Promotions"
+            model="promotion.increments.wizard"
+            report_type="qweb-pdf"
+            name="salary_details.increment_report_template_id"
+            file="salary_details.increment_report_template_id"/>
+</odoo>

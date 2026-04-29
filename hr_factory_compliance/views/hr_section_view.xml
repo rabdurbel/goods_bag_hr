@@ -1,0 +1,45 @@
+<odoo>
+    <!-- TREE / LIST VIEW -->
+    <record id="view_hr_section_tree" model="ir.ui.view">
+        <field name="name">hr.section.tree</field>
+        <field name="model">hr.section</field>
+        <field name="arch" type="xml">
+            <tree string="HR Sections">
+                <field name="name"/>
+<!--                <field name="department_id"/>-->
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_hr_section_form" model="ir.ui.view">
+        <field name="name">hr.section.form</field>
+        <field name="model">hr.section</field>
+        <field name="arch" type="xml">
+            <form string="HR Section">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+<!--                        <field name="department_id"/>-->
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_hr_section" model="ir.actions.act_window">
+        <field name="name">HR Sections</field>
+        <field name="res_model">hr.section</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_hr_section_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your HR Sections
+            </p>
+        </field>
+    </record>
+
+    <!-- MENU ITEM -->
+    <menuitem id="menu_hr_section" name="HR Sections" parent="bay_hr_employee.menu_hr_employee_settings_root" action="action_hr_section" sequence="2"/>
+</odoo>

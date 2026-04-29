@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Tree View for Document Type -->
+    <record id="view_document_type_tree" model="ir.ui.view">
+        <field name="name">custom.document.type.tree</field>
+        <field name="model">custom.document.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="sub_type_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for Document Type -->
+    <record id="view_document_type_form" model="ir.ui.view">
+        <field name="name">custom.document.type.form</field>
+        <field name="model">custom.document.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <notebook>
+                        <page string="Subtypes">
+                            <field name="sub_type_ids">
+                                <tree editable="bottom" options="{'no_create': True}">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View for Document Subtype -->
+    <record id="view_document_sub_type_tree" model="ir.ui.view">
+        <field name="name">custom.document.sub.type.tree</field>
+        <field name="model">custom.document.sub.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="type_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for Document Subtype -->
+    <record id="view_document_sub_type_form" model="ir.ui.view">
+        <field name="name">custom.document.sub.type.form</field>
+        <field name="model">custom.document.sub.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="type_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View for Document Subtype two -->
+    <record id="view_document_sub_type_two_tree" model="ir.ui.view">
+        <field name="name">custom.document.sub.type.two.tree</field>
+        <field name="model">custom.document.sub.type.two</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="type_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for Document Subtype -->
+    <record id="view_document_sub_type_two_form" model="ir.ui.view">
+        <field name="name">custom.document.sub.type.two.form</field>
+        <field name="model">custom.document.sub.type.two</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="type_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_custom_document_type" model="ir.actions.act_window">
+        <field name="name">Document Types</field>
+        <field name="res_model">custom.document.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>
+                Define the main types of documents. Each type can have multiple subtypes for better organization.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_custom_document_sub_type" model="ir.actions.act_window">
+        <field name="name">Document Subtypes</field>
+        <field name="res_model">custom.document.sub.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>
+                Define subtypes for each document type. Subtypes help categorize documents under a specific type.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_custom_document_sub_type_two" model="ir.actions.act_window">
+        <field name="name">Document Subtypes</field>
+        <field name="res_model">custom.document.sub.type.two</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>
+                Define subtypes for each document type. Subtypes help categorize documents under a specific type.
+            </p>
+        </field>
+    </record>
+</odoo>

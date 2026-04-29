@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_update_ot_generate_wizard_form" model="ir.ui.view">
+        <field name="name">update.ot.generate.wizard.form</field>
+        <field name="model">ot.generate.from.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Generate OT Hours">
+                <group>
+                    <field name="company_id" options="{'no_create': True}"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button string="Update" type="object" name="generate_ot_data_from_attendance" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ot_generate_wizard" model="ir.actions.act_window">
+        <field name="name">Generate OT Hours</field>
+        <field name="res_model">ot.generate.from.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

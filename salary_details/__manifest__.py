@@ -1,0 +1,38 @@
+{
+    'name': "Salary Details",
+    'author': "Arjun Baidya",
+    'version': '13.0.0',
+    'category': 'Human Resources',
+    'website': '',
+    'summary': "Salary Details",
+    'depends': [
+        'base',
+        'web',
+        'hr_payroll_community',
+        'corporate_hr_reports',
+        'hr',
+        'approval_module',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/salary_details.xml',
+        'views/company_inherit.xml',
+        'views/bonus_salary.xml',
+        'views/factory_bonus_salary.xml',
+        'views/factory_salary_details.xml',
+        'views/foreign_salary_bida.xml',
+        'views/foreign_cash_salary.xml',
+        'views/foreign_salary_config.xml',
+        'views/salary_increment.xml',
+        'views/contract_inherit.xml',
+        'reports/reports.xml',
+        'reports/increment_report.xml',
+        'wizard/promotion_increment.xml',
+        'wizard/salary_increment_views.xml',
+        'views/menu.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False
+}
+

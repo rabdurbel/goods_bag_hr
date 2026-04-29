@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <template id="meal_attendance_page" name="Meal Attendance Page">
+    <div class="container-fluid mt-4 mb-5">
+      <div class="card shadow border-0 rounded-lg">
+        <!-- Header -->
+        <div class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center rounded-top">
+          <h4 class="mb-0 font-weight-bold">🍽️ Meal Attendance - <span t-esc="current_month" /></h4>
+        </div>
+
+        <!-- Table -->
+        <div class="card-body p-0">
+          <div class="table-responsive" style="overflow-x: auto;">
+            <table class="table table-bordered table-hover mb-0" id="attendanceTable">
+              <thead class="thead-light sticky-top shadow-sm bg-light">
+                <tr>
+                  <th class="employee-col">👤 Name</th>
+                  <th class="employee-col">🆔 ID</th>
+                  <t t-foreach="days" t-as="day">
+                    <th class="text-center small" style="min-width: 40px;"><t t-esc="day" /></th>
+                  </t>
+                  <th class="text-center bg-light">✅ Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="employees" t-as="emp">
+                  <td class="employee-cell"><t t-esc="emp['name']" /></td>
+                  <td class="employee-cell"><t t-esc="emp['id']" /></td>
+                  <t t-foreach="days" t-as="day">
+                    <td class="text-center">
+                      <input type="checkbox"
+                             class="styled-checkbox"
+                             t-att-checked="'checked' if day in emp.get('present_dates', []) else None"/>
+                    </td>
+                  </t>
+                  <td class="text-center bg-light font-weight-bold">
+                    <t t-esc="emp['total']" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer d-flex justify-content-end gap-2 flex-wrap">
+          <button class="btn btn-outline-primary">
+            <i class="fa fa-file-excel-o mr-1"></i> Export to Excel
+          </button>
+          <button class="btn btn-success">
+            <i class="fa fa-print mr-1"></i> Print Report
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .bg-gradient-primary {
+        background: linear-gradient(to right, #007bff, #0056b3) !important;
+      }
+
+      .employee-col {
+        min-width: 160px;
+        background: #f0f3f8;
+        font-weight: 600;
+      }
+
+      .employee-cell {
+        white-space: nowrap;
+        font-weight: 500;
+        color: #2c3e50;
+        background: #fafafa;
+      }
+
+      .table {
+        margin-bottom: 0;
+        border-radius: 0 0 10px 10px;
+      }
+
+      .table th, .table td {
+        vertical-align: middle;
+        padding: 0.4rem 0.5rem;
+        font-size: 14px;
+      }
+
+      .table thead th {
+        background-color: #f8f9fa;
+        text-align: center;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .table tbody tr:hover {
+        background-color: #eaf4ff;
+      }
+
+      .styled-checkbox {
+        width: 18px;
+        height: 18px;
+        accent-color: #007bff;
+        cursor: pointer;
+      }
+
+      .card-footer {
+        background-color: #f8f9fa;
+        padding: 16px 30px;
+        border-radius: 0 0 10px 10px;
+      }
+
+      .btn {
+        min-width: 140px;
+        font-weight: 500;
+        border-radius: 6px;
+      }
+
+      .btn-outline-primary:hover {
+        background-color: #007bff;
+        color: white;
+      }
+
+      .btn-success {
+        background-color: #28a745;
+        color: white;
+      }
+
+      @media (max-width: 768px) {
+        .table thead th,
+        .table tbody td {
+          font-size: 12px;
+          padding: 0.2rem;
+        }
+
+        .employee-col {
+          min-width: 120px;
+        }
+      }
+    </style>
+  </template>
+</odoo>

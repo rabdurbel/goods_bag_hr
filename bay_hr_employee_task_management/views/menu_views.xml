@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data>
+		<menuitem id="main_employee_task_management_menu" name="Task Management" sequence="85" />
+
+        <menuitem id="employee_task_menu" name="Task Management" parent="main_employee_task_management_menu" sequence="1"/>
+
+	</data>
+</odoo>

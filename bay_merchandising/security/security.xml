@@ -1,0 +1,53 @@
+<odoo>
+	<data>
+		<record id="module_category_merchandising" model="ir.module.category">
+			<field name="name">Bay Merchandising</field>
+			<field name="sequence">90</field>
+		</record>
+		
+		<record id="merchandising_group_user" model="res.groups">
+			<field name="name">User</field>
+			<field name="category_id" ref="module_category_merchandising" />
+		</record>
+		
+		<record id="merchandising_group_manager" model="res.groups">
+			<field name="name">Manager</field>
+			<field name="category_id" ref="module_category_merchandising" />
+			<field name="implied_ids"
+				eval="[(4, ref('bay_merchandising.merchandising_group_user'))]" />
+			<field name="users" eval="[(4, ref('base.user_root'))]" />
+		</record>
+		
+		<!-- <record id="delete_draft_only" model="ir.rule">
+			<field name="name">Only draft stores can be deleted</field>
+			<field name="model_id" ref="model_stock_location" />
+			<field name="groups"
+				eval="[(4, ref('bay_merchandising.merchandising_group_manager'))]" />
+			<field name="perm_read" eval="0" />
+			<field name="perm_write" eval="0" />
+			<field name="perm_create" eval="0" />
+			<field name="perm_unlink" eval="1" />
+			<field name="domain_force">[('state','=','draft')]</field>
+		</record> -->
+		
+		<!-- #access_distrib_grade_manager,store_distrib_grade.manager,model_store_distribution_grade,merchandising_group_manager,1,1,1,1
+#access_distrib_grade_user,store_distrib_grade.user,model_store_distribution_grade,merchandising_group_user,1,0,0,0
+
+#access_sup_type_merchman,sup.type.merchman,model_supplier_type,merchandising_group_manager,1,1,1,1
+#access_sup_type_merchuser,sup.type.merchuser,model_supplier_type,merchandising_group_user,1,0,0,0
+
+#access_supplier_grade_manager,supplier_grade.manager,model_supplier_grade,merchandising_group_manager,1,1,1,1
+#access_supplier_grade_user,supplier_grade.user,model_supplier_grade,merchandising_group_user,1,0,0,0
+
+#access_supplier_source_manager,supplier_source.manager,model_supplier_source,merchandising_group_manager,1,1,1,1
+#access_supplier_source_user,supplier_source.user,model_supplier_source,merchandising_group_user,1,0,0,0
+
+#access_res_partner_merch_manager,res.partner.manager,base.model_res_partner,merchandising_group_manager,1,1,1,1
+#access_res_partner_merch_user,res.partner.user,base.model_res_partner,merchandising_group_user,1,1,1,0
+
+#access_stock_production_lot_merchman,stock.production.lot.merchman,stock.model_stock_production_lot,merchandising_group_manager,1,1,1,0
+#access_stock_production_lot_merchuser,stock.production.lot.merchuser,stock.model_stock_production_lot,merchandising_group_user,1,1,1,0
+		 -->
+		
+	</data>
+</odoo>

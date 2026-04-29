@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+        id="employee_id_card_report_action"
+        model="hr.employee"
+        string="Employee ID Card"
+        report_type="qweb-html"
+        name="hr_factory_compliance.employee_id_card_bn_template"
+        file="hr_factory_compliance.employee_id_card_bn_template"
+    />
+
+    <template id="employee_id_card_bn_template">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <style type="text/css">
+                    body {
+                        font-family: 'Nikosh', 'Siyam Rupali', 'Kalpurush', sans-serif;
+                        margin: 0;
+                        padding: 20px;
+                    }
+                    .id-card {
+                        width: 350px;
+                        border: 2px solid #000;
+                        padding: 15px;
+                        margin: 10px auto;
+                        border-radius: 10px;
+                    }
+                    .header {
+                        text-align: center;
+                        border-bottom: 2px solid #2c3e50;
+                        padding-bottom: 10px;
+                        margin-bottom: 10px;
+                    }
+                    .logo {
+                        max-width: 80px;
+                        max-height: 80px;
+                        margin-bottom: 5px;
+                    }
+                    .company-name {
+                        font-size: 16px;
+                        font-weight: bold;
+                        margin: 0;
+                    }
+                    .photo {
+                        float: left;
+                        width: 80px;
+                        text-align: center;
+                    }
+                    .photo img {
+                        width: 70px;
+                        height: 70px;
+                        border-radius: 50%;
+                        border: 2px solid #2c3e50;
+                        object-fit: cover;
+                    }
+                    .info {
+                        float: left;
+                        width: 230px;
+                        margin-left: 10px;
+                    }
+                    .info p {
+                        margin: 3px 0;
+                        font-size: 12px;
+                    }
+                    .clear {
+                        clear: both;
+                    }
+                    .address {
+                        margin-top: 10px;
+                        font-size: 11px;
+                        border-top: 1px solid #ccc;
+                        padding-top: 5px;
+                    }
+                    .footer {
+                        margin-top: 10px;
+                        text-align: center;
+                        font-size: 10px;
+                        border-top: 1px solid #ccc;
+                        padding-top: 5px;
+                    }
+                    .id-number {
+                        font-weight: bold;
+                        margin-top: 5px;
+                    }
+                </style>
+            </head>
+            <body>
+                <t t-foreach="docs" t-as="employee">
+                    <t t-set="company" t-value="employee.company_id"/>
+                    <div class="id-card">
+                        <div class="header">
+                            <img t-if="company.logo" class="logo" t-att-src="'data:image/png;base64,%s' % company.logo"/>
+                            <p class="company-name"><t t-esc="company.name"/></p>
+                            <p style="font-size: 10px; margin:0;"><t t-esc="company.street or ''"/></p>
+                            <p style="font-size: 10px; margin:0;">মোবাইল: <t t-esc="company.phone or ''"/></p>
+                        </div>
+
+                        <div>
+                            <div class="photo">
+                                <img t-att-src="'data:image/png;base64,%s' % (employee.image_1920 or company.logo or '')"/>
+                            </div>
+                            <div class="info">
+                                <p><strong>নাম:</strong> <t t-esc="employee.name"/></p>
+                                <p><strong>পদবী:</strong> <t t-esc="employee.job_id.name or ''"/></p>
+                                <p><strong>বিভাগ:</strong> <t t-esc="employee.department_id.name or ''"/></p>
+                                <p><strong>রক্তের গ্রুপ:</strong> <t t-esc="employee.blood_group or 'N/A'"/></p>
+                                <p><strong>ফোন:</strong> <t t-esc="employee.mobile_phone or ''"/></p>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+
+                        <div class="address">
+                            <p><strong>স্থায়ী ঠিকানা:</strong> <t t-esc="employee.permanent_street or ''"/></p>
+                            <p><strong>জাতীয় পরিচয়পত্র:</strong> <t t-esc="employee.nid or ''"/></p>
+                        </div>
+
+                        <div class="footer">
+                            <p>মন্তব্য: অপ্রতিষ্ঠানে চাকুরী থাকা পর্যন্ত</p>
+                            <p>উক্ত পরিশোধ প্রাপ্ত করা হয়েছে গেল তথ্যকর্মন কে ব্যস্থাপনা কর্তৃপক্ষকে জানাইতে হইবে।</p>
+                            <p class="id-number"><strong>আইডি নং:</strong> <t t-esc="employee.employee_id_serial or employee.id"/></p>
+                        </div>
+                    </div>
+                    <div style="page-break-after: always;"></div>
+                </t>
+            </body>
+        </html>
+    </template>
+</odoo>

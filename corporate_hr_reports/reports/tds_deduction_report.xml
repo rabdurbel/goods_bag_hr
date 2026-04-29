@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_tds_deduction_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <t t-set="first" t-value="True"/>
+                <t t-foreach="data['company_data'].values()" t-as="company" t-index="idx">
+                <div t-attf-class="page" t-att-style="'page-break-before: always;' if not first else ''">
+                    <t t-set="first" t-value="False"/>
+                    <div class="text-center" style="font-size:18px; font-weight:bold;">
+                        Salary Tax Calculation of Various Company of Bay Group
+                    </div>
+                    <div class="text-center" style="font-size:14px;">
+                        21 Hazaribagh, Dhaka-1209
+                    </div>
+                    <div class="row align-items-center" style="margin-bottom:10px;">
+                        <div class="col text-center">
+                            <strong>
+                                TDS for the month of
+                                <t t-esc="data['month_selection']"/>
+                                -
+                                <t t-esc="data['year']"/>
+                            </strong>
+                        </div>
+                        <div class="col-auto text-right">
+                            <strong>Date:
+                                <t t-esc="data['current_date']"/>
+                            </strong>
+                        </div>
+                    </div>
+
+<!--                    <t t-foreach="data['company_data'].values()" t-as="company">-->
+                        <div style="margin-top:20px; text-align:center;">
+                            <strong>
+                                <t t-esc="company['company_name']"/>
+                            </strong>
+                        </div>
+                        <table class="table table-sm table-bordered" style="width:100%; font-size:12px;">
+                            <thead>
+                                <tr>
+                                    <th>Sl. No.</th>
+                                    <th>Name</th>
+                                    <th>Designation</th>
+                                    <th style="text-align:right;">TDS Per Month</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="company['employees']" t-as="emp">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="company['employees'].index(emp) + 1"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="emp['employee_name']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="emp['designation']"/>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <t t-esc="'{:,.0f}'.format(emp['tds']) if emp['tds'] else ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="3" style="text-align:right;">
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td style="text-align:right;">
+                                        <strong>
+                                            <t t-esc="'{:,.0f}'.format(company['total_tds'])"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+<!--                    </t>-->
+
+                    <div style="margin-top:30px; font-size:12px;">
+                        <table style="width:100%;padding-top:70px;">
+                            <tr>
+                                <td>Prepared By</td>
+                                <td>Sr. Manager, F&amp;A</td>
+                                <td></td>
+                                <td>AGM, HRA</td>
+                                <td></td>
+                                <td>AGM, F&amp;T</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

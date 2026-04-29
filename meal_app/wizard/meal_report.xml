@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_meal_report_wizard_form" model="ir.ui.view">
+        <field name="name">meal.report.wizard.form</field>
+        <field name="model">meal.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Meal Report">
+                <sheet>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="company_id" options='{"no_create": 1, "no_create_edit": 1}'/>
+                    </group>
+
+                    <footer>
+                        <button name="action_generate_report" string="Meal Report" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_meal_report_wizard" model="ir.actions.act_window">
+        <field name="name">Meal Report</field>
+        <field name="res_model">meal.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="meal_report_menu_main_id" name="Meal Report" parent="meal_app.menu_meal"
+              sequence="4" groups="approval_module.meal_access_user,approval_module.meal_access_manager"/>
+    <menuitem id="meal_report_menu_id" name="Daily Meal Report" parent="meal_app.meal_report_menu_main_id"
+              sequence="1" action="action_meal_report_wizard" groups="approval_module.meal_access_user,approval_module.meal_access_manager"/>
+</odoo>

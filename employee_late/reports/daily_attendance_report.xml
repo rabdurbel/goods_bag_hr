@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Daily Attendance Report -->
+    <template id="report_daily_attendance_details_recap">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="text-center">
+                        <h2>Daily Attendance Report</h2>
+                        <span>Date From: <t t-esc="date_from"/></span>
+                        <span>Date To: <t t-esc="date_to"/></span>
+                    </div>
+                    <br/>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Concern</th>
+                                <th class="text-center">Total Manpower</th>
+                                <th class="text-center">Total Present</th>
+                                <th class="text-center">Leave</th>
+                                <th class="text-center">Absent/LWP</th>
+                                <th class="text-center">Sick Leave</th>
+                                <th class="text-center">Late</th>
+                                <th class="text-center">Lieu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">
+                                    <t t-foreach="companies" t-as="company">
+                                        <span>
+                                            <t t-esc="company"/>
+                                        </span>
+                                    </t>
+                                </td>
+                                <td class="text-center">
+                                    <span>
+                                        <t t-esc="manpower"/>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span>
+                                        <t t-esc="total_present"/>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span>
+                                        Total:
+                                        <t t-esc="total_leave"/>
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        <t t-foreach="leave_details" t-as="leave">
+                                            <span>
+                                                <t t-esc="leave"/>
+                                            </span>
+                                            <br/>
+                                        </t>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span>
+                                        <t t-esc="absent"/>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span>
+                                        Total:
+                                        <t t-esc="total_sick"/>
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        <t t-foreach="sick_details" t-as="sick">
+                                            <span>
+                                                <t t-esc="sick"/>
+                                            </span>
+                                            <br/>
+                                        </t>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span>
+                                        Total:
+                                        <t t-esc="total_late"/>
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        <t t-foreach="lates" t-as="late">
+                                            <span>
+                                                <t t-esc="late"/>
+                                            </span>
+                                            <br/>
+                                        </t>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span>
+                                        Total:
+                                        <t t-esc="total_lieu"/>
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        <t t-foreach="lieu_details" t-as="lieu">
+                                            <span>
+                                                <t t-esc="lieu"/>
+                                            </span>
+                                            <br/>
+                                        </t>
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="employee_analysis_report">
+        <t t-call="web.html_container">
+            <div class="header" style="text-align: center; margin-bottom: 20px;">
+                <h2 style="color: #2c3e50; margin-bottom: 5px;">Active Employee Headcount Report</h2>
+                <h3 style="color: #7f8c8d; margin-top: 0;">Company: <t t-esc="company_name"/></h3>
+                <t t-if="date_from or date_to">
+                    <p style="color: #95a5a6; margin: 5px 0;">
+                        Period:
+                        <t t-if="date_from">From <t t-esc="date_from"/></t>
+                        <t t-if="date_to"> To <t t-esc="date_to"/></t>
+                    </p>
+                </t>
+                <hr style="border: 2px solid #3498db;"/>
+            </div>
+
+            <div class="content">
+                <!-- Section 1: Age Group -->
+                <h3 style="background-color: #3498db; color: white; padding: 8px;">1. Headcount by Age Group</h3>
+                <table class="table table-bordered" style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background-color: #ecf0f1;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Age Group</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Headcount</th>
+                         </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="age_groups" t-as="group">
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ddd;"><t t-esc="group['name']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="group['count']"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                    <tfoot>
+                        <tr style="background-color: #ecf0f1; font-weight: bold;">
+                            <td style="padding: 8px; border: 1px solid #ddd;">Total</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="total_count"/></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <!-- Section 2: Gender -->
+                <h3 style="background-color: #2ecc71; color: white; padding: 8px;">2. Headcount by Gender</h3>
+                <table class="table table-bordered" style="width: 40%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background-color: #ecf0f1;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Gender</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Headcount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Female</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="female_count"/></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Male</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="male_count"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Section 3: Department VA/NVA -->
+                <h3 style="background-color: #e67e22; color: white; padding: 8px;">3. Headcount by Department (VA/NVA)</h3>
+                <table class="table table-bordered" style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background-color: #ecf0f1;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Department</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">VA</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">NVA</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="departments" t-as="dept">
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ddd;"><t t-esc="dept['name']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="dept['va']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="dept['nva']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="dept['va'] + dept['nva']"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Section 4: Employee Type -->
+                <h3 style="background-color: #9b59b6; color: white; padding: 8px;">4. Headcount by Employee Type</h3>
+                <table class="table table-bordered" style="width: 80%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background-color: #ecf0f1;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Employee Type</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Male</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Female</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="emp_types" t-as="etype">
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ddd;"><t t-esc="etype['name']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="etype['male']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="etype['female']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="etype['total']"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Section 5: Job Age -->
+                <h3 style="background-color: #1abc9c; color: white; padding: 8px;">5. Headcount by Job Age</h3>
+                <table class="table table-bordered" style="width: 80%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background-color: #ecf0f1;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Job Age Group</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Male</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Female</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="job_age_groups" t-as="job_group">
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ddd;"><t t-esc="job_group['name']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="job_group['male']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="job_group['female']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="job_group['total']"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Section 6: Grade-wise -->
+                <h3 style="background-color: #e74c3c; color: white; padding: 8px;">6. Headcount by Grade</h3>
+                <table class="table table-bordered" style="width: 40%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background-color: #ecf0f1;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Grade</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Headcount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="grades" t-as="grade">
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ddd;"><t t-esc="grade['name']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="grade['count']"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Section 7: Type-wise (EMS/EMW) -->
+                <h3 style="background-color: #f39c12; color: white; padding: 8px;">7. Headcount by Employee Type (EMS/EMW)</h3>
+                <table class="table table-bordered" style="width: 60%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr style="background-color: #ecf0f1;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Type</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Male</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Female</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="type_names" t-as="tname">
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ddd;"><t t-esc="tname['name']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="tname['male']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="tname['female']"/></td>
+                                <td style="padding: 8px; border: 1px solid #ddd; text-align: right;"><t t-esc="tname['total']"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="footer" style="text-align: center; margin-top: 30px; color: #7f8c8d; font-size: 10px;">
+                <hr style="border: 1px solid #ddd;"/>
+                <p>Generated on: <t t-esc="time.strftime('%Y-%m-%d %H:%M:%S')"/></p>
+            </div>
+        </t>
+    </template>
+
+    <!-- Report Action -->
+    <report
+        id="action_employee_analysis_report"
+        model="employee.report.wizard"
+        string="Employee Analysis Report"
+        report_type="qweb-pdf"
+        name="hr_factory_compliance.employee_analysis_report"
+        file="hr_factory_compliance.employee_analysis_report"
+        attachment_use="False"
+    />
+</odoo>

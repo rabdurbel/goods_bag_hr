@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherited_lieu_leave_view_form" model="ir.ui.view">
+        <field name="name">inherited.leave.form</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="attributes">
+                <attribute name="options">{'no_quick_create':True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='holiday_status_id']" position="after">
+                <group>
+                    <group>
+                        <field name="lieu_available" string="Lieu Available" options="{'no_create': True}" attrs="{'invisible': [('lieu','!=', True)]}"/>
+                        <field name="lieu" invisible="1"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//button[@name='action_draft']" position="after">
+                <button name="lieu_adjust" type="object" string="Lieu Adjust" attrs="{'invisible': [('lieu', '!=', True)]}" groups="approval_module.leave_approve_group_hr_manager_user"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="inherited_lieu_leave_view_form_manager" model="ir.ui.view">
+        <field name="name">inherited.leave.form.manager</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="attributes">
+                <attribute name="options">{'no_quick_create':True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='holiday_status_id']" position="after">
+                <group>
+                    <group>
+                        <field name="lieu_available" string="Lieu Available" options="{'no_create': True}" attrs="{'invisible': [('lieu','!=', True)]}"/>
+                        <field name="lieu" invisible="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="inherited_lieu_leave_view_form_manager_approve" model="ir.ui.view">
+        <field name="name">inherited.leave.form.manager.approve</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager_approve"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="attributes">
+                <attribute name="options">{'no_quick_create':True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='holiday_status_id']" position="after">
+                <group>
+                    <group>
+                        <field name="lieu_available" string="Lieu Available" options="{'no_create': True}" attrs="{'invisible': [('lieu','!=', True)]}"/>
+                        <field name="lieu" invisible="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

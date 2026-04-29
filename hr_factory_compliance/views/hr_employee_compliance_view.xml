@@ -1,0 +1,28 @@
+<odoo>
+    <record id="view_hr_employee_form_inherit_section_line_process" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.section.line.process</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="employee_grade"/>
+
+                <field name="section_id"/>
+
+                <field name="line_id"/>
+
+                <field name="process_id"/>
+
+
+            </xpath>
+            <xpath expr = "//field[@name='company_unit_id']" position="before">
+                <field name="empployee_id"/>
+                <field name="emp_type_name"/>
+                <field name="direct_indriect"/>
+                <field name="active_inactive"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

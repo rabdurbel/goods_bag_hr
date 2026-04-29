@@ -1,0 +1,9 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_attendance_details,attendance_details,model_attendance_details,,1,1,1,0
+access_attendance_details_delete_group,attendance_details_delete_group,model_attendance_details,hr_attendance.group_hr_attendance_manager,1,1,1,1
+access_employee_work_shift,employee_work_shift,model_employee_work_shift,,1,1,1,1
+access_work_shift_assign,work_shift_assign,model_work_shift_assign,,1,1,1,1
+access_employee_ot,employee_ot,model_employee_ot,,1,1,1,0
+access_employee_ot,employee_ot,model_employee_ot,hr_attendance.group_hr_attendance_manager,1,1,1,1
+access_employee_weekend_days,employee_weekend_days,model_employee_weekend_days,,1,1,1,1
+

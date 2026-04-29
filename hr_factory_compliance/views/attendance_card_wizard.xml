@@ -1,0 +1,23 @@
+<odoo>
+  <record id="attendance_card_wizard_view" model="ir.ui.view">
+    <field name="name">attendance.card.wizard</field>
+    <field name="model">attendance.card.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Attendance Card">
+        <group>
+          <field name="company_id"/>
+          <field name="employee_ids" widget="many2many_tags"/>
+          <field name="date_from"/>
+          <field name="date_to"/>
+        </group>
+        <footer>
+          <button name="action_print_pdf" type="object"
+                  string="Print PDF" class="btn-primary"/>
+          <button name="action_print_xlsx" type="object"
+                  string="Export Excel" class="btn-success"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

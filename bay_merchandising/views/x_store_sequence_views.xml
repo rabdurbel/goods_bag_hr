@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data noupdate="1">
+		<record id="store_sequence" model="ir.sequence">
+			<field name="name">Store Sequence</field>
+			<field name="code">store</field>
+			<field name="prefix"></field>
+			<field name="padding">4</field>
+		</record>
+	</data>
+</odoo>

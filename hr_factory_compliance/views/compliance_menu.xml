@@ -1,0 +1,49 @@
+<odoo>
+
+<!--     Action to open Wizard-->
+    <record id="action_attendance_card_wizard" model="ir.actions.act_window">
+        <field name="name">Attendance Card Report</field>
+        <field name="res_model">attendance.card.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ROOT MENU -->
+    <menuitem
+        id="menu_hr_custom_complience_reports_root"
+        name="Compliance Reports"
+        sequence="50"/>
+
+    <menuitem
+        id="menu_hr_complience_attendance_reports_root"
+        name="Attendance Reports"
+         parent="menu_hr_custom_complience_reports_root"
+        sequence="1"/>
+
+    <record id="action_attendance_missing_wizard" model="ir.actions.act_window">
+        <field name="name">Attendance Missing Report</field>
+        <field name="res_model">attendance.missing.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- SUB MENU -->
+    <menuitem
+        id="menu_attendance_card_report"
+        name="Attendance Card"
+        parent="menu_hr_complience_attendance_reports_root"
+        action="action_attendance_card_wizard"
+        sequence="1"/>
+
+
+
+
+    <menuitem id="menu_attendance_missing_report"
+              name="Attendance Missing Report"
+              parent="menu_hr_complience_attendance_reports_root"
+              action="action_attendance_missing_wizard"
+              sequence="2"/>
+
+
+
+</odoo>

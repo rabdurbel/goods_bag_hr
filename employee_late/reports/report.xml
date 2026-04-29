@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <!-- Daily attendance report action-->
+     <report
+        id="action_daily_attendance_report"
+        string="daily report"
+        model="daily.attendance.report.wizard"
+        report_type="qweb-pdf"
+        name="employee_late.report_daily_attendance_details_recap"
+        file="employee_late.report_daily_attendance_details_recap"/>
+</odoo>

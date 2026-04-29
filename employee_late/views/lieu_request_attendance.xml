@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="lieu_attendance_view_tree_view" model="ir.ui.view">
+        <field name="name">lieu.attendance.view.tree</field>
+        <field name="model">lieu.attendance</field>
+        <field name="arch" type="xml">
+            <tree string="Compensatory">
+                <field name="employee"/>
+                <field name="lieu_datetime_from"/>
+                <field name="lieu_datetime_to"/>
+                <field name="state"/>
+                <field name="reason"/>
+                <field name="company" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+    <record id="lieu_attendance_view_form" model="ir.ui.view">
+        <field name="name">lieu.attendance.view.form</field>
+        <field name="model">lieu.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Compensatory">
+                <header>
+                    <button name="approve_request" type="object" string="Approve"
+                            attrs="{'invisible': [('state', 'in', ['done'])]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirm,validate1,hr,unit,management,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee" options='{"no_create": True}' attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="reason" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                        <group>
+                            <field name="lieu_datetime_from" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="lieu_datetime_to" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="company" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="lieu_attendance_view_search">
+        <field name="name">lieu.attendance.search</field>
+        <field name="model">lieu.attendance</field>
+        <field name="arch" type="xml">
+            <search string="Lieu Details">
+                <field name="employee" string="Employee"/>
+                <field name="company"/>
+                <separator/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'done')]"
+                        help="Confirmed events"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="company" context="{'group_by': 'company'}"/>
+                    <filter string="Status" name="state" context="{'group_by': 'state'}"/>
+                    <filter string="Lieu Month" name="lieu_datetime_from" domain="[]"
+                            context="{'group_by': 'lieu_datetime_from'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="lieu_attendance_view_action" model="ir.actions.act_window">
+        <field name="name">Lieu Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">lieu.attendance</field>
+        <field name="view_mode">tree,form,search</field>
+    </record>
+
+    <record id="lieu_attendance_show_action" model="ir.actions.act_window">
+        <field name="name">Lieu Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">lieu.attendance</field>
+        <field name="view_mode">tree,form,search</field>
+        <field name="context">{
+            'group_by': ['company', 'lieu_datetime_from', 'state']
+            }
+        </field>
+    </record>
+    <record id="lieu_attendance_pending_action" model="ir.actions.act_window">
+        <field name="name">Lieu Pending</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">lieu.attendance</field>
+        <field name="view_mode">tree,form,search</field>
+        <field name="context">{
+            'group_by': ['company', 'lieu_datetime_from']
+            }
+        </field>
+        <field name="domain">[('state', '!=', 'done')]</field>
+    </record>
+
+    <!--    <menuitem name="Lieu Attendance" id="lieu_attendance_manu_id"-->
+    <!--              action="employee_late.lieu_attendance_view_action"-->
+    <!--              parent="hr_attendance.menu_hr_attendance_root"-->
+    <!--              sequence="17"/>-->
+    <menuitem name="Lieu" id="lieu_manu_id"
+              parent="hr_attendance.menu_hr_attendance_root"
+              sequence="25"/>
+    <menuitem name="Lieu Attendance Create" id="lieu_attendance_create_manu_id"
+              action="employee_late.lieu_attendance_view_action"
+              parent="employee_late.lieu_manu_id"
+              sequence="1"/>
+    <menuitem name="Lieu Pending" id="lieu_attendance_pending_manu_id"
+              action="employee_late.lieu_attendance_pending_action"
+              parent="employee_late.lieu_manu_id"
+              sequence="2"/>
+</odoo>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="daily_attendance_recap_pdf_report">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <!--                <div class="oe_structure"/>-->
+                    <div class="text-center">
+                        <h3 style="text-align:center">Bay Group</h3>
+                        <h5 style="text-align:center">Daily HR Admin Report</h5>
+                    </div>
+                    <div>
+                        <div class="col-xs-6 text-right" style="line-height: 1;">
+                            <p>Working Date:
+                                <t t-esc="working_date"/>
+                            </p>
+                        </div>
+                        <div class="col-xs-6 text-right">
+                            <p>Report Date:
+                                <t t-esc="reporting_date"/>
+                            </p>
+                        </div>
+                    </div>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Officer</th>
+                                <th>Staff</th>
+                                <th>Worker</th>
+                                <th>Total Employees</th>
+                                <th>Total Absent</th>
+                                <th>LWP</th>
+                                <th>Total Leave</th>
+                                <th>Total Late</th>
+                                <th>Travelling</th>
+                                <th>Total Present</th>
+                                <th>New Joiners</th>
+                                <th>Resigned</th>
+                                <th>Contact Person</th>
+                                <th>Comment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report_data.items()" t-as="item">
+                                <t t-if="item[0] != 'grand_total'">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="item[0]"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['total_officers']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['total_staff']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['total_workers']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['total_employees']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['total_absent']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['lwp']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['total_leave']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['total_late']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['travelling']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['total_present']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['new_joiners']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="item[1]['resigned']"/>
+                                        </td>
+                                        <td>
+                                            <t t-if="item[1].get('contact_person')">
+                                                <t t-esc="item[1]['contact_person']"/>
+                                            </t>
+                                        </td>
+                                        <td>
+                                            <t t-if="item[1].get('comment')">
+                                                <t t-esc="item[1]['comment']"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <tr>
+                                <td>
+                                    <strong>Total</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['total_officers']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['total_staff']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['total_workers']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['total_employees']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['total_absent']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['lwp']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['total_leave']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['total_late']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['travelling']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['total_present']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['new_joiners']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['grand_total']['resigned']"/>
+                                </td>
+                                <td></td> <!-- Empty cells for other columns -->
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

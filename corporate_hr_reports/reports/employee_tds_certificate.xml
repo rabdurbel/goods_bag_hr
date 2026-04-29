@@ -1,0 +1,257 @@
+<odoo>
+    <!-- QWeb Template -->
+    <template id="tds_certificate_template">
+        <t t-call="web.html_container">
+            <div class="page"
+                 style="padding-left: 30px; padding-right: 30px; font-family: Helvetica; margin-top: 0px; margin-bottom: 0px;">
+                <!-- Header with company info -->
+                <div class="avoid-break"
+                     style="text-align: center; margin-bottom: 25px; padding-top: 15px; border-bottom: 2px solid #1a3560; padding-bottom: 15px; font-family: Helvetica;">
+                    <h2 style="color: #1a3560; margin: 0; font-size: 24px;">
+                        <t t-esc="report_datas['company_registered_name']"/>
+                    </h2>
+                    <p style="margin: 5px 0; color: #555; font-size: 14px;">
+                        <t t-esc="report_datas['company_address']"/>
+                        ,<t t-esc="report_datas['company_address2']"/>,
+                        <t t-esc="report_datas['company_country']"/>
+                    </p>
+                </div>
+                <table style="width:100%; font-family: Helvetica; font-size:13px; margin-bottom:20px; border-collapse: collapse;">
+                    <tr>
+                        <td style="text-align:left; padding:0;">
+                            Ref:
+                            <t t-esc="report_datas['reference']"/>
+                        </td>
+                        <td style="text-align:right; padding:0;">
+                            Date:
+                            <t t-esc="report_datas['print_date']"/>
+                        </td>
+                    </tr>
+                </table>
+                <h4 style="text-align:center; text-decoration: underline; font-family: Helvetica;">TO WHOM IT MAY
+                    CONCERN
+                </h4>
+                <p style="text-align:center; font-weight:bold; font-size:13px; font-family: Helvetica;">Certificate of
+                    Salary Income
+                </p>
+                <p style="text-align:center; font-size:12px; font-family: Helvetica;">
+                    For the period from
+                    <t t-esc="report_datas['date_from']"/>
+                    to
+                    <t t-esc="report_datas['date_to']"/>
+                </p>
+
+                <p style="font-size:12px; font-family: Helvetica;">
+                    This is to certify that
+                    <b>
+                        <t t-esc="report_datas['employee_name']"/>
+                    </b>
+                    ,
+                    eTIN No:
+                    <t t-esc="report_datas['employee_tin']"/>,
+                    <t t-esc="report_datas['employee_designation']"/>,
+                    <t t-esc="report_datas['employee_department']"/>
+                    of
+                    <b>
+                        <t t-esc="report_datas['company_name']"/>
+                    </b>
+                    has been working since <t t-esc="report_datas['joining_date']"/>.
+                </p>
+
+                <p style="font-size:12px;font-family: Helvetica;">
+                    He/She has drawn salary of taka
+                    <t t-esc="report_datas['amounts']['total']"/>
+                    /- (<t t-esc="report_datas['total_salary_amount_in_words']"/>)
+                    during financial year
+                    <t t-esc="report_datas['date_from']"/>
+                    -<t t-esc="report_datas['date_to']"/>.
+                </p>
+                <p style="font-size:12px; font-family: Helvetica;">
+                    The break-down is as follows:
+                </p>
+                <table class="table table-sm table-bordered"
+                       style="width:100%; font-size:12px; font-family: Helvetica;">
+                    <tr>
+                        <th style="text-decoration: underline;text-align:left;">Particulars</th>
+                        <th style="text-align:right;text-decoration: underline;">Amount</th>
+                    </tr>
+                    <tr>
+                        <td>Basic Salary</td>
+                        <td style="text-align:right;">
+                            <t t-esc="report_datas['amounts']['basic']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>House Rent Allowance</td>
+                        <td style="text-align:right;">
+                            <t t-esc="report_datas['amounts']['house']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Medical Allowance</td>
+                        <td style="text-align:right;">
+                            <t t-esc="report_datas['amounts']['medical']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Conveyance Allowance</td>
+                        <td style="text-align:right;">
+                            <t t-esc="report_datas['amounts']['conveyance']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Festival Bonus</td>
+                        <td style="text-align:right; border-bottom: 1px solid #000; padding-bottom: 2px;">
+                            <t t-esc="report_datas['amounts']['bonus']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Total Salary Earn</b>
+                        </td>
+                        <td style="text-align:right;">
+                            <b>
+                                <t t-esc="report_datas['amounts']['total']"/>
+                            </b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Unpaid Salary-June</b>
+                        </td>
+                        <td style="text-align:right;">
+                            <b>
+                                -
+                                <t t-esc="report_datas['amounts']['unpaid_salary_june']"/>
+                            </b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Arear Salary</b>
+                        </td>
+                        <td style="text-align:right;">
+                            <b>
+                                -
+                                <t t-esc="report_datas['amounts']['arrear_salary']"/>
+                            </b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Tax Deduction at Sources(TDS)</td>
+                        <td style="text-align:right;">
+                            -
+                            <t t-esc="report_datas['amounts']['tds']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Meal</td>
+                        <td style="text-align:right;">
+                            -
+                            <t t-esc="report_datas['amounts']['meal']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Others Deduction</td>
+                        <td style="text-align:right; border-bottom: 1px solid #000; padding-bottom: 2px;">
+                            -
+                            <t t-esc="report_datas['amounts']['final_advance']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Net Salary Paid</b>
+                        </td>
+                        <!--                        <td style="text-align:right; border-bottom: 2px double #000; padding-bottom: 2px;">-->
+                        <!--                            <b>-->
+                        <!--                                <t t-esc="report_datas['amounts']['net']"/>-->
+                        <!--                            </b>-->
+                        <!--                        </td>-->
+                        <td style="text-align:right; padding-bottom: 6px; position: relative;">
+                            <b>
+                                <t t-esc="report_datas['amounts']['net']"/>
+                            </b>
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; border-bottom: 1px solid #000;"></div>
+                            <div style="position: absolute; bottom: -3px; left: 0; right: 0; border-bottom: 1px solid #000;"></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="font-family: Helvetica; font-size:12px;">
+                    In Words:
+                    <b>
+                        <t t-esc="report_datas['amounts']['net']"/>
+                        (<t t-esc="report_datas['net_amount_in_words']"/>)
+                    </b>
+                </p>
+
+                <p style="margin-top:30px; font-size:12px; font-family: Helvetica;">
+                    It is certified that the above amount has been deducted at source from his/her salary and
+                    deposited the
+                    same to the
+                    Govt. Treasury (Bank Name:<t t-esc="report_datas['tds_bank_account']"/>) as advance income tax.
+                </p>
+                <!-- Deduction Details -->
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px; border: 1px solid #000; font-family: Helvetica; font-size: 12px;">
+                    <thead>
+                        <tr>
+                            <th colspan="4"
+                                style="border: 1px solid #000; padding: 5px; text-align: center; font-size: 13px; font-family: Helvetica;">
+                                Deduction Details
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align:center; border: 1px solid #000;">
+                                <t t-esc="1"/>
+                            </td>
+                            <td style="text-align:center; border: 1px solid #000;">
+                                <t t-esc="report_datas['company_name']"/>
+                            </td>
+                            <td style="text-align:center; border: 1px solid #000;">
+                                <t t-esc="report_datas['tds_bank_account']"/>
+                            </td>
+                            <td style="text-align:center; border: 1px solid #000;">
+                                <t t-esc="report_datas['total_tds']"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top:10px; font-size:12px; font-family: Helvetica;">
+                    In Words:
+                    <b>
+                        <t t-esc="report_datas['total_tds_amount_in_words']"/>
+                    </b>
+                </p>
+                <!-- Signature -->
+                <div style="text-align:left; margin-top:160px; font-family: Helvetica; font-size: 12px;">
+                    <div style="border-top: 1px solid #000; width: 200px; margin-bottom: 5px;"></div>
+                    <p style="margin-bottom: 2px; line-height: 0.5;">
+                        <b>
+                            <t t-esc="report_datas['signatory']"/>
+                        </b>
+                    </p>
+                    <p style="margin-bottom: 2px; line-height: 0.5;">
+                        <t t-esc="report_datas['signatory_designation']"/>
+                    </p>
+                    <p style="margin-bottom: 2px; line-height: 0.5;">
+                        <t t-esc="report_datas['signatory_company']"/>
+                    </p>
+                    <p style="margin-bottom: 2px; line-height: 0.5;">
+                        <t t-esc="report_datas['signatory_email']"/>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-section"
+                 style="margin-top: 210px;padding-left: 30px; font-family: Helvetica; font-size: 12px;">
+                <p style="margin: 1px 0;">Registered Address:
+                    <t t-esc="report_datas['company_registered_address']"/>
+                </p>
+                <p style="margin: 2px 0;">Phone:
+                    <t t-esc="report_datas['company_phone_numbers']"/>
+                </p>
+            </div>
+        </t>
+    </template>
+</odoo>

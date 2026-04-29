@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_contract_form_inherit" model="ir.ui.view">
+        <field name="name">hr.contract.view.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="cost_center"/>
+                <field name="salary_split"/>
+                <field name="meal_canteen_id" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//group[@name='salary_and_advantages']" position="inside">
+                <field name="salary_option"/>
+            </xpath>
+            <xpath expr="//group[@name='salary_and_advantages']" position="after">
+                <group string="Extra Deduction" name='deduction'>
+                    <label for="tds_amount"/>
+                    <div class="o_row">
+                        <field name="tds_amount" nolabel="1"/>
+                        <span>TK</span>
+                    </div>
+                    <label for="advance"/>
+                    <div class="o_row">
+                        <field name="advance" nolabel="1"/>
+                    </div>
+                </group>
+            </xpath>
+            <xpath expr="//group[@name='salary_and_advantages']" position="inside">
+                <label for="arrear"/>
+                <div class="o_row">
+                    <field name="arrear" nolabel="1"/>
+                </div>
+                <label for="arrear_ot"/>
+                <div class="o_row">
+                    <field name="arrear_ot" nolabel="1"/>
+                </div>
+                <label for="allowance"/>
+                <div class="o_row">
+                    <field name="allowance" nolabel="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='duration_group']" position="after">
+                <group string="Weekly Holiday" name='weekly_holiday'>
+                    <label for="friday"/>
+                    <div class="o_row">
+                        <field name="friday" nolabel="1"/>
+                    </div>
+                    <label for="saturday"/>
+                    <div class="o_row">
+                        <field name="saturday" nolabel="1"/>
+                    </div>
+                    <label for="sunday"/>
+                    <div class="o_row">
+                        <field name="sunday" nolabel="1"/>
+                    </div>
+                    <label for="monday"/>
+                    <div class="o_row">
+                        <field name="monday" nolabel="1"/>
+                    </div>
+                    <label for="tuesday"/>
+                    <div class="o_row">
+                        <field name="tuesday" nolabel="1"/>
+                    </div>
+                    <label for="wednesday"/>
+                    <div class="o_row">
+                        <field name="wednesday" nolabel="1"/>
+                    </div>
+                    <label for="thursday"/>
+                    <div class="o_row">
+                        <field name="thursday" nolabel="1"/>
+                    </div>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='information']" position="after">
+                <page string="Cost Center Allocation" name="cost_center_allocation" attrs="{'invisible': [('salary_split', '=', False)]}">
+                    <field name="cost_center_split_ids">
+                        <tree string="Cost Center Splits" editable="bottom">
+                            <field name="company" options="{'no_create': True}"/>
+                            <field name="allowance"/>
+                            <field name="increment_arrear"/>
+                            <field name="meal_cost"/>
+                            <field name="tds_amount"/>
+                            <field name="salary"/>
+                            <field name="cost_center_split_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,125 @@
+<odoo>
+    <report
+            id="action_meal_pdf_report"
+            model="meal.report.wizard"
+            string="Meal Report"
+            report_type="qweb-pdf"
+            name="meal_app.meal_pdf_report_template"
+            file="meal_app.meal_pdf_report_template"
+            print_report_name="'Meal_Report_' + object.date_from.strftime('%Y%m%d')"
+    />
+    <template id="meal_pdf_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-set="data" t-value="report_data"/>
+
+                <div class="page">
+                    <h2 style="text-align: center;">Meal Summary Report</h2>
+                    <p><strong>Company:</strong> <t t-esc="data.get('company_name')"/></p>
+                    <p><strong>Date Range:</strong> <t t-esc="data.get('date_from')"/> - <t t-esc="data.get('date_to')"/></p>
+                    <p><strong>Generated on:</strong> <t t-esc="data.get('current_date')"/></p>
+
+                    <hr/>
+
+                    <!-- Employee Meals -->
+                    <h3>Employee Meals</h3>
+                    <t t-if="data.get('employee_data')">
+                        <table class="table table-sm" style="width: 100%; border-collapse: collapse;" border="1">
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Company</th>
+                                    <th>Date From</th>
+                                    <th>Date To</th>
+                                    <th>Meals</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="data.get('employee_data')" t-as="emp">
+                                    <tr>
+                                        <td><t t-esc="emp.get('employee_id')"/></td>
+                                        <td><t t-esc="emp.get('employee_name')"/></td>
+                                        <td><t t-esc="emp.get('company')"/></td>
+                                        <td><t t-esc="emp.get('date_from')"/></td>
+                                        <td><t t-esc="emp.get('date_to')"/></td>
+                                        <td><t t-esc="emp.get('meal_qty')"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                    <t t-else="">
+                        <p>No employee meal records found.</p>
+                    </t>
+
+                    <br/>
+
+                    <!-- Guest Meals -->
+                    <h3>Guest Meals</h3>
+                    <t t-if="data.get('guest_data')">
+                        <table class="table table-sm" style="width: 100%; border-collapse: collapse;" border="1">
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Date</th>
+                                    <th>Meals</th>
+                                    <th>Per Meal Cost</th>
+                                    <th>Total Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="data.get('guest_data')" t-as="guest">
+                                    <tr>
+                                        <td><t t-esc="guest.get('company')"/></td>
+                                        <td><t t-esc="guest.get('date')"/></td>
+                                        <td><t t-esc="guest.get('meal_qty')"/></td>
+                                        <td><t t-esc="guest.get('per_meal_cost')"/></td>
+                                        <td><t t-esc="guest.get('total_cost')"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                    <t t-else="">
+                        <p>No guest meal records found.</p>
+                    </t>
+
+                    <br/>
+
+                    <!-- Summary Table -->
+                    <h3>Daily Summary</h3>
+                    <table class="table table-sm" style="width: 100%; border-collapse: collapse;" border="1">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Employee Meals</th>
+                                <th>Guest Meals</th>
+                                <th>Total Meals</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="data.get('date_wise_summary')" t-as="summary">
+                                <tr>
+                                    <td><t t-esc="summary.get('date')"/></td>
+                                    <td><t t-esc="summary.get('employee_meals')"/></td>
+                                    <td><t t-esc="summary.get('guest_meals')"/></td>
+                                    <td><t t-esc="summary.get('total')"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <br/>
+
+                    <!-- Totals -->
+                    <h3>Totals</h3>
+                    <p><strong>Total Employee Meals:</strong> <t t-esc="data.get('total_employee_meals')"/></p>
+                    <p><strong>Total Guest Meals:</strong> <t t-esc="data.get('total_guest_meals')"/></p>
+                    <p><strong>Grand Total:</strong> <t t-esc="data.get('grand_total')"/></p>
+
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

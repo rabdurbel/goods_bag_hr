@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_odx_notice_board,odx_notice_board,model_odx_notice_board,,1,1,1,1
+access_odx_notice_type,odx_notice_type,model_odx_notice_type,,1,1,1,1
+

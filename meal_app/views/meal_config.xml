@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Configuration Form View -->
+    <record id="view_meal_config_form" model="ir.ui.view">
+        <field name="name">meal.config.form</field>
+        <field name="model">meal.config</field>
+        <field name="arch" type="xml">
+            <form string="Meal Configuration">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="meal_month"/>
+                            <field name="meal_rate"/>
+                        </group>
+                        <group>
+                            <field name="employee_rate"/>
+                            <field name="company_rate"/>
+                            <field name="canteen" options='{"no_create": 1, "no_create_edit": 1}'/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Configuration Tree View -->
+    <record id="view_meal_config_tree" model="ir.ui.view">
+        <field name="name">meal.config.tree</field>
+        <field name="model">meal.config</field>
+        <field name="arch" type="xml">
+            <tree string="Configurations">
+                <field name="canteen"/>
+                <field name="meal_month"/>
+                <field name="meal_rate"/>
+                <field name="employee_rate"/>
+                <field name="company_rate"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_meal_config" model="ir.actions.act_window">
+        <field name="name">Meal Configuration</field>
+        <field name="res_model">meal.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure your meal settings!
+            </p>
+            <p>
+                Click on "Create" to add a new configuration.
+            </p>
+        </field>
+    </record>
+
+    <!-- Canteen-->
+    <record id="canteen_tree" model="ir.ui.view">
+        <field name="name">canteen.tree</field>
+        <field name="model">canteen.canteen</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="canteen_form" model="ir.ui.view">
+        <field name="name">canteen.form</field>
+        <field name="model">canteen.canteen</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_canteen_create" model="ir.actions.act_window">
+        <field name="name">Canteen</field>
+        <field name="res_model">canteen.canteen</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_meal_config_main" name="Meal Config" parent="meal_app.menu_meal"
+              sequence="10"/>
+
+    <menuitem id="menu_meal_rate_config" name="Meal Rate Config" parent="meal_app.menu_meal_config_main"
+              sequence="1" action="action_meal_config"/>
+    <menuitem id="menu_hr_canteen" name="Canteen" action="action_canteen_create" parent="meal_app.menu_meal_config_main"/>
+</odoo>

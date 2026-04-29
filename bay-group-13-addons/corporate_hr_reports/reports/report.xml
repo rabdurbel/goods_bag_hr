@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="corporate_standard_paper_format" model="report.paperformat">
+        <field name="name">Corporate A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">45</field>
+        <field name="margin_bottom">28</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+    </record>
+
+    <record id="corporate_standard_attendance_format" model="report.paperformat">
+        <field name="name">Attendance A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">1</field>
+    </record>
+
+    <record id="corporate_standard_salary_sheet_paper_format" model="report.paperformat">
+        <field name="name">Corporate A4 Salary</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">10</field>
+    </record>
+
+    <record id="bank_forwarding_paperformat" model="report.paperformat">
+        <field name="name">Bank Forwarding</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">40</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="daily_attendance_recap_paperformat" model="report.paperformat">
+        <field name="name">Attendance Recap</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_spacing">10</field>
+        <field name="dpi">90</field>
+    </record>
+    <!-- Daily attendance report action-->
+    <report
+            id="action_daily_attendance_report"
+            string="daily report"
+            model="daily.attendance.report.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_daily_attendance_details_recap"
+            file="corporate_hr_reports.report_daily_attendance_details_recap"/>
+    <!-- monthly attendance report  -->
+    <report
+            id="action_monthly_attendance_report"
+            string="monthly attendance report"
+            model="monthly.employee.attendance.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.monthly_employee_attendance_report"
+            file="corporate_hr_reports.monthly_employee_attendance_report"
+            paperformat="corporate_standard_paper_format"/>
+
+    <report
+            id="action_individual_leave_generate_report"
+            string="Leave Report Status"
+            model="individual.leave.report.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_template_individual_leave_status"
+            file="corporate_hr_reports.report_template_individual_leave_status"/>
+
+    <report
+            id="action_salary_sheet_generate_report"
+            string="Salary Report"
+            model="direct.salary.sheet.report.wizard"
+            report_type="qweb-html"
+            name="corporate_hr_reports.report_template_salary_sheet"
+            file="corporate_hr_reports.report_template_salary_sheet"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+    />
+
+    <report
+            id="action_salary_top_sheet_generate_report"
+            string="Salary Top Sheet"
+            model="direct.salary.sheet.report.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_template_salary_top_sheet"
+            file="corporate_hr_reports.report_template_salary_top_sheet"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+    />
+
+    <report
+            id="action_bank_forwarding_report"
+            model="bank.forward"
+            string="Bank Forwarding Report"
+            report_type="qweb-html"
+            name="corporate_hr_reports.report_bank_forwarding"
+            file="corporate_hr_reports.report_bank_forwarding"
+            paperformat="corporate_hr_reports.bank_forwarding_paperformat"
+            print_report_name="Bank_Forwarding_Report"
+    />
+
+    <report
+            id="action_bank_forwarding_report_for_arrear"
+            model="bank.forward.increment"
+            string="Bank Forwarding Report"
+            report_type="qweb-html"
+            name="corporate_hr_reports.report_bank_forwarding_for_arrear"
+            file="corporate_hr_reports.report_bank_forwarding_for_arrear"
+            paperformat="corporate_hr_reports.bank_forwarding_paperformat"
+            print_report_name="Bank_Forwarding_Report"
+    />
+
+    <report
+            id="action_monthly_attendance_pdf_report"
+            model="bank.forward.increment"
+            string="monthly_attendance_report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_monthly_all_emp_attendance"
+            file="corporate_hr_reports.report_monthly_all_emp_attendance"
+            paperformat="corporate_hr_reports.corporate_standard_attendance_format"
+            print_report_name="monthly_attendance_Report"
+    />
+
+    <report
+            id="action_daily_attendance_recap_pdf_report"
+            model="daily.attendance.recap.wizard"
+            string="daily_attendance_recap"
+            report_type="qweb-html"
+            name="corporate_hr_reports.daily_attendance_recap_pdf_report"
+            file="corporate_hr_reports.daily_attendance_recap_pdf_report"
+            paperformat="corporate_hr_reports.daily_attendance_recap_paperformat"
+            print_report_name="daily_attendance_recap"
+    />
+
+    <report
+            id="action_cash_salary_report"
+            model="cash.salary.wizard"
+            string="cash_salary"
+            report_type="qweb-html"
+            name="corporate_hr_reports.cash_salary_report_template"
+            file="corporate_hr_reports.cash_salary_report_template"
+            paperformat="corporate_hr_reports.daily_attendance_recap_paperformat"
+            print_report_name="'Cash Salary - ' + object.employee_name"
+    />
+
+</odoo>

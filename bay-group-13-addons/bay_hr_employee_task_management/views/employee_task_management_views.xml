@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <!-- Employee Requisition View form-->
+        <record id="hr_employee_task_management_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.task.management.form.view</field>
+            <field name="model">hr.employee.task.management</field>
+            <field name="arch" type="xml">
+                <form string="Employee Task Management">
+
+                    <header>
+                            <button name="action_planning" type="object" states="draft"
+                                string="Planning" class="oe_highlight"
+                                confirm="Are you sure you want to confirm?"
+                                />
+
+                            <button name="action_assigned" type="object"
+                                string="Assigned" states="planning" class="oe_highlight"
+                                confirm="Are you sure you want to assign?"
+                                />
+                            <button name="action_working" type="object"
+                                string="Working" states="assigned" class="oe_highlight"
+                                confirm="Are you sure you want send to working?"
+                                 />
+
+                            <button name="action_completed" type="object"
+                                string="Complete" states="working" class="oe_highlight"
+                                confirm="Are you sure you want send to complete?"
+                                 />
+
+                            <button name="action_cancel" type="object"
+                                string="Cancel" confirm="Are you sure you want to cancel?"
+                                />
+
+                            <field name="state" widget="statusbar" />
+
+<!--                            <field name="status" widget="statusbar" statusbar_visible="draft,planning,assigned,working,completed,cancel"-->
+<!--                                   statusbar_colors='{"planning":"blue","assigned":"blue","working":"blue","completed":"blue""cancel":"red"}' />-->
+                    </header>
+
+                    <sheet>
+                        <group name="task_group" String="Task">
+                            <group>
+                                <field name="employee_id"/>
+<!--                                <field name="user_id" options="{'no_open': True, 'no_create': 1, 'no_create_edit': 1}" groups="base.group_multi_company"/>-->
+                                <field name="dept_name" options="{'no_open': True, 'no_create': 1, 'no_create_edit': 1}"/>
+                                <field name="designation_id" options="{'no_open': True, 'no_create': 1, 'no_create_edit': 1}" />
+                                <field name="company_id"
+									options='{"no_open": True,"no_create": 1, "no_create_edit": 1}'/>
+                            </group>
+                            <group>
+                                <field name="task" />
+                                <field name="planning_by" />
+                                <field name="planned_datetime" attrs="{'readonly': True}" />
+                                <field name="assigned_by" />
+                                <field name="assigned_datetime" attrs="{'readonly': True}"/>
+                                <field name="start_datetime"
+                                   attrs="{'invisible': [('state', 'in', ['draft','planning',])]}"/>
+
+                            </group>
+<!--                            <group>-->
+<!--                                <field name="start_datetime"-->
+<!--                                    attrs="{'invisible': [('state', 'in', ['draft'])]}"/>-->
+<!--                            </group>-->
+                            <group>
+                                <field name="completed_datetime" attrs="{'readonly': True}"/>
+                                <field name="completed_hour" attrs="{'readonly': True}" />
+                                <field name="marking_point" />
+                            </group>
+                            <group>
+                                <field name="employee_note" />
+                                <field name="comments" />
+
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Employee Requisition View Tree -->
+        <record id="bay_hr_emp_requisition_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.task.management.tree.view</field>
+            <field name="model">hr.employee.task.management</field>
+            <field name="arch" type="xml">
+                <tree string="Task Management">
+                    <field name="employee_id"/>
+                    <field name="assigned_datetime"/>
+                    <field name="task"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Employee Requisition Search View-->
+<!--        <record id="bay_hr_emp_requisition_view_search" model="ir.ui.view">-->
+<!--            <field name="name">bay.hr.emp.requisition.search.view</field>-->
+<!--            <field name="model">bay.hr.employee.requisition</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <search string="Search Employee Requisition">-->
+<!--                    <filter string="Draft" domain="[('state','=','draft')]" name="draft" />-->
+<!--                    <filter string="Requested" domain="[('state','=','requested')]" name="requested" />-->
+<!--                    <filter string="Authorized" domain="[('state','=','authorized')]" name="authorized" />-->
+<!--                    <filter string="Recommended" domain="[('state','=','recommended')]" name="recommended" />-->
+<!--                    <filter string="Approved" domain="[('state','=','approved')]" name="approved" />-->
+<!--                    <filter string="Cancelled" domain="[('state','=','cancel')]" name="cancel" />-->
+
+<!--                    <separator />-->
+<!--                    <filter string="Position Type" name="position_type" domain="[]" context="{'group_by':'position_type'}"/>-->
+<!--                    <filter string="Gender" name="gender" domain="[]" context="{'group_by':'gender'}"/>-->
+<!--                    <filter string="Expertise" name="expertise" domain="[]" context="{'group_by':'expertise'}"/>-->
+<!--                    <filter string="State" name="state" domain="[]" context="{'group_by':'state'}"/>-->
+
+<!--                </search>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <!--Action View-->
+        <record id="hr_employee_task_management_list_action" model="ir.actions.act_window">
+            <field name="name">Bay Task Management</field>
+            <field name="res_model">hr.employee.task.management</field>
+<!--            <field name="view_type">form</field>-->
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create the first Task</p>
+            </field>
+        </record>
+
+<!--        Add Menu Item-->
+<!--        <menuitem id="menu_main_emp_task" name="Employee Tasks Managment"-->
+<!--                  sequence="0" action="hr_employee_task_management_list_action" />-->
+        <menuitem id="task_menu" name="Task" parent="bay_hr_employee_task_management.employee_task_menu"
+                  action="hr_employee_task_management_list_action"/>
+
+    </data>
+</odoo>

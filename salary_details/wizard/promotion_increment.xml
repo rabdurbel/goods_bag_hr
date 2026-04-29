@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="promotion_increment_wizard_form" model="ir.ui.view">
+        <field name="name">promotion.increments.wizard.form</field>
+        <field name="model">promotion.increments.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Promotion-Increment Report">
+                <div>
+                    <p>If don't select employee It will return all employee data.</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="promotion_status"/>
+                        <field name="employee_id" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="promotion_increment_signatory" options="{'no_create': True}"/>
+                        <field name="signatory_designation"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="letter_issue_date"/>
+                        <field name="letter_reference"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Promotion-Increments" class="btn btn-primary" type="object"
+                            name="get_employee_data" icon="fa-file-pdf-o"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="promotion_increment_wizard_action" model="ir.actions.act_window">
+        <field name="name">Promotion Increment</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">promotion.increments.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_hr_salary_increment_promotion" name="Promotion &amp; Increments"
+              parent="menu_hr_salary_increment_root"
+              action="promotion_increment_wizard_action"/>
+</odoo>

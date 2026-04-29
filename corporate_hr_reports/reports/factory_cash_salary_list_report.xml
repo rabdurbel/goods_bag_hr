@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_cash_salary_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <h2 style="text-align: center;">Cash Salary Report</h2>
+                    <div style="text-align: center; margin-bottom: 1px;">
+                        <strong t-esc="company_name"/>  <!-- Display the company name -->
+                    </div>
+                    <div style="text-align: center; margin-bottom: 1px;">
+                        <p t-esc="company_address"/>  <!-- Display the company name -->
+                    </div>
+                    <p style="text-align: center;" t-esc="salary_month"/>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Sl</th> <!-- Serial Number column -->
+                                <th>Employee ID</th>
+                                <th>Employee Name</th>
+                                <th>Department</th>
+                                <th>Amount</th>
+                                 <th style="width: 25%;">Remarks</th> <!-- Remarks column with larger width -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="enumerate(cash_salary_data)" t-as="item">
+                                <tr>
+                                    <td>
+                                        <span t-esc="item[0] + 1"/> <!-- Serial Number -->
+                                    </td>
+                                    <td>
+                                        <span t-esc="item[1]['employee_id']"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="item[1]['employee_name']"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="item[1]['department']"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="item[1]['amount']"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="item[1].get('remarks', '')"/> <!-- Optional Remarks -->
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td colspan="4" class="text-right">
+                                    <strong>Total Amount:</strong>
+                                </td>
+                                <td>
+                                    <strong t-esc="total_cash_amount"/>
+                                </td>
+                                <td></td> <!-- Empty cell for the Remarks column in total row -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,120 @@
+<odoo>
+  <template id="employee_meal_post__page" name="Meal Attendance Page">
+    <div class="container mt-4 mb-5">
+      <div class="card shadow-lg border-0 rounded-lg">
+        <!-- Header -->
+        <div class="card-header bg-gradient-primary text-white text-center rounded-top py-3">
+          <h4 class="mb-0 font-weight-bold">🍱 Meal Attendance - <span t-esc="current_month"/></h4>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+          <form id="mealForm" method="post" action="/submit_meal_attendance">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+            <!-- Employee Info -->
+            <div class="mb-3">
+              <strong>👤 Employee:</strong> <span t-esc="employees[0]['name']"/> <br/>
+              <strong>🆔 ID:</strong> <span t-esc="employees[0]['id']"/>
+            </div>
+
+            <!-- Select All -->
+            <div class="mb-3">
+              <label>
+                <input type="checkbox" id="selectAll" class="mr-2"/> Select All Dates
+              </label>
+            </div>
+
+            <!-- Date-wise Checkboxes -->
+            <div class="d-flex flex-wrap gap-3">
+              <t t-foreach="days" t-as="day">
+                <label class="meal-date-box">
+                  <input type="checkbox" name="meal_dates" t-att-value="day" class="meal-checkbox" />
+                  <div class="box-content">
+                    <span><t t-esc="day" /></span>
+                  </div>
+                </label>
+              </t>
+            </div>
+
+            <!-- Submit -->
+            <div class="text-right mt-4">
+              <button class="btn btn-success px-4">✅ Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- JS for Select All -->
+      <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+          const selectAll = document.getElementById('selectAll');
+          const checkboxes = document.querySelectorAll('.meal-checkbox');
+
+          selectAll.addEventListener('change', function () {
+            checkboxes.forEach(cb => cb.checked = selectAll.checked);
+          });
+        });
+      </script>
+
+      <!-- CSS -->
+      <style>
+        .bg-gradient-primary {
+          background: linear-gradient(90deg, #007bff, #0056b3);
+        }
+
+        .meal-date-box {
+          display: inline-block;
+          margin: 5px;
+          position: relative;
+        }
+
+        .meal-date-box input[type="checkbox"] {
+          display: none;
+        }
+
+        .box-content {
+          width: 50px;
+          height: 50px;
+          background: #f0f4f8;
+          border-radius: 8px;
+          text-align: center;
+          line-height: 50px;
+          font-weight: 600;
+          color: #333;
+          cursor: pointer;
+          border: 2px solid transparent;
+          transition: all 0.2s ease-in-out;
+        }
+
+        .meal-date-box input[type="checkbox"]:checked + .box-content {
+          background-color: #007bff;
+          color: #fff;
+          border-color: #0056b3;
+        }
+
+        .meal-date-box:hover .box-content {
+          background-color: #e6f0ff;
+        }
+
+        @media (max-width: 768px) {
+          .box-content {
+            width: 42px;
+            height: 42px;
+            line-height: 42px;
+            font-size: 14px;
+          }
+        }
+
+        .gap-3 {
+          gap: 1rem;
+        }
+
+        .d-flex.flex-wrap {
+          display: flex;
+          flex-wrap: wrap;
+        }
+      </style>
+    </div>
+  </template>
+</odoo>

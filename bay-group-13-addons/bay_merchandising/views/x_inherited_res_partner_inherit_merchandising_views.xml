@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data>
+		<record id="inherited_res_partner_inherit_merchandising_view_form"
+			model="ir.ui.view">
+			<field name="name">respartner.form</field>
+			<field name="model">res.partner</field>
+			<field name="inherit_id" ref="base.view_partner_form" />
+			<field name="mode">primary</field>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='type']" position="after">
+					<field name="short_code" required="True"
+						options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+
+					<field name="supplier_type_id" string="Type" required="True"
+						options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+
+					<field name="supplier_source_id" required="True"
+						options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+
+					<field name="supplier_grade_id" required="True"
+						options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+
+					<!--<field name="supplier_speciality_id" string="Specialty" options="{'no_open':True,'no_create':1,'no_create_edit':1}" 
+						/> -->
+
+					<div class="row" colspan="2">
+						<div class="col-sm-4">
+							<strong>Product Group</strong>
+						</div>
+						<div class="col-sm-8" style="padding-left:26px;">
+							<field name="men" />
+							<label for="men" />
+							<field name="ladies" help="Ladies" />
+							<label for="ladies" />
+							<field name="children" help="Children" />
+							<label for="children" />
+							<field name="nft" help="Non Footware" />
+							<label for="nft" />
+						</div>
+					</div>
+
+					<div class="row" colspan="2">
+						<div class="col-sm-4">
+							<strong>Specialties</strong>
+						</div>
+						<div class="col-sm-8" style="padding-left:26px;">
+							<field name="cemented" help="Cemented" />
+							<label for="cemented" />
+							<field name="pu" />
+							<label for="pu" />
+							<field name="dip" />
+							<label for="dip" />
+							<field name="eva" />
+							<label for="eva" />
+						</div>
+					</div>
+				</xpath>
+				<xpath expr="//field[@name='function']" position="after">
+					<field name="tin_number" string="TIN Number" />
+					<field name="vat_number" string="VAT Registration No." />
+					<field name="supplier_capacity" string="Capacity (In Pair)"
+						placeholder="Shoe Pair" style="width:100px;" required="True" />
+
+					<!--<field name="supplier_capacity_id" string="Capacity" options="{'no_open':True,'no_create':1,'no_create_edit':1}" 
+						/> -->
+
+					<field name="credit_days" string="Credit Days" />
+
+				</xpath>
+
+				<xpath expr="//page/group/group/field[@name='supplier']"
+					position="replace">
+					<field name="supplier" string="Is a Supplier" />
+				</xpath>
+
+				<!-- <xpath expr="//form/sheet/notebook/" position="after"> -->
+				<!-- <xpath expr="//notebook" position="inside"> -->
+
+				<xpath expr="//notebook" position="inside">
+					<page string="Attachments" groups="bay_merchandising.merchandising_group_manager">
+						<field name="attachement_file_ids" widget="many2many_binary" />
+
+						<!-- <field name="attachment_ids" string="Attachments"/> -->  <!-- filter_domain="[('attachment_ids.index_content', 'ilike', self)]" -->
+
+					</page>
+				</xpath>
+
+			</field>
+		</record>
+
+		<!-- supplier attachments -->
+		<!-- <record id="attachement_supplier_merchandising_form" model="ir.ui.view"> 
+			<field name="name">res.partner.form</field> <field name="model">res.partner</field> 
+			<field name="inherit_id" ref="base.view_partner_form"/> <field name="arch" 
+			type="xml"> <notebook position="inside"> <page string="Attachments"> <field 
+			name="attachement_file_ids" widget="many2many_binary"/> </page> </notebook> 
+			</field> </record> -->
+
+		<record id="inherited_res_partner_inherit_merchandising_view_tree"
+			model="ir.ui.view">
+			<field name="name">res.partner.inherit.merchandising.tree</field>
+			<field name="model">res.partner</field>
+			<field name="inherit_id" ref="base.view_partner_tree" />
+			<!-- <field name="mode">primary</field> -->
+			<field name="arch" type="xml">
+								
+				<xpath expr="//tree/field[@name='active']" position="replace">
+					<field name="active" />
+				</xpath>
+				<xpath expr="//tree/field[@name='phone']" position="before">
+					<field name="short_code" string="Short Code" />
+					<field name="partner_sequence" string="Code" />
+					<field name="supplier_type_id" />
+					<field name="mobile" />
+				</xpath>
+				<xpath expr="//tree/field[@name='display_name']" position="replace">
+					<field name="name" string="Name"/>					
+				</xpath>
+				
+				
+			</field>
+		</record>
+
+		<record id="inherited_res_partner_inherit_merchandising_view_search" model="ir.ui.view">
+			<field name="name">res.partner.inherit.merchandising.search</field>
+			<field name="model">res.partner</field>
+			<field name="inherit_id" ref="base.view_res_partner_filter" />
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='name']" position="after">
+					<field name="short_code"/>
+				</xpath>
+			</field>
+		</record>
+
+		<record id="inherited_supplier_list_action" model="ir.actions.act_window">
+			<field name="name">Suppliers</field>
+			<field name="res_model">res.partner</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">kanban,tree,form</field>
+			<field name="domain" eval="[('supplier', '=', True),('parent_id','=',False)]" />
+			<field name="context">{'search_default_supplier':
+				1,'default_customer':0,'default_supplier': 1}
+			</field>
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Create Suppliers
+				</p>
+			</field>
+		</record>
+
+		<record id="inherited_res_partner_inherit_merchandising_view_kanban"
+			model="ir.actions.act_window.view">
+			<field eval="1" name="sequence" />
+			<field name="view_mode">kanban</field>
+			<field name="view_id" ref="base.res_partner_kanban_view" />
+			<field name="act_window_id" ref="inherited_supplier_list_action" />
+			<field name="domain" eval="[('supplier', '=', True),('parent_id','=',False)]" />
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Create Suppliers
+				</p>
+			</field>
+		</record>
+
+		<record id="action_supplier_view_form" model="ir.actions.act_window.view">
+			<field eval="2" name="sequence" />
+			<field name="view_mode">form</field>
+			<field name="view_id"
+				ref="inherited_res_partner_inherit_merchandising_view_form" />
+			<field name="act_window_id" ref="inherited_supplier_list_action" />
+		</record>
+
+		<record id="action_supplier_view_tree" model="ir.actions.act_window.view">
+			<field name="sequence" eval="1" />
+			<field name="view_mode">tree</field>
+			<field name="view_id"
+				ref="inherited_res_partner_inherit_merchandising_view_tree" />
+			<field name="act_window_id" ref="inherited_supplier_list_action" />
+		</record>
+
+		<!-- <menuitem id="supplier_menu" name="Suppliers" parent="merchandising_menu"
+			action="inherited_supplier_list_action" sequence="4" /> -->
+		
+		<menuitem id="supplier_menu" name="Suppliers" parent="bay_merchandising.merchandising_common_menu"
+ 			action="inherited_supplier_list_action" sequence="4" />
+ 			
+	</data>
+</odoo>
+

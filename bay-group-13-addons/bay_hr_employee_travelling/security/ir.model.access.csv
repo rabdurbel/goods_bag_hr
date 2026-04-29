@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bay_hr_employee_travelling_bay_hr_employee_travelling,access.bay.hr.employee.travelling.user,model_bay_hr_employee_travelling,,1,1,1,1
+access_bay_hr_employee_travelling_bay_hr_employee_travelling_line,access.bay.hr.employee.travelling.line.user,model_bay_hr_employee_travelling_line,,1,1,1,1
+access_bay_hr_employee_travelling_bay_hr_employee_travelling_expense,access.bay.hr.employee.travelling.expense.user,model_bay_hr_employee_travelling_expense,,1,1,1,1

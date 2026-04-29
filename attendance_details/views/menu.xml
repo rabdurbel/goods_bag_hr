@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="attendance_details_app" name="Attendance Details" groups="approval_module.general_group_hr_manager_user"/>
+    <menuitem id="attendance_details_id" name="Generated Attendances" groups="approval_module.general_group_hr_manager_user"
+              parent="attendance_details_app"
+              action="attendance_details_action"
+    />
+    <menuitem id="shift_details_id" name="Shifting" groups="approval_module.general_group_hr_manager_user"
+              parent="attendance_details_app"
+              action="action_employee_work_shift"
+    />
+    <menuitem id="ot_details_id" name="OT" groups="approval_module.general_group_hr_manager_user"
+              parent="attendance_details_app"
+              action="action_employee_ot_details"
+    />
+
+    <menuitem id="ot_data_generate_menu_id" name="Generate OT" parent="attendance_details_app"
+              action="action_ot_generate_wizard"/>
+</odoo>

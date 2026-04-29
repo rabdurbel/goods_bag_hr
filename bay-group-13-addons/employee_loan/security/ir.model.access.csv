@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_loan_loan,loan.loan,model_loan_loan,,1,1,1,1
+access_loan_installment_line,loan.installment.line,model_loan_installment_line,,1,1,1,1
+
+

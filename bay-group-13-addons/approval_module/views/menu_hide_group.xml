@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <menuitem id="hr_attendance.menu_hr_attendance_my_attendances" name="Check In / Check Out" parent="hr_attendance.menu_hr_attendance_root" sequence="10" groups="approval_module.menu_access_user" action="hr_attendance.hr_attendance_action_my_attendances"/>
+        <menuitem id="hr_attendance.menu_hr_attendance_view_attendances" name="Attendances" parent="hr_attendance.menu_hr_attendance_manage_attendances" sequence="10" groups="approval_module.general_group_hr_manager_user" action="hr_attendance.hr_attendance_action"/>
+<!--        <menuitem id="hr_holidays.menu_hr_holidays_configuration" name="Configuration" parent="hr_holidays.menu_hr_holidays_root" groups="approval_module.menu_access_user'" sequence="5"/>-->
+        <menuitem id="hr_holidays.menu_hr_holidays_dashboard" name="Everyone" parent="hr_holidays.menu_hr_holidays_root" sequence="10" groups="approval_module.menu_access_user" action="hr_holidays.action_hr_holidays_dashboard"/>
+        <menuitem id="hr_holidays.menu_hr_holidays_approvals" name="Managers" parent="hr_holidays.menu_hr_holidays_root" sequence="3" groups="approval_module.leave_approve_group_department_user"/>
+        <menuitem id="hr_holidays.menu_hr_holidays_configuration" name="Configuration" parent="hr_holidays.menu_hr_holidays_root" sequence="5" groups="approval_module.general_group_hr_manager_user"/>
+        <menuitem id="hr_payroll_community.menu_hr_payroll_community_root" name="Payroll" groups="approval_module.general_group_hr_manager_user"/>
+
+<!--        <menuitem id="hr_holidays.menu_open_department_leave_approve" name="Leave Create" parent="hr_holidays.menu_hr_holidays_root" sequence="10" groups="approval_module.leave_create_access_user"/>-->
+
+    </data>
+</odoo>

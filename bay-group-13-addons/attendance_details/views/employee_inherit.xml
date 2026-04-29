@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_hr_employee_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='resource_calendar_id']/ancestor::group" position="attributes">
+                <attribute name="groups">base.group_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tz']" position="after">
+                <field name="employee_weekend_eligible"/>
+                <field name="employee_shift"/>
+                <hr/>
+                <field name="ot_eligible"/>
+                <field name="ot_rate_type"/>
+                <field name="ot_hour_rate"/>
+            </xpath>
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page name="shift" string="Shift" attrs="{'invisible': [('employee_shift','=',False)]}">
+                <field name="employee_shift_ids">
+                    <tree editable="bottom">
+                        <field name="shift_name"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="employee_shift_id" invisible="1"/>
+                    </tree>
+                </field>
+                </page>
+                <page name="weekends" string="Weekends" attrs="{'invisible': [('employee_weekend_eligible','=',False)]}">
+                <field name="employee_weekend_ids">
+                    <tree editable="bottom">
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="friday"/>
+                        <field name="saturday"/>
+                        <field name="sunday"/>
+                        <field name="monday"/>
+                        <field name="tuesday"/>
+                        <field name="wednesday"/>
+                        <field name="thursday"/>
+                        <field name="employee_weekend_id" invisible="1"/>
+                    </tree>
+                </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

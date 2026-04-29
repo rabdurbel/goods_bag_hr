@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="attendance_generate_form" model="ir.ui.view">
+        <field name="name">attendance.generate.form</field>
+        <field name="model">attendance.generate</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Generate">
+                <p>Select Employee when you need only one employee attendance generate otherwise it will generate all employee attendance for this company</p>
+                <group>
+                    <field name="company" options='{"no_create": True}'/>
+                    <field name="employee" options='{"no_create": True}'/>
+                </group>
+                <group>
+                    <group>
+                        <label for="attendance_date_from"/>
+                        <div class="o_row">
+                            <field name="attendance_date_from" string="Date From"/>
+                            <field name="check_in_time" widget="float_time" string="Check-In Time"/>
+                            <span>/ Time</span>
+                        </div>
+                    </group>
+                    <group>
+                        <label for="attendance_date_to"/>
+                        <div class="o_row">
+                            <field name="attendance_date_to" string="Date From"/>
+                            <field name="check_out_time" widget="float_time" string="Check-Out Time"/>
+                            <span>/ Time</span>
+                        </div>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Attendance Generate" class="btn btn-primary" type="object"
+                            name="attendance_generate_employee" icon="fa-file"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="attendance_generate_action" model="ir.actions.act_window">
+        <field name="name">Attendance Generate</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">attendance.generate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem name="Manual Attendance Generate" id="attendance_generate_id"
+              action="employee_late.attendance_generate_action"
+              parent="realtime_attendance.missing_attendance_manu_id"
+              sequence="22"/>
+    <menuitem
+            id="hr_attendance_update_support_menu"
+            name="Attendance Create/Update"
+            parent="employee_late.hr_support_menu"
+            sequence="3"
+            action="employee_late.attendance_generate_action"
+            groups="approval_module.beta_access_user"/>
+</odoo>

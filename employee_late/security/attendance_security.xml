@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Record Rule: Allow only specific group to delete attendance records -->
+        <record id="attendance_security_rule" model="ir.rule">
+            <field name="name">Attendance Rule</field>
+            <field name="model_id" ref="model_hr_attendance"/>
+            <field name="groups" eval="[(4, ref('approval_module.beta_access_user'))]"/>
+            <field name="domain_force">[]</field>
+            <field name="perm_unlink">1</field>
+        </record>
+        <record id="attendance_security_rule_edit" model="ir.rule">
+            <field name="name">Attendance Rule</field>
+            <field name="model_id" ref="model_hr_attendance"/>
+            <field name="groups" eval="[(4, ref('approval_module.beta_access_user'))]"/>
+            <field name="domain_force">[]</field>
+            <field name="perm_write">1</field>
+        </record>
+    </data>
+</odoo>

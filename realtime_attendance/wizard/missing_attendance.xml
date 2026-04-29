@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="missing_attendance_form" model="ir.ui.view">
+        <field name="name">missing.attendance.form</field>
+        <field name="model">missing.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Missing Attendance generate">
+                <group>
+                    <group>
+                        <field name="date"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Attendance Generate" class="btn btn-primary" type="object"
+                            name="trigger_get_biotime_data_missing" icon="fa-file"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="missing_attendance_action" model="ir.actions.act_window">
+        <field name="name">Missing Attendance</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">missing.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem name="Missing Attendance" id="missing_attendance_manu_id"
+              parent="hr_attendance.menu_hr_attendance_root"
+              groups="approval_module.attendance_access_user"
+              sequence="20"/>
+    <menuitem name="Missing Attendance Generate" id="missing_attendance_id" action="realtime_attendance.missing_attendance_action"
+              parent="missing_attendance_manu_id"
+              groups="approval_module.missing_attendance_access_user"
+              sequence="21"/>
+</odoo>

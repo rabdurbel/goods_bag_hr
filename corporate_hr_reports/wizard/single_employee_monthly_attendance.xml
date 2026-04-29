@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="single_employee_attendance_report_form" model="ir.ui.view">
+        <field name="name">single.employee.attendance.report.form</field>
+        <field name="model">single.employee.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Attendance report">
+                <div>
+                    <p>Single Employee Date range wise attendance report</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="company" options="{'no_create': True}"/>
+                        <field name="employee" options="{'no_create': True}"  attrs="{'readonly': [('employee_readonly', '=', True)]}"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                        <field name="employee_readonly" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Attendance Report" class="btn btn-primary" type="object"
+                            name="single_employee_attendance_report_generate" icon="fa-file"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="single_employee_attendance_report_action" model="ir.actions.act_window">
+        <field name="name">Attendance Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">single.employee.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

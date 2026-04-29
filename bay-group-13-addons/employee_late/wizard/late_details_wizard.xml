@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="late_details_wizard_form" model="ir.ui.view">
+        <field name="name">late.details.wizard.form</field>
+        <field name="model">late.details.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Late Details">
+                <header>
+                    <button string="Apply For Late Approve" class="btn btn-primary" type="object"
+                            name="apply_for_late_approval" icon="fa-check-circle"/>
+                </header>
+                <h5 style="text-align: center; color:red">Check Late</h5>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="company" options='{"no_create": True}'/>
+                        <field name="employee" options='{"no_create": True}'/>
+                        <field name="late_reason"/>
+                        <field name="approve_mode"/>
+                        <field name="month_name" readonly="1"/>
+                        <label for="total_late"/>
+                        <div class="o_row">
+                            <field name="total_late" readonly="1"/>
+                            <span>Day</span>
+                        </div>
+                        <label for="total_present"/>
+                        <div class="o_row">
+                            <field name="total_present" readonly="1"/>
+                            <span>Day</span>
+                        </div>
+                    </group>
+                    <group>
+                        <field name="late_dates" readonly="1"/>
+                        <field name="late_time" readonly="1"/>
+                        <field name="available_lieu_dates" readonly="1"/>
+                    </group>
+                </group>
+                <separator/>
+                <hr/>
+                <h5 style="text-align: center; color:green">Apply For Late Approval</h5>
+                <group>
+                    <group>
+                        <field name="late_dates_for_approve"/>
+                        <field name="late_times_for_approve"/>
+                    </group>
+                    <group>
+                        <field name="adjust_lieu_date" attrs="{'invisible': [('approve_mode', '!=', 'lieu')]}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="late_details_wizard_action" model="ir.actions.act_window">
+        <field name="name">Late Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">late.details.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem name="Late Check" id="late_details_check_menu" action="employee_late.late_details_wizard_action"
+              parent="employee_late.late_approve_manu_id"
+              groups="approval_module.general_group_officer_user"
+    />
+
+</odoo>

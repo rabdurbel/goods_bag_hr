@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="late_show_form" model="ir.ui.view">
+        <field name="name">late.show.form</field>
+        <field name="model">late.show</field>
+        <field name="arch" type="xml">
+            <form string="Open Late">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+
+                    <footer>
+                        <button name="action_update_late_check_in" type="object" string="Update Late" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="late_show_action" model="ir.actions.act_window">
+        <field name="name">Late Show</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">late.show</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem name="Late Update" id="late_check_menu_id"
+              parent="hr_attendance.menu_hr_attendance_root"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="99"/>
+    <menuitem name="Late Update" id="late_check_menu" action="employee_late.late_show_action"
+              parent="employee_late.late_check_menu_id"
+              groups="approval_module.general_group_hr_manager_user"
+              />
+</odoo>

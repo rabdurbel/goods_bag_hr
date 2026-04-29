@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="googs_worker_payroll_setting_view_tree" model="ir.ui.view">
+        <field name="name">goodsbag.worker.payroll.setting.view.form</field>
+        <field name="model">goodsbag.worker.payroll.setting</field>
+        <field name="arch" type="xml">
+            <tree string="Worker payroll Settings">
+                <field name="job_grade" options='{"no_create": True}'/>
+                <field name="house_rent_percent"/>
+                <field name="food_allowance"/>
+                <field name="transport"/>
+                <field name="medical"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="goodsbag_worker_payroll_setting_view_form" model="ir.ui.view">
+        <field name="name">goodsbag.worker.payroll.setting.view.form</field>
+        <field name="model">goodsbag.worker.payroll.setting</field>
+        <field name="arch" type="xml">
+            <form string="Worker payroll Settings">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="job_grade" options='{"no_create": True}'/>
+                        </group>
+                        <group>
+<!--                            <label for="house_rent_percent"/>-->
+<!--                            <div id="house_rent_percent" class="o_row o_input_group d-flex align-items-center">-->
+                                <field name="house_rent_percent" class="oe_inline"/>
+<!--                                <span>%</span>-->
+<!--                            </div>-->
+                        </group>
+                        <group>
+                            <field name="food_allowance"/>
+                            <field name="transport"/>
+                            <field name="medical"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="goodsbag_worker_payroll_setting_view_action" model="ir.actions.act_window">
+        <field name="name">Goodsbag Worker payroll Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">goodsbag.worker.payroll.setting</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem name="GoodsBag Salary Rule" id="goodsbag_worker_payroll_rule_manu_id"
+              action="hr_payroll_custom.goodsbag_worker_payroll_setting_view_action"
+              parent="hr_payroll_custom.worker_payroll_manu_id"
+              sequence="2"/>
+</odoo>

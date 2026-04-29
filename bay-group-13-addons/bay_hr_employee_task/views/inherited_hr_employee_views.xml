@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!--Employee Form View-->
+        <record id="inherited_hr_emp_task_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.inherit.task.form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="bay_hr_employee.inherited_hr_emp_employee_view_form"/>
+            <field name="arch" type="xml">
+				<xpath expr="//page[@name='hr_settings']" position="after">
+                    <page name="emp_task" string="Tasks">
+                        <group>
+                              <!-- <field name="task_line" string="Task List"/> -->
+                        </group>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

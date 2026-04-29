@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data>
+		<record id="store_grade_view_form" model="ir.ui.view">
+			<field name="name">store.grade.form</field>
+			<field name="model">store.grade</field>
+			<field name="arch" type="xml">
+				<form string="Store Grade Form">
+					<sheet>
+						<group>
+							<group>
+								<field name="name" />
+								<field name="is_range" />
+								<field name="from_value" />
+								<field name="to_value" attrs="{'invisible': [('is_range','=', False)]}"/>
+								<field name="active" />
+								<field name="description"/>
+							</group>
+							<group></group>
+						</group>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record id="store_grade_view_tree" model="ir.ui.view">
+			<field name="name">store.grade.tree</field>
+			<field name="model">store.grade</field>
+			<field name="arch" type="xml">
+				<tree string="Grade tree">
+					<field name="name" />
+					<field name="is_range" />
+					<field name="from_value" />
+					<field name="to_value" />
+					<field name="active" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="store_grade_view_search" model="ir.ui.view">
+			<field name="name">store.grade.search</field>
+			<field name="model">store.grade</field>
+			<field name="arch" type="xml">
+				<search>
+					<field name="name" />
+					<filter string="Active" name="active" domain="[('active','=',True)]"
+						help="Filtered by Active Status" />
+					<filter string="Inactive" name="inactive" domain="[('active','=',False)]"
+						help="Filtered by Inactive Status" />
+					<separator />
+
+				</search>
+			</field>
+		</record>
+		
+		<record id="store_grade_list_action" model="ir.actions.act_window">
+			<field name="name">Shop Grades</field>
+			<field name="res_model">store.grade</field>
+			<!-- <field name="view_type">form</field> -->
+			<field name="view_mode">tree,form</field>
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Create Shop Grades
+				</p>
+			</field>
+		</record>
+
+
+		<menuitem id="grade_menu" name="Grades" parent="store_setting_menu"
+			action="store_grade_list_action" sequence="2" />
+
+
+	</data>
+</odoo>

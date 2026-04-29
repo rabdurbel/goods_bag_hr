@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_attendance_mass_update_wizard_form" model="ir.ui.view">
+        <field name="name">hr.attendance.mass.update.wizard.form</field>
+        <field name="model">hr.attendance.mass.update.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Absent Update Attendance Status">
+                <sheet>
+                    <group>
+                        <group string="Employee Selection">
+                            <field name="employee_ids" widget="many2many_tags"
+                                   placeholder="Select employees (leave empty for all employees)" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Update Mode">
+                            <field name="update_mode" widget="radio"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Date Selection" attrs="{'invisible': [('update_mode', '=', 'date_range')]}">
+                            <field name="target_date"/>
+                        </group>
+                        <group string="Date Range Selection"
+                               attrs="{'invisible': [('update_mode', '=', 'single_date')]}">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <group string="Instructions">
+                        <p>If employees are selected: Update only selected employees</p>
+                        <p>If no employees selected: Update all employees</p>
+                        <p>Single Date Mode: Update records for one specific date</p>
+                        <p>Date Range Mode: Update records for a range of dates</p>
+                        <separator/>
+                        <p>This will set Status and Comment to empty, and Attendance Status to 'Device'</p>
+                        <p>Note: This action cannot be undone</p>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_update_attendance" string="Update Records" type="object"
+                            class="btn-primary" confirm="Are you sure you want to update the attendance records?"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_attendance_mass_update_wizard" model="ir.actions.act_window">
+        <field name="name">Mass Update Attendance Status</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.attendance.mass.update.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem name="Absent Update" id="absent_update_menu"
+              action="employee_late.action_hr_attendance_mass_update_wizard"
+              parent="employee_late.hr_support_menu"
+              groups="approval_module.general_group_hr_manager_user"
+    />
+</odoo>

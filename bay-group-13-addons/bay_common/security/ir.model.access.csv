@@ -1,0 +1,16 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_division_manager,division.manager,model_division,common_group_manager,1,1,1,1
+access_division_user,division.user,model_division,common_group_user,1,0,0,0
+
+access_district_manager,district.manager,model_district,common_group_manager,1,1,1,1
+access_district_user,district.user,model_district,common_group_user,1,0,0,0
+
+access_zone_manager,zone.manager,model_store_zone,common_group_manager,1,1,1,1
+access_zone_user,zone.user,model_store_zone,common_group_user,1,0,0,0
+
+access_dis_thana_manager,district.thana.comman,model_district_thana,common_group_manager,1,1,1,1
+access_dis_thana_user,district.thana.comuser,model_district_thana,common_group_user,1,0,0,0
+
+access_company_unit_manager,company_unit.manager,model_company_unit,common_group_manager,1,1,1,1
+access_company_unit_user,company_unit.user,model_company_unit,common_group_user,1,0,0,0
+access_company_unit_employee,company_unit.employee,bay_common.model_company_unit,base.group_user,1,0,0,0

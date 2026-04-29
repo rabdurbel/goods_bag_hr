@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="daily_attendance_summary_wizard_form" model="ir.ui.view">
+        <field name="name">daily.attendance.summary.wizard.form</field>
+        <field name="model">daily.attendance.summary.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Daily Attendance Report">
+                <div>
+                    <p>Daily Attendance Summary Report</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="date"/>
+                        <field name="company" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Attendance Report" class="btn btn-primary" type="object"
+                            name="daily_attendance_summary_generate" icon="fa-file"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="daily_attendance_summary_wizard_action" model="ir.actions.act_window">
+        <field name="name">Daily Attendance Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">daily.attendance.summary.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

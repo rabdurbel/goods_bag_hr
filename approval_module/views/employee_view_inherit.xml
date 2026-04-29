@@ -1,0 +1,38 @@
+<odoo>
+    <record id="hr_employee_approvar_form" model="ir.ui.view">
+        <field name="name">hr.employee.approver.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page name="approval" string="Approvars"
+                      groups="approval_module.general_group_hr_manager_user,approval_module.general_group_unit_user,approval_module.general_group_management_user">
+                    <field name="approver_line_ids" string="Approvars" widget="one2many_list">
+                        <tree string="Approvars" editable="bottom">
+                            <field name="employee_approver" options="{'no_create': True}"/>
+                            <field name="state"/>
+                            <field name="approver_line_id"/>
+                            <button name="confirm_approver" type="object" string="Confirm" class="btn-primary"
+                                    attrs="{'invisible': [('approver_line_id', '=', False)]}"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_users_approvar_form" model="ir.ui.view">
+        <field name="name">res.users.approver.form</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="after">
+                <page name="approvers" string="Responsible For">
+                    <group>
+                        <field name="responsible_for_employee" widget="many2many_tags"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

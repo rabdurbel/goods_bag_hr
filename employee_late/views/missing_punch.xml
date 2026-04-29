@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="missing_punch_view_tree_view" model="ir.ui.view">
+        <field name="name">missing.punch.view.tree</field>
+        <field name="model">missing.punch</field>
+        <field name="arch" type="xml">
+            <tree string="Punch" decoration-success="state == 'validate'" decoration-warning="state != 'validate'">
+                <field name="employee" options='{"no_create": True}'/>
+                <field name="company" options='{"no_create": True}'/>
+                <field name="missing_date"/>
+                <field name="in_punch"/>
+                <field name="out_punch"/>
+                <field name="reason"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="missing_punch_view_form" model="ir.ui.view">
+        <field name="name">missing.punch.view.form</field>
+        <field name="model">missing.punch</field>
+        <field name="arch" type="xml">
+            <form string="Missing Punch">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            groups="approval_module.leave_approve_group_officer_user"
+                            attrs="{'invisible': [('state', 'in', ['confirm','department', 'hr','unit', 'validate'])]}"/>
+                    <button name="action_validate" type="object" string="Approve"
+                            attrs="{'invisible': [('state', 'in', ['draft','validate'])]}"
+                            groups="approval_module.leave_approve_group_hr_manager_user"/>
+                    <field name="state" clickable="1" widget="statusbar" statusbar_visible="draft,confirm,department,hr,unit,validate"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee" options='{"no_create": True}'/>
+                            <field name="company" options='{"no_create": True}'/>
+                            <field name="missing_date"/>
+                        </group>
+                        <group>
+                            <field name="in_punch"/>
+                            <field name="out_punch"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="o_attachment_preview"/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="missing_punch_approve_action" model="ir.actions.act_window">
+        <field name="name">Punch Approve Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">missing.punch</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{
+            'group_by': ['company', 'missing_date']
+            }
+        </field>
+    </record>
+
+    <record id="missing_punch_approved_action" model="ir.actions.act_window">
+        <field name="name">Approved Punch</field>
+        <field name="res_model">missing.punch</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{
+            'group_by': ['company', 'missing_date']
+            }
+        </field>
+        <field name="domain">[('state', '=', 'validate')]</field>
+    </record>
+
+    <record id="pending_list_missing_punch_action" model="ir.actions.act_window">
+        <field name="name">Pending Punch</field>
+        <field name="res_model">missing.punch</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{
+            'group_by': ['company', 'missing_date']
+            }
+        </field>
+        <field name="domain">[
+            ('state', '!=', 'validate'),
+            ]
+        </field>
+    </record>
+
+    <menuitem name="Punch Missing" id="missing_punch_manu_id"
+              parent="hr_attendance.menu_hr_attendance_root"
+              sequence="24"/>
+    <menuitem name="Punch Details" id="missing_punch_create_manu_id"
+              action="employee_late.missing_punch_approve_action"
+              parent="employee_late.missing_punch_manu_id"
+              sequence="1"/>
+    <menuitem name="Pending Punch" id="missing_punch_pending_create_manu_id"
+              action="employee_late.pending_list_missing_punch_action"
+              parent="employee_late.missing_punch_manu_id"
+              sequence="2"/>
+    <menuitem name="Approved Punch" id="missing_punch_approved_create_manu_id"
+              action="employee_late.missing_punch_approved_action"
+              parent="employee_late.missing_punch_manu_id"
+              sequence="3"/>
+</odoo>

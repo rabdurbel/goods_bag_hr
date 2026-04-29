@@ -1,0 +1,49 @@
+<odoo>
+    <!-- HR Process Name Tree View -->
+    <record id="view_hr_process_name_tree" model="ir.ui.view">
+        <field name="name">hr.process.name.tree</field>
+        <field name="model">hr.process.name</field>
+        <field name="arch" type="xml">
+            <tree string="HR Process">
+                <field name="name"/>
+<!--                <field name="section_id"/>-->
+<!--                <field name="line_id"/>-->
+            </tree>
+        </field>
+    </record>
+
+    <!-- HR Process Name Form View -->
+    <record id="view_hr_process_name_form" model="ir.ui.view">
+        <field name="name">hr.process.name.form</field>
+        <field name="model">hr.process.name</field>
+        <field name="arch" type="xml">
+            <form string="HR Process">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+
+<!--                        <field name="section_id"/>-->
+<!--                        <field name="line_id"/>-->
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- HR Process Name Action -->
+    <record id="action_hr_process_name" model="ir.actions.act_window">
+        <field name="name">HR Process</field>
+        <field name="res_model">hr.process.name</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create HR Process Names
+            </p>
+        </field>
+    </record>
+
+    <!-- HR Process Name Menu -->
+
+    <menuitem id="menu_hr_process_name" name="HR Process" parent="bay_hr_employee.menu_hr_employee_settings_root" action="action_hr_process_name" sequence="3"/>
+</odoo>

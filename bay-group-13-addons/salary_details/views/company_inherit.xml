@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherited_company_view_form" model="ir.ui.view">
+        <field name="name">inherited.company.view.form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='favicon']" position="after">
+                <separator/>
+                <p>Bank Information</p>
+                <field name="bank_name"/>
+                <field name="bank_branch"/>
+                <field name="bank_address"/>
+                <field name="account_name"/>
+                <field name="account_number"/>
+                <separator/>
+                <p>Signatory Designation for Salary Sheet</p>
+                <field name="signatory_designation"/>
+                <separator/>
+                <p>Signatory For Salary</p>
+                <field name="signatory"/>
+                <field name="signatory_two"/>
+                <separator/>
+                <p>Forwarding Signatory Designation</p>
+                <field name="forward_signatory_designation_one_name" placeholder="MR. ..."/>
+                <field name="forward_signatory_designation_one" placeholder="MD"/>
+                <field name="forward_signatory_designation_two_name" placeholder="MR. ..."/>
+                <field name="forward_signatory_designation_two" placeholder="MD.."/>
+                <separator/>
+                <p>Forwarding Signatory</p>
+                <field name="forward_signatory_one"/>
+                <field name="forward_signatory_two"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

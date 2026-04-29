@@ -1,0 +1,8 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_meal_meal,meal.meal,model_meal_meal,,1,1,1,0
+access_meal_meal_manager,meal.meal.manager,model_meal_meal,approval_module.meal_access_manager,1,1,1,1
+access_company_meal,company_meal,model_company_meal,,1,1,1,0
+access_company_meal_manager,company.meal.manager,model_company_meal,approval_module.meal_access_manager,1,1,1,1
+access_meal_config,meal_config,model_meal_config,,1,1,1,0
+access_meal_report_wizard,meal_report_wizard,model_meal_report_wizard,base.group_user,1,0,0,0
+access_canteen_canteen,canteen_canteen,model_canteen_canteen,,1,1,1,1

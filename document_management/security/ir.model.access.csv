@@ -1,0 +1,7 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_document_type,access_document_type,model_custom_document_type,,1,1,1,0
+access_document_subtype,access_document_subtype,model_custom_document_sub_type,,1,1,1,0
+access_document_subtype_two,access_document_subtype_two,model_custom_document_sub_type_two,,1,1,1,0
+access_document_management_user,access_document_management_user,model_custom_document_management,,1,1,1,0
+access_document_management_admin,access_document_management_admin,model_custom_document_management,base.group_system,1,1,1,1
+access_document_management_line,access_document_management_line,model_custom_document_line,,1,1,1,1

@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+		<record id="inherited_stock_location_view_form_inherit_store"
+			model="ir.ui.view">
+			<field name="name">inherited.stock.location.inherit.store.form
+			</field>
+			<field name="model">stock.location</field>
+			<field name="inherit_id" ref="stock.view_location_form" />
+			<field name="mode">primary</field>
+			<!-- <field name="priority" eval="17" /> -->
+			<field name="arch" type="xml">
+				<xpath expr="//form" position="replace">
+					<form string="Stock Location">
+						<!-- <xpath expr="//form/sheet/div[@name='button_box']" position="replace"> -->
+						<header><!-- <div class="oe_button_box" name="button_box"> -->
+							<button name="action_confirm" type="object"
+								string="Confirm" states="draft" class="oe_highlight"
+								confirm="Are you sure you want to confirm?"
+								groups="bay_merchandising.merchandising_group_manager" />
+							<button name="action_done" type="object" string="Done"
+								states="confirm" class="oe_highlight"
+								confirm="Are you sure you want to done?"
+								groups="bay_merchandising.merchandising_group_manager" />
+							<button name="action_cancel" type="object" string="Cancel"
+								states="confirm,done" confirm="Are you sure you want to cancel?"
+								groups="bay_merchandising.merchandising_group_manager" />
+							<button name="action_draft" type="object"
+								string="Send To Draft" states="confirm,cancel"
+								class="oe_highlight"
+								groups="bay_merchandising.merchandising_group_manager" />
+							<field name="state" widget="statusbar" />
+						</header><!-- </div> -->
+						<!-- </xpath> -->
+						<!-- <label for="name" position="replace"> </label> -->
+						<sheet>
+
+							<widget name="web_ribbon" title="Archived"
+								bg_color="bg-danger"
+								attrs="{'invisible': [('active', '=', True)]}" />
+							<field name="image" widget='image' class="oe_avatar" />
+
+							<!-- <label for="name" class="oe_edit_only"/> -->
+
+							<!-- <xpath expr="//h1" position="replace"> <form> <sheet> -->
+
+							<div class="oe_title">
+								<h1>
+									<field name="name" placeholder="Name" required="True"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+								</h1>
+								<field name="store_no" readonly='1'
+												style="font-size:14px; font-weight:bold;" />	
+								<field name="usage" invisible="1" />
+							</div>
+
+							<group>
+								<group>
+									<field name="company_id"
+										groups="base.group_multi_company"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="location_type" attrs="{'readonly': [ ('state', 'not in', ['draft'])]}"/>
+									<field name="store_address" string="Address" />
+									<field name="mobile" widget="phone"/>
+									<field name="phone" widget="phone"/>
+									<field name="email" widget="email"/>
+									<field name="vat_reg" string="VAT Reg. No." />
+									<field name="login_lock" />
+								</group>
+								<group>
+									<field name="division_id"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="district_id"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+										domain="[('division_id', '=', division_id)]"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<!-- attrs="{'invisible': [('division_id','=', False)]}" -->
+									<field name="store_zone_id"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" /><!-- -->
+									<field name="area_manager_id"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+									<field name="store_manager_id" string="Location Manager"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+
+								</group>
+							</group>
+
+							<!-- <group></group> -->
+							<group>
+								<!-- <group>
+									<field name="store_classification_id"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+									<field name="grade_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}" 
+										required="True" attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="class_grade_id"
+										domain="[('classification_id', '=', store_classification_id)]"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+									<field name="distrb_thongs_grade_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}" 
+										required="True" /> <field name="distrb_except_thongs_grade_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}" 
+										required="True" />
+
+								</group> -->
+								<!-- <group>
+								</group> -->
+								<!-- <separator string="Display Capacity" colspan="12" /> -->
+								<group string="Display Capacity">
+									<field name="store_shelf"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="store_hanging"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<!-- </group> -->
+									<field name="display_area"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+								</group>
+
+								<!-- <separator string="Internal Go Down" colspan="12" /> -->
+								<group string="Internal Go-Down">
+									<field name="store_area"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="shop_capacity"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+								</group>
+
+								<separator string="Location Agreement Details"
+									colspan="12"></separator>
+								<group>
+									<field name="agreement_signup_date"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="agreement_expire_date"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="shop_type_id"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<!-- <field name='shop_type_id_name' invisible="1" attrs="{'readonly': 
+										[ ('state', 'not in', ['draft'])]}" /> -->
+									<field name='joint_venture_flag' invisible="1" />
+									<field name='rented_flag' invisible="1" />
+
+									<field name="commission"
+										attrs="{'invisible': [('joint_venture_flag','=', False)], 'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="rent"
+										attrs="{'invisible': [('rented_flag','=', False)], 'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="increment_rate"
+										attrs="{'invisible': [('rented_flag','=', False)], 'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="renew_month"
+										attrs="{'invisible': [('rented_flag','=', False)], 'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="last_renew_date"
+										attrs="{'invisible': [('rented_flag','=', False)], 'readonly': [ ('state', 'not in', ['draft'])]}" />
+									<field name="before_notification_day"
+										attrs="{'invisible': [('rented_flag','=', False)], 'readonly': [ ('state', 'not in', ['draft'])]}" />
+								</group>
+								<group colspan="12">
+									<separator string="Land Owner Details" colspan="12"></separator>
+									<field name="land_owner_ids" nolabel="1"
+										attrs="{'readonly': [ ('state', 'not in', ['draft'])]}">
+										<tree string="Land Owner Details" editable="bottom">
+											<field name="name" />
+											<field name="phone" />
+											<field name="email" />
+											<field name="land_owner_address" />
+										</tree>
+									</field>
+								</group>
+							</group>
+							<notebook colspan="4">
+								<page string="Salesman Information"
+									name="Salesman Information" autofocus="autofocus">
+
+									<br />
+									<group>
+										<field name="shop_user_ids" nolabel="1"
+											options="{'no_open':True,'no_create':1,'no_create_edit':0}">
+											<tree create="false" delete="false" edit="true"
+												editable="bottom">
+												<field name="name" />
+												<field name="login" string="E-mail" />
+												<!-- <field name="sales_man_serial" string="Serial No."/> -->
+											</tree>
+										</field>
+									</group>
+
+								</page>
+								<page string="External Go-down" name="External Go-down">
+									<br />
+									<field name="godown_ids"
+										options="{'no_open':True,'no_create':1,'no_create_edit':1}" />
+								</page>
+								<page string="CCTV Link" name="CCTV Link">
+									<label for="cctv_link" string="CCTV Link"></label>
+									<br />
+									<field name="cctv_link" widget="url" />
+								</page>
+								<page string="Attachments" name="Attachments"
+									groups="bay_merchandising.merchandising_group_manager">
+									<label for="attachement_file_ids" string="Attachement"></label>
+									<br />
+									<br />
+									<field name="attachement_file_ids"
+										widget="many2many_binary" />
+								</page>
+
+							</notebook>
+							<field name="active" invisible="1" />
+							<field name="comment" placeholder="External note..." />
+						</sheet>
+					</form>
+				</xpath>
+				<!-- <xpath expr="//field[@name='location_id']" position="replace"></xpath> 
+					<xpath expr="//form/group" position="replace"></xpath> <xpath expr="//field[@name='comment']" 
+					position="replace"></xpath> -->
+			</field>
+		</record>
+
+		<record id="inherited_stock_loc_view_form_inherit_store_access"
+			model="ir.ui.view">
+			<field name="name">inherited.stock.location.inherit.store.form.custom
+			</field>
+			<field name="model">stock.location</field>
+			<field name="inherit_id"
+				ref="bay_merchandising.inherited_stock_location_view_form_inherit_store" />
+			<field name="groups_id"
+				eval="[(6, 0, [ref('bay_merchandising.merchandising_group_manager')])]" />
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='store_manager_id']"
+					position="attributes">
+					<attribute name="attrs"> {'readonly':[('state','in',['cancel'])]}
+					</attribute>
+				</xpath>
+				<xpath expr="//field[@name='area_manager_id']"
+					position="attributes">
+					<attribute name="attrs"> {'readonly':[('state','in',['cancel'])]}
+					</attribute>
+				</xpath>
+			</field>
+		</record>
+
+		<record id="inherited_stock_location_view_tree_inherit_store"
+			model="ir.ui.view">
+			<field name="name">inherited.stock.location.inherit.store.tree
+			</field>
+			<field name="model">stock.location</field>
+			<field name="inherit_id" ref="stock.view_location_tree2" />
+			<field name="mode">primary</field>
+			<field name="priority" eval="17" />
+			<field name="arch" type="xml">
+				<xpath expr="//tree" position="replace">
+					<tree>
+						<field name="name" />
+						<field name="location_type" />
+						<field name="store_no" />
+						<!-- <field name="store_classification_id" />
+						<field name="class_grade_id" /> -->
+						<!-- <field name="distrb_thongs_grade_id" /> <field name="distrb_except_thongs_grade_id" 
+							/> -->
+						<field name="store_zone_id" />
+						<field name="area_manager_id" />
+						<field name="store_manager_id" string="Location Manager" />
+						<field name="mobile" />
+						<field name="phone" />
+						<field name="email" />
+						<field name="state" />
+						<field name="usage" invisible="1" />
+						<!-- <field name="is_retail" /> -->
+						<field name="login_lock" />
+						<field name="company_id" />
+					</tree>
+				</xpath>
+			</field>
+		</record>
+
+		<record id="inherited_store_location_view_search_inherit_store"
+			model="ir.ui.view">
+			<field name="name">inherited.stock.location.inherit.store.search
+			</field>
+			<field name="model">stock.location</field>
+			<field name="inherit_id" ref="stock.view_location_search" />
+			<field name="mode">primary</field>
+			<!-- <field name="priority" eval="17" /> -->
+			<field name="arch" type="xml">
+				<xpath expr="//search" position="replace">
+					<search>
+						<field name="name" />
+						<field name="location_type" />
+						<field name="store_no" />
+						<!-- <field name="class_grade_id" /> -->
+						<!-- <field name="distrb_thongs_grade_id" /> <field name="distrb_except_thongs_grade_id" 
+							/> -->
+						<!-- <field name="is_work_loc" /> -->
+						<!-- <field name="store_classification_id" /> -->
+						<field name="store_zone_id" />
+						<field name="district_id" />
+						<field name="division_id" />
+						<field name="store_manager_id" string="Location Manager" />
+						<field name="mobile" />
+						<field name="phone" />
+						<field name="email" />
+						<field name="area_manager_id" />
+						<field name="state" />
+						<field name="company_id" />
+						<field name="usage" invisible="1" />
+						
+						<filter name="draft" string="Draft"
+							domain="[('state','=','draft')]" />
+						<filter name="confirm" string="Confirmed"
+							domain="[('state','=','confirm')]" />
+						<filter name="done" string="Done"
+							domain="[('state','=','done')]" />
+						<filter name="cancel" string="Cancelled"
+							domain="[('state','=','cancel')]" />
+						<!-- <separator/> <filter name="is_retail" string="Is Retail" domain="[('is_retail','=',True)]" 
+							/> <filter name="is_retail" string="Non-Retail" domain="[('is_retail','=',False)]" 
+							/> -->
+						<separator />
+						<filter name="login_lock" string="Login Lock"
+							domain="[('login_lock','=',True)]" />
+					</search>
+				</xpath>
+			</field>
+		</record>
+
+		<record id="inherited_store_action"
+			model="ir.actions.act_window">
+			<field name="name">Work Locations</field>
+			<field name="res_model">stock.location</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id"
+				ref="inherited_stock_location_view_form_inherit_store" />
+			<field name="context">{'search_default_state':
+				'done','default_usage':'internal','default_is_work_loc':True}</field>
+			<field name="domain">[('is_work_loc','=',True)]</field>
+			<field name="search_view_id"
+				ref="inherited_store_location_view_search_inherit_store" />
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Create Work Locations
+				</p>
+			</field>
+		</record>
+
+		<record
+			id="action_inherited_stock_location_inherit_store_view_tree"
+			model="ir.actions.act_window.view">
+			<field name="sequence" eval="1" />
+			<field name="view_mode">tree</field>
+			<field name="view_id"
+				ref="inherited_stock_location_view_tree_inherit_store" />
+			<field name="act_window_id" ref="inherited_store_action" />
+		</record>
+
+		<!-- <menuitem id="inherited_store_menu" name="Shops" parent="bay_merchandising.merchandising_menu" 
+			action="inherited_store_action" sequence="5" /> -->
+
+		<menuitem id="inherited_store_menu" name="Work Locations"
+			parent="bay_merchandising.merchandising_common_menu"
+			action="inherited_store_action" sequence="5" />
+		
+		
+		<record id="inherited_stock_location_view_form_inherit_custom_main"
+			model="ir.ui.view">
+			<field name="name">inherited.stock.location.inherit.store.cust.main.form
+			</field>
+			<field name="model">stock.location</field>
+			<field name="inherit_id" ref="stock.view_location_form" />
+			<field name="arch" type="xml">
+				
+				<xpath expr="//field[@name='return_location']" position="after">
+					<field name="is_work_loc" />
+				</xpath> 
+				
+			</field>
+		</record>
+		
+		
+	</data>
+</odoo>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="leave_time_update_view_form" model="ir.ui.view">
+        <field name="name">leave.time.update.view.form</field>
+        <field name="model">leave.time.update</field>
+        <field name="arch" type="xml">
+            <form string="Leave Time Update">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_update_leave_time" type="object" string="Leave Time Update" class="btn-primary"/>
+                    <button name="action_update_travel_time" type="object" string="Travel time Update" class="btn-primary"/>
+                    <button name="action_fix_late_check_in" type="object" string="Late time Update" class="btn-primary"/>
+                    <button name="action_revert_late_check_in" type="object" string="Late time Revert" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="leave_time_update_action" model="ir.actions.act_window">
+        <field name="name">Leave Time Update</field>
+        <field name="res_model">leave.time.update</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+            id="hr_leave_time_update_support_menu"
+            name="Leave Time Update"
+            parent="employee_late.hr_support_menu"
+            sequence=""
+            action="leave_time_update_action"
+            groups="approval_module.beta_access_user"/>
+</odoo>

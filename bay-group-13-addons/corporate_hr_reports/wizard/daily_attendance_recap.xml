@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="daily_attendance_recap_wizard_form" model="ir.ui.view">
+        <field name="name">daily.attendance.recap.wizard.form</field>
+        <field name="model">daily.attendance.recap.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Daily Attendance Recap">
+                <div>
+                    <p>Daily Attendance Recap.</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="working_date"/>
+                        <field name="reporting_date" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="DailY Attendance Recap" class="btn btn-primary" type="object"
+                            name="daily_attendance_recap_generate" icon="fa-file-excel-o"/>
+                    <button string="DailY Attendance Recap" class="btn btn-info" type="object"
+                            name="daily_attendance_recap_pdf" icon="fa-file-pdf-o"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="daily_attendance_recap_wizard_action" model="ir.actions.act_window">
+        <field name="name">Daily Attendance Recap</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">daily.attendance.recap.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

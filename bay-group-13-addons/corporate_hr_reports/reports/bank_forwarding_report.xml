@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_bank_forwarding">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <p style="line-height: 1;">Ref:
+                        <span t-esc="report_datas.get('reference')"/>
+                    </p>
+                    <p style="line-height: 1;">Date:
+                        <span t-esc="report_datas.get('date')"/>
+                    </p>
+                    <p style="line-height: 1;">
+                        <span t-esc="report_datas.get('sender_designation')"/>
+                    </p>
+                    <p style="line-height: 1;">
+                        <span t-esc="report_datas.get('bank_name')"/>
+                    </p>
+                    <p style="line-height: 1;">
+                        <span t-esc="report_datas.get('branch')"/>
+                    </p>
+                    <p style="line-height: 1;">
+                        <span t-esc="report_datas.get('address')"/>
+                    </p>
+                    <h6>Subject:
+                        <b>
+                            <span t-esc="report_datas.get('subject')"/>
+                        </b>
+                    </h6>
+                    <p>Dear Sir,</p>
+                    <p style="line-height: 1;">
+                        Please transfer TK
+                        <b>
+                            <span t-esc="report_datas.get('total_amount')"/>
+                        </b>
+                        <b>(Taka In word:<span t-esc="report_datas.get('amount_in_words')"/>)
+                        </b>
+                        to our following employee bank accounts by debiting our
+                        Account No:
+                        <span t-esc="report_datas.get('account_number')"/>
+                        in the name of <span t-esc="report_datas.get('account_name')"/>
+                        maintained with you.
+                    </p>
+                    <p style="font-size: 13px; line-height: 1;">
+                        For better clarification we have provided you the soft copy of the data through e-mail from id
+                        number: ihassan.hohra@baygroupco.com sender name: Imran Hassan and affirm you the soft copy of
+                        data is true and exact with hard copy of data submitted to you. For any deviation with soft copy
+                        and hard we will be held responsible. For any quarry please contract with Imran Hassan; Mobile:
+                        01709995666.
+                    </p>
+                    <style>
+                        .table.table-sm.table-bordered td, .table.table-sm.table-bordered th {
+                        padding: 1px !important;
+                        border: 1px solid black;
+                        }
+                        .table.table-sm.table-bordered {
+                        border-collapse: collapse !important;
+                        }
+                    </style>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Employee Name</th>
+                                <th style="text-align:center;">A/C Number</th>
+                                <th style="text-align:right;">Amount (Tk.)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report_datas.get('report_data', [])" t-as="line">
+                                <tr>
+                                    <td>
+                                        <span t-esc="line.get('sl')"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="line.get('employee_name')"/>
+                                    </td>
+                                    <td style="text-align:center;">
+                                        <span t-esc="line.get('account_number')"/>
+                                    </td>
+                                    <td style="text-align:right;">
+                                        <span t-esc="line.get('amount')"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td colspan="3" style="text-align:center">
+                                    <strong>Total Amount:</strong>
+                                </td>
+                                <td>
+                                    <strong>
+                                        <span t-esc="report_datas.get('total_amount')"/>
+                                    </strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>In word:
+                        <span t-esc="report_datas.get('amount_in_words')"/>
+                    </p>
+
+                    <p>
+                        Your early action in this regard will be highly appreciated.
+                        <br/>
+                        Thanking You,
+                    </p>
+                    <div class="footer" style="padding-top: 5px;">
+                        <div class="row" style="height:400px; padding-bottom: 20px !important; text-align:center;">
+                            <div class="col-6" style="text-align:left;">
+                                <p style="text-align:left">
+                                    <t t-if="report_datas['signatory']">
+                                        <img t-att-src="'data:image/png;base64,' + report_datas['signatory']"
+                                             alt="Signature" style="width: 50px; height: 30px;"/>
+                                        <br/>
+                                        ___________________________
+                                    </t>
+                                    <p style="line-height:.5px">
+                                        <t t-esc="report_datas['forward_signatory_designation_one_name']"/>
+                                    </p>
+                                    <p style="line-height:.5px">
+                                        <t t-esc="report_datas['forward_signatory_designation_one']"/>
+                                    </p>
+                                    <br/>
+                                </p>
+                            </div>
+                            <div class="col-6" style="text-align:right;">
+                                <p style="text-align:right">
+                                    <t t-if="report_datas['signatory_two']">
+                                        <img t-att-src="'data:image/png;base64,' + report_datas['signatory_two']"
+                                             alt="Signature" style="width: 50px; height: 30px;"/>
+                                        <br/>
+                                        ___________________________
+                                    </t>
+                                    <p style="line-height:.5px">
+                                        <t t-esc="report_datas['forward_signatory_designation_two_name']"/>
+                                    </p>
+                                    <p style="line-height:.5px">
+                                        <t t-esc="report_datas['forward_signatory_designation_two']"/>
+                                    </p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_no_header_footer_internal" inherit_id="web.internal_layout">
+        <!-- Removing the header -->
+        <xpath expr="//div[@class='header']" position="replace">
+        </xpath>
+    </template>
+</odoo>

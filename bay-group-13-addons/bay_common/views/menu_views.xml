@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data>
+		<!-- top level menu: no parent -->
+		<menuitem id="root_common_menu" name="Planning" sequence="10"
+			groups="common_group_manager,common_group_user,base.group_system,base.group_erp_manager" />
+		
+		<menuitem id="common_menu" name="Planning" parent="root_common_menu"
+			sequence="1" groups="common_group_manager,common_group_user,base.group_system,base.group_erp_manager" />
+		
+		<!-- <record id="base.menu_board_root"
+			model="ir.ui.menu">
+			<field name="groups_id"
+				eval="[(6,0,[ref('base.group_system')])]" />
+		</record> -->
+			
+	</data>
+</odoo>

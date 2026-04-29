@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="thana_view_form" model="ir.ui.view">
+            <field name="name">district.thana.form</field>
+            <field name="model">district.thana</field>
+            <field name="arch" type="xml">
+                <form string="Thana Form">
+                    <sheet>
+                        <group>division_id
+                            <group>
+                                <!--<field name="country_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>-->
+                                <field name="district_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                       />
+                                <field name="name" options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                       attrs="{'invisible': [('district_id','=', False)]}"/>
+                            </group>
+                            <group></group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="thana_view_tree" model="ir.ui.view">
+            <field name="name">district.thana.tree</field>
+            <field name="model">district.thana</field>
+            <field name="arch" type="xml">
+                <tree string="District tree">
+                    <field name="name"/>
+                    <field name="district_id"/>
+                    <!--<field name="country_id"/>-->
+                </tree>
+            </field>
+        </record>
+
+        <record id="thana_view_search" model="ir.ui.view">
+            <field name="name">district.thana.search</field>
+            <field name="model">district.thana</field>
+            <field name="arch" type="xml">
+                <search>
+                    <group expand="0" string="Group By">
+                        <!--<filter name="group_country" string="Country" context="{'group_by':'country_id'}"/>-->
+                        <filter name="group_district" string="District" context="{'group_by':'district_id'}"/>
+                    </group>
+
+                </search>
+            </field>
+        </record>
+
+        <record id="thana_list_action" model="ir.actions.act_window">
+            <field name="name">Thanas</field>
+            <field name="res_model">district.thana</field>
+            <!-- <field name="type">ir.actions.act_window</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create Thanas
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="thana_menu" name="Thanas" parent="common_menu"
+                  action="thana_list_action" sequence="15"/>
+    </data>
+</odoo>

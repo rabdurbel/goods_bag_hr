@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_employee_task_management_user,access.hr.employee.task.management.user,model_hr_employee_task_management,,1,1,1,0
+

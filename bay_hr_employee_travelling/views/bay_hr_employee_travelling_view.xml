@@ -1,0 +1,308 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="bay_hr_employee_travelling.form">
+            <field name="name">Employee Travelling Form</field>
+            <field name="model">bay_hr_employee_travelling</field>
+            <field name="arch" type="xml">
+                <form string="Employee Travelling Form">
+
+                    <header>
+                        <button name="button_confirm" string="Confirm"
+                                type="object" groups="approval_module.leave_approve_group_officer_user"
+                                attrs="{'invisible': [('state', 'in', ('confirm', 'cancel','validate', 'validate1', 'hr', 'unit', 'management', 'refuse'))]}"/>
+                        <button name="approve_travel_state" string="Approve Travel"
+                                type="object" groups="approval_module.leave_approve_group_department_user"
+                                attrs="{'invisible': [('state', 'in', ('draft', 'cancel','validate', 'refuse'))]}"/>
+                        <button name="button_cancel" string="Cancel"
+                                type="object"
+                                groups="approval_module.leave_approve_group_management_user, approval_module.leave_approve_group_unit_user, approval_module.leave_approve_group_hr_manager_user, approval_module.leave_approve_group_department_user"
+                                attrs="{'invisible': [('state', 'in', ('draft', 'cancel', 'confirm'))]}"/>
+                        <button name="button_draft" string="Reset to Draft"
+                                type="object" groups="approval_module.leave_approve_group_officer_user"
+                                attrs="{'invisible': [('state', 'in', ('draft','validate', 'validate1', 'hr', 'unit', 'management',))]}"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+
+                    <sheet>
+                        <group name="main" string="Employee Travelling Form">
+                            <group>
+                                <field name="company_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>
+                                <field name="employee_id" options="{'no_open':True,'no_create':1,'no_create_edit':1}"
+                                       domain="[('company_id', '=', company_id)]"/>
+                                <field name="date"/>
+                            </group>
+                            <group>
+                                <field name="designation_id"
+                                       options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>
+                                <field name="department_id"
+                                       options="{'no_open':True,'no_create':1,'no_create_edit':1}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Travelling Program">
+                                <field name="employee_travelling_line_ids"
+                                       mode="tree" options="{'reload_whole_on_button': true}">
+                                    <tree create="true" string="Travelling Program">
+                                        <field name="travel_date"/>
+                                        <field name="travel_time" widget="float_time"/>
+                                        <field name="travel_time_to" widget="float_time"/>
+                                        <field name="location_from"/>
+                                        <field name="location_to"/>
+                                        <field name="purpose_of_visit"/>
+                                    </tree>
+                                    <form string="Travelling Program" create="false">
+                                        <group>
+                                            <group>
+                                                <field name="travel_date"/>
+                                                <field name="travel_time" widget="float_time"/>
+                                                <field name="travel_time_to" widget="float_time"/>
+                                            </group>
+                                            <group>
+                                                <field name="location_from"/>
+                                                <field name="location_to"/>
+                                            </group>
+                                            <group colspan="2">
+                                                <field name="purpose_of_visit"/>
+                                            </group>
+                                        </group>
+                                        <!--                    <group string="Travel Expenses">-->
+                                        <field name="travelling_expense_ids"
+                                               mode="tree" options="{'reload_whole_on_button': true}">
+                                            <tree delete="true">
+                                                <field name="travel_expense_date"/>
+                                                <field name="location_from"/>
+                                                <field name="location_to"/>
+                                                <field name="transport_mode"/>
+                                                <field name="transport_cost"/>
+                                                <field name="lodge"/>
+                                                <field name="daily_allowance"/>
+                                                <field name="refreshment"/>
+                                                <field name="other_entertainment"/>
+                                                <field name="total" readonly="1" force_save="1"/>
+                                            </tree>
+                                            <form string="Travelling Expenses" create="false" edit="false">
+                                                <group>
+                                                    <group>
+                                                        <field name="travel_expense_date"/>
+                                                        <field name="location_from"/>
+                                                        <field name="location_to"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="transport_mode"/>
+                                                        <field name="transport_cost"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="lodge"/>
+                                                        <field name="daily_allowance"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="refreshment"/>
+                                                        <field name="other_entertainment"/>
+                                                    </group>
+                                                    <group colspan="2">
+                                                        <field name="total" readonly="1"/>
+                                                    </group>
+                                                </group>
+                                            </form>
+                                        </field>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- explicit list view definition -->
+        <record model="ir.ui.view" id="bay_hr_employee_travelling.list">
+            <field name="name">Employee Travelling List</field>
+            <field name="model">bay_hr_employee_travelling</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="employee_id"/>
+                    <field name="designation_id"/>
+                    <field name="department_id"/>
+                    <field name="company_id"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="bay_hr_employee_travelling_filter" model="ir.ui.view">
+            <field name="name">bay_hr_employee_travelling_filter</field>
+            <field name="model">bay_hr_employee_travelling</field>
+            <field name="arch" type="xml">
+                <search string="Search Travelling">
+                    <field name="employee_id" string="Name"/>
+                    <!-- Rename the existing filter -->
+                    <filter domain="[('state', '=', 'confirm')]" string="Waiting For Department Approval"
+                            name="confirm"/>
+                    <filter domain="[('state', '=', 'validate1')]" string="Waiting For HR Approval" name="validate1"/>
+                    <filter domain="[('state', '=', 'hr')]" string="Waiting For Unit Approval" name="hr"/>
+                    <filter domain="[('state', '=', 'unit')]" string="Waiting For Management Approval" name="unit"/>
+                    <filter string="Approved Leave" domain="[('state', '=', 'validate')]" name="validated"/>
+                    <filter name="current_previous_month"
+                            string="Current and Previous Month"
+                            domain="[('date', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')),
+                 ('date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%%Y-%%m-%%d'))]"/>
+                </search>
+            </field>
+        </record>
+
+
+        <!-- actions opening views on models -->
+        <record model="ir.actions.act_window" id="bay_hr_employee_travelling_action_window">
+            <field name="name">Employee Travelling</field>
+            <field name="res_model">bay_hr_employee_travelling</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{
+                'group_by': ['company_id', 'date'],
+                'search_default_current_previous_month': 1
+                }
+            </field>
+<!--            <field name="domain">-->
+<!--                ['|', '|',-->
+<!--                ('employee_id.user_id', '=', uid),-->
+<!--                ('employee_id.approver_line_ids.employee_approver.user_id', '=', uid),-->
+<!--                ('employee_id', '!=', False)-->
+<!--                ]-->
+<!--            </field>-->
+            <field name="domain">
+                [('employee_id', '!=', False),
+                '|', '|', '|',
+                ('employee_id.user_id', '=', uid),
+                ('employee_id.approver_line_ids.employee_approver.user_id', '=', uid),
+                ('employee_id.department_id.manager_id.user_id', '=', uid),
+                ('employee_id.department_id.member_ids.user_id', '=', uid)
+                ]
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="bay_hr_employee_travelling_manager_action_window">
+            <field name="name">Employee Travelling (All Access)</field>
+            <field name="res_model">bay_hr_employee_travelling</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{
+                'group_by': ['company_id', 'date'],
+                'search_default_current_previous_month': 1
+            }</field>
+            <field name="domain">[]</field>
+        </record>
+
+        <record id="approved_list_travel_action" model="ir.actions.act_window">
+            <field name="name">Approved Travel</field>
+            <field name="res_model">bay_hr_employee_travelling</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{
+                'group_by': ['company_id', 'date'],
+                'search_default_current_previous_month': 1
+                }
+            </field>
+<!--            <field name="domain">-->
+<!--                [-->
+<!--                ('state', '=', 'validate'),-->
+<!--                '|',-->
+<!--                ('employee_id.user_id', '=', uid),-->
+<!--                ('employee_id.approver_line_ids.employee_approver.user_id', '=', uid)-->
+<!--                ]-->
+<!--            </field>-->
+            <field name="domain">
+                [
+                ('state', '=', 'validate'),
+                '|', '|', '|',
+                ('employee_id.user_id', '=', uid),
+                ('employee_id.approver_line_ids.employee_approver.user_id', '=', uid),
+                ('employee_id.department_id.manager_id.user_id', '=', uid),
+                ('employee_id.department_id.member_ids.user_id', '=', uid)
+                ]
+            </field>
+        </record>
+
+        <record id="pending_list_travel_action" model="ir.actions.act_window">
+            <field name="name">Pending Travel</field>
+            <field name="res_model">bay_hr_employee_travelling</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{
+                'group_by': ['company_id', 'date'],
+                'search_default_current_previous_month': 1
+                }
+            </field>
+<!--            <field name="domain">-->
+<!--                [-->
+<!--                ('state', '!=', 'validate'),-->
+<!--                '|',-->
+<!--                ('employee_id.user_id', '=', uid),-->
+<!--                ('employee_id.approver_line_ids.employee_approver.user_id', '=', uid)-->
+<!--                ]-->
+<!--            </field>-->
+            <field name="domain">
+                [
+                ('state', '!=', 'validate'),
+                '|', '|', '|',
+                ('employee_id.user_id', '=', uid),
+                ('employee_id.approver_line_ids.employee_approver.user_id', '=', uid),
+                ('employee_id.department_id.manager_id.user_id', '=', uid),
+                ('employee_id.department_id.member_ids.user_id', '=', uid)
+                ]
+            </field>
+        </record>
+
+        <record id="pending_list_travel_manager_action" model="ir.actions.act_window">
+            <field name="name">Pending Travel (All Access)</field>
+            <field name="res_model">bay_hr_employee_travelling</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{
+                'group_by': ['company_id', 'date'],
+                'search_default_current_previous_month': 1
+            }</field>
+            <field name="domain">[('state', '!=', 'validate')]</field>
+        </record>
+
+
+        <!-- Top menu item -->
+        <menuitem name="Travelling" id="bay_hr_employee_travelling_menu_root" sequence="95"/>
+        <menuitem name="Employee Travelling" id="employee_travelling_tree"
+                  parent="bay_hr_employee_travelling_menu_root"
+                  groups="bay_hr_employee_travelling.bay_hr_group_travelling_manager,approval_module.leave_approve_group_officer_user"
+                  action="bay_hr_employee_travelling_action_window" sequence="2"/>
+        <menuitem name="Employee Travelling (All Access)" id="employee_travelling_manager_tree"
+                  parent="bay_hr_employee_travelling_menu_root"
+                  action="bay_hr_employee_travelling_manager_action_window"
+                  groups="bay_hr_group_travelling_manager"
+                  sequence="1"/>
+
+        <!--Menu for approval-->
+        <record id="pending_travel_list_id" model="ir.ui.menu">
+            <field name="name">Pending Travel</field>
+            <field name="parent_id" ref="bay_hr_employee_travelling.bay_hr_employee_travelling_menu_root"/>
+            <field name="groups_id" eval="[(6, 0, [ref('bay_hr_group_travelling')])]"/>
+            <field name="sequence">7</field>
+            <field name="action" ref="bay_hr_employee_travelling.pending_list_travel_action"/>
+        </record>
+
+        <record id="pending_travel_manager_list_id" model="ir.ui.menu">
+            <field name="name">Pending Travel (All Access)</field>
+            <field name="parent_id" ref="bay_hr_employee_travelling_menu_root"/>
+            <field name="groups_id" eval="[(6, 0, [ref('bay_hr_group_travelling_manager')])]"/>
+            <field name="sequence">6</field>
+            <field name="action" ref="pending_list_travel_manager_action"/>
+        </record>
+
+        <!--Menu for approval-->
+        <record id="approved_travel_list_id" model="ir.ui.menu">
+            <field name="name">Approved Travel</field>
+            <field name="parent_id" ref="bay_hr_employee_travelling.bay_hr_employee_travelling_menu_root"/>
+            <field name="groups_id" eval="[(6, 0, [])]"/>
+            <field name="sequence">8</field>
+            <field name="action" ref="bay_hr_employee_travelling.approved_list_travel_action"/>
+        </record>
+
+    </data>
+</odoo>

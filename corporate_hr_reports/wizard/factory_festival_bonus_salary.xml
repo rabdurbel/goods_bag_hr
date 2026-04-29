@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="factory_bonus_salary_wizard_form" model="ir.ui.view">
+        <field name="name">factory.bonus.salary.sheet.report.wizard.form</field>
+        <field name="model">factory.bonus.salary.sheet.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bonus Salary Report">
+                <div>
+                    <p>Bonus Salary Report</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="year"/>
+                        <field name="company" options="{'no_create': True}"/>
+                        <field name="festival_date"/>
+                        <field name="religion"/>
+                        <field name="festival_name"/>
+                        <field name="bonus_percent"/>
+                        <field name="fixed_bonus"/>
+                    </group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Bonus Salary Report" class="btn btn-primary" type="object"
+                            name="festival_bonus_sheet" icon="fa-file"/>
+                    <button string="Bonus Salary Generate" class="btn btn-primary" type="object"
+                            name="generate_bonus_salary_data" icon="fa-play"/>
+                    <button string="Bonus Salary" class="btn btn-primary" type="object"
+                            name="bonus_sheet_pdf" icon="fa-file-pdf-o"/>
+                    <button string="Top-Sheet" class="btn btn-primary" type="object"
+                            name="bonus_top_sheet" icon="fa-file-pdf-o"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="factory_bonus_salary_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Bonus Salary Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">factory.bonus.salary.sheet.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

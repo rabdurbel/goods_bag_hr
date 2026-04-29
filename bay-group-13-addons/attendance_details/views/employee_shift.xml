@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="employee_work_shift_tree">
+        <field name="name">employee.work.shift.tree</field>
+        <field name="model">employee.work.shift</field>
+        <field name="arch" type="xml">
+            <tree string="Shift List">
+                <field name="name"/>
+                <field name="shift_start_time"/>
+                <field name="shift_end_time"/>
+                <field name="shift_type"/>
+                <field name="company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="employee_work_shift_form">
+        <field name="name">employee.work.shift.form</field>
+        <field name="model">employee.work.shift</field>
+        <field name="arch" type="xml">
+            <form string="Shift Details">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="shift_start_time" widget="float_time"/>
+                            <field name="shift_end_time" widget="float_time"/>
+                        </group>
+                        <group>
+                            <field name="shift_type"/>
+                            <field name="company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action definition -->
+    <record id="action_employee_work_shift" model="ir.actions.act_window">
+        <field name="name">Employee Work Shifts</field>
+        <field name="res_model">employee.work.shift</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create a new work shift.
+            </p>
+        </field>
+    </record>
+
+</odoo>

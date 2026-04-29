@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="monthly_meal_format" model="report.paperformat">
+        <field name="name">Monthly Meal</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <report
+            id="meal_monthly_report_template_action"
+            model="meal.monthly.report"
+            string="Monthly Meal Report"
+            report_type="qweb-pdf"
+            name="meal_app.meal_monthly_report_template"
+            file="meal_app.meal_monthly_report_template"
+            print_report_name="'Meal_Report_' + object.date_from.strftime('%Y%m%d')"
+            paperformat="monthly_meal_format"
+    />
+
+    <template id="meal_monthly_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="container">
+                    <!-- Header Section -->
+                    <div class="text-center">
+                        <h2 class="report-title">Meal Monthly Report</h2>
+                        <div class="report-period">
+                            <strong>Period:</strong>
+                            <span t-esc="report_data['date_from']"/>
+                            to
+                            <span t-esc="report_data['date_to']"/>
+                        </div>
+                        <div class="report-days">
+                            <strong>Total Days:</strong>
+                            <span t-esc="report_data['total_days']"/>
+                        </div>
+                        <div class="rate-info">
+                            <strong>Meal Rate:</strong>
+                            <span t-esc="report_data['meal_rate']"/>
+                            |
+                            <strong>Employee Rate:</strong>
+                            <span t-esc="report_data['employee_rate']"/>
+                            |
+                            <strong>Company Rate:</strong>
+                            <span t-esc="report_data['company_rate']"/>
+                        </div>
+                    </div>
+
+                    <!-- Report Table -->
+                    <div class="table-container">
+                        <table class="table table-bordered meal-report-table">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="sl-col">SL</th>
+                                    <th class="name-col">Name</th>
+                                    <th class="designation-col">Designation</th>
+                                    <!-- Dynamic Date Columns -->
+                                    <t t-foreach="report_data['date_range_display']" t-as="day">
+                                        <th class="date-col">
+                                            <t t-esc="day"/>
+                                        </th>
+                                    </t>
+                                    <th class="total-col">Meals</th>
+                                    <th class="amount-col">Total</th>
+                                    <th class="emp-col">Emp</th>
+                                    <th class="company-col">Comp</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="report_data['companies']" t-as="company_block">
+                                    <!-- Company Row -->
+                                    <tr class="company-row">
+                                        <td colspan="35" style="font-weight:bold; background:#f0f0f0;">
+                                            <t t-esc="company_block['company_name']"/>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee Rows -->
+                                    <t t-foreach="company_block['employees']" t-as="employee">
+                                        <tr class="employee-row">
+                                            <td class="sl-col text-center" t-esc="employee['sl']"/>
+                                            <td class="name-col" t-esc="employee['name']"/>
+                                            <td class="designation-col" t-esc="employee['designation']"/>
+                                            <t t-foreach="employee['daily_meals']" t-as="meal_count">
+                                                <td class="meal-count text-center">
+                                                    <span t-if="meal_count > 0" t-esc="int(meal_count)"/>
+                                                    <span t-if="meal_count == 0" class="no-meal">-</span>
+                                                </td>
+                                            </t>
+                                            <td class="total-col text-center">
+                                                <strong t-esc="int(employee['total_meal'])"/>
+                                            </td>
+                                            <td class="amount-col text-center">
+                                                <strong t-esc="int(employee['total_amount'])"/>
+                                            </td>
+                                            <td class="emp-col text-center">
+                                                <strong t-esc="int(employee['employee_contribution'])"/>
+                                            </td>
+                                            <td class="company-col text-center">
+                                                <strong t-esc="int(employee['company_contribution'])"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </tbody>
+
+
+                            <!-- Footer with Totals -->
+                            <tfoot class="footer-container">
+                                <tr>
+                                    <td colspan="3" class="text-center">
+                                        <strong>Day Totals</strong>
+                                    </td>
+                                    <t t-foreach="range(len(report_data['date_range_display']))" t-as="i">
+                                        <td class="text-center">
+                                            <t t-set="day_total" t-value="0.0"/>
+                                            <t t-foreach="report_data['companies']" t-as="company_block">
+                                                <t t-foreach="company_block['employees']" t-as="emp">
+                                                    <t t-set="day_total"
+                                                       t-value="float(day_total) + float(emp['daily_meals'][i] or 0.0)"/>
+                                                </t>
+                                            </t>
+                                            <strong t-esc="round(day_total, 2)"/>
+                                        </td>
+                                    </t>
+                                    <td class="text-center">
+                                        <strong t-esc="int(report_data['total_meals'])"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <strong t-esc="int(report_data['total_amount'])"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <strong t-esc="int(report_data['total_employee_contribution'])"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <strong t-esc="int(report_data['total_company_contribution'])"/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Summary Section -->
+                    <div class="summary-section">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="summary-card">
+                                    <h4>Summary</h4>
+                                    <p>
+                                        <strong>Total Employees:</strong>
+                                        <span t-esc="sum(len(company_block['employees']) for company_block in report_data['companies'])"/>
+
+                                    </p>
+                                    <p>
+                                        <strong>Total Meals:</strong>
+                                        <span t-esc="sum(sum(emp['total_meal'] for emp in company_block['employees']) for company_block in report_data['companies'])"/>
+                                    </p>
+                                    <p>
+                                        <strong>Total Amount:</strong>
+                                        <span t-esc="report_data['total_amount']"/>
+                                    </p>
+                                    <p>
+                                        <strong>Total Employee Contribution:</strong>
+                                        <span t-esc="report_data['total_employee_contribution']"/>
+                                    </p>
+                                    <p>
+                                        <strong>Total Company Contribution:</strong>
+                                        <span t-esc="report_data['total_company_contribution']"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generated Info -->
+                    <div class="generated-info text-center">
+                        <small>
+                            Generated on:
+                            <span t-esc="datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
+                        </small>
+                    </div>
+                </div>
+                <style>
+                    .container {
+                    padding: 10px;
+                    font-family: Arial, sans-serif;
+                    font-size: 8px;
+                    page-break-inside: auto !important;
+                    }
+                    .header {
+                    margin-bottom: 10px;
+                    padding-bottom: 8px;
+                    border-bottom: 1px solid #333;
+                    }
+                    .report-title {
+                    color: #2c3e50;
+                    margin-bottom: 6px;
+                    font-size: 14px;
+                    }
+                    .report-period, .report-days, .rate-info {
+                    margin-bottom: 3px;
+                    font-size: 9px;
+                    }
+                    .table-container {
+                    overflow-x: auto;
+                    margin-bottom: 10px;
+                    }
+                    .meal-report-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-size: 7px;
+                    table-layout: fixed;
+                    page-break-inside: auto;
+                    }
+                    .meal-report-table td, .meal-report-table th {
+                    word-wrap: break-word;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    text-align: center;
+                    padding: 1px;
+                    border: 1px solid #ddd;
+                    height: 16px;
+                    line-height: 1.1;
+                    }
+                    .table-header {
+                    font-weight: bold !important;
+                    color: black !important;
+                    background-color: #e6e6e6 !important;
+                    }
+                    .table-header th {
+                    padding: 3px 1px;
+                    text-align: center;
+                    font-weight: bold;
+                    border: 1px solid black;
+                    }
+                    .company-row td {
+                    background-color: #f0f0f0;
+                    font-weight: bold;
+                    text-align: center;
+                    padding: 3px;
+                    }
+                    .employee-row td {
+                    padding: 2px 1px;
+                    border: 1px solid #ddd;
+                    vertical-align: middle;
+                    }
+                    .employee-row {
+                    page-break-inside: avoid;
+                    }
+                    .company-row {
+                    page-break-inside: avoid;
+                    }
+                    .sl-col {
+                    width: 20px;
+                    }
+                    .name-col {
+                    width: 70px;
+                    text-align: left;
+                    }
+                    .designation-col {
+                    width: 70px;
+                    text-align: left;
+                    }
+                    .date-col {
+                    width: 18px;
+                    }
+                    .total-col, .amount-col, .emp-col, .company-col {
+                    width: 30px;
+                    }
+                    .meal-count {
+                    font-weight: 500;
+                    }
+                    .no-meal {
+                    color: #999;
+                    }
+
+                    /* Footer Styles - Separate from main table */
+                    .footer-container {
+                    margin-top: 5px;
+                    page-break-inside: avoid;
+                    }
+                    .meal-report-footer {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-size: 7px;
+                    table-layout: fixed;
+                    }
+                    .meal-report-footer td {
+                    padding: 2px 1px;
+                    border: 1px solid #ddd;
+                    text-align: center;
+                    height: 16px;
+                    line-height: 1.1;
+                    }
+                    .table-footer {
+                    background-color: #ecf0f1 !important;
+                    font-weight: bold;
+                    }
+                    .footer-label {
+                    width: 60px;
+                    text-align: center;
+                    font-weight: bold;
+                    }
+                    .footer-day-total {
+                    width: 18px;
+                    }
+                    .footer-total {
+                    width: 30px;
+                    }
+
+                    .summary-section {
+                    margin-top: 15px;
+                    page-break-inside: avoid;
+                    }
+                    .summary-card {
+                    background-color: #f8f9fa;
+                    padding: 8px;
+                    border-radius: 3px;
+                    border: 1px solid #dee2e6;
+                    font-size: 9px;
+                    }
+                    .summary-card h4 {
+                    color: #2c3e50;
+                    margin-bottom: 6px;
+                    border-bottom: 1px solid #ddd;
+                    padding-bottom: 2px;
+                    font-size: 11px;
+                    }
+                    .summary-card p {
+                    margin-bottom: 4px;
+                    font-size: 9px;
+                    }
+                    .generated-info {
+                    margin-top: 12px;
+                    padding-top: 6px;
+                    border-top: 1px solid #ddd;
+                    color: #6c757d;
+                    font-size: 8px;
+                    }
+                    .text-center { text-align: center; }
+                    .text-right { text-align: right; }
+                    .text-left { text-align: left; }
+
+                    @media print {
+                    .container {
+                    padding: 5px;
+                    font-size: 7px;
+                    }
+                    .meal-report-table, .meal-report-footer {
+                    font-size: 6px;
+                    }
+                    .meal-report-table td, .meal-report-table th,
+                    .meal-report-footer td {
+                    padding: 1px;
+                    height: 14px;
+                    }
+                    .meal-report-table thead {
+                    display: table-header-group !important;
+                    }
+
+                    .meal-report-table tfoot {
+                        display: table-footer-group !important;
+                    }
+
+                    .meal-report-table tbody {
+                        display: table-row-group !important;
+                    }
+                    .summary-section {
+                    page-break-inside: avoid;
+                    }
+                    .footer-container {
+                    page-break-inside: avoid;
+                    }
+                    .no-print {
+                    display: none;
+                    }
+                    .report-title {
+                    font-size: 12px;
+                    }
+                    .sl-col { width: 18px; }
+                    .name-col { width: 65px; }
+                    .designation-col { width: 65px; }
+                    .date-col { width: 16px; }
+                    .total-col, .amount-col, .emp-col, .company-col { width: 28px; }
+                    .footer-label { width: 55px; }
+                    .footer-day-total { width: 16px; }
+                    .footer-total { width: 28px; }
+                    }
+                </style>
+
+            </t>
+        </t>
+    </template>
+</odoo>

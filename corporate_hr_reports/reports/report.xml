@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="corporate_standard_paper_format" model="report.paperformat">
+        <field name="name">Corporate A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">45</field>
+        <field name="margin_bottom">28</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+    </record>
+
+    <record id="corporate_standard_attendance_format" model="report.paperformat">
+        <field name="name">Attendance A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">1</field>
+    </record>
+
+    <record id="corporate_standard_salary_sheet_paper_format" model="report.paperformat">
+        <field name="name">Corporate A4 Salary</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">10</field>
+    </record>
+
+    <record id="bank_forwarding_paperformat" model="report.paperformat">
+        <field name="name">Bank Forwarding</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">40</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="daily_attendance_recap_paperformat" model="report.paperformat">
+        <field name="name">Attendance Recap</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_spacing">10</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="bonus_sheet_paperformat" model="report.paperformat">
+        <field name="name">Festival Bonus</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_spacing">10</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="salary_certificate_paperformat" model="report.paperformat">
+        <field name="name">Salary Certificate</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="employee_tds_certificate_paperformat" model="report.paperformat">
+        <field name="name">TDS certificate</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">15</field>
+        <field name="margin_right">15</field>
+        <field name="header_line" eval="False"/>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- tds certificate report action-->
+    <report
+            id="action_employee_tds_certificate_report"
+            model="tds.certificate.wizard"
+            string="TDS Certificate"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.tds_certificate_template"
+            file="corporate_hr_reports.tds_certificate_template"
+            print_report_name="'TDS_Certificate_' + object.employee.name"
+            paperformat="employee_tds_certificate_paperformat"/>
+    />
+    <!-- Daily attendance report action-->
+    <report
+            id="action_daily_attendance_report"
+            string="daily report"
+            model="daily.attendance.report.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_daily_attendance_details_recap"
+            file="corporate_hr_reports.report_daily_attendance_details_recap"/>
+    <!-- monthly attendance report  -->
+    <report
+            id="action_monthly_attendance_report"
+            string="monthly attendance report"
+            model="monthly.employee.attendance.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.monthly_employee_attendance_report"
+            file="corporate_hr_reports.monthly_employee_attendance_report"
+            paperformat="corporate_standard_paper_format"/>
+
+    <report
+            id="action_individual_leave_generate_report"
+            string="Leave Report Status"
+            model="individual.leave.report.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_template_individual_leave_status"
+            file="corporate_hr_reports.report_template_individual_leave_status"/>
+
+    <report
+            id="action_salary_sheet_generate_report"
+            string="Salary Report"
+            model="direct.salary.sheet.report.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_template_salary_sheet"
+            file="corporate_hr_reports.report_template_salary_sheet"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+    />
+
+    <report
+            id="action_worker_salary_sheet_generate_report"
+            string="Worker Salary Report"
+            model="factory.salary.sheet.report.wizard"
+            report_type="qweb-html"
+            name="corporate_hr_reports.report_template_worker_salary_sheet"
+            file="corporate_hr_reports.report_template_worker_salary_sheet"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+    />
+
+    <report
+            id="action_salary_top_sheet_generate_report"
+            string="Salary Top Sheet"
+            model="direct.salary.sheet.report.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_template_salary_top_sheet"
+            file="corporate_hr_reports.report_template_salary_top_sheet"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+    />
+
+    <report
+            id="action_worker_salary_top_sheet_generate_report"
+            string="Worker Salary Top Sheet"
+            model="factory.salary.sheet.report.wizard"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_template_worker_salary_top_sheet"
+            file="corporate_hr_reports.report_template_worker_salary_top_sheet"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+    />
+
+    <report
+            id="action_bank_forwarding_report"
+            model="bank.forward"
+            string="Bank Forwarding Report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_bank_forwarding"
+            file="corporate_hr_reports.report_bank_forwarding"
+            paperformat="corporate_hr_reports.bank_forwarding_paperformat"
+            print_report_name="Bank_Forwarding_Report"
+    />
+
+    <report
+            id="action_bank_forwarding_report_factory"
+            model="factory.bank.forward"
+            string="Factory Bank Forwarding Report"
+            report_type="qweb-html"
+            name="corporate_hr_reports.report_bank_forwarding_factory"
+            file="corporate_hr_reports.report_bank_forwarding_factory"
+            paperformat="corporate_hr_reports.bank_forwarding_paperformat"
+            print_report_name="Bank_Forwarding_Report"
+    />
+
+    <report
+            id="action_cash_salary_report_factory"
+            model="factory.bank.forward"
+            string="Factory cash Salary Report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_cash_salary_template"
+            file="corporate_hr_reports.report_cash_salary_template"
+            paperformat="corporate_hr_reports.bonus_sheet_paperformat"
+            print_report_name="cash_salary_Report"
+    />
+
+    <report
+            id="action_bank_forwarding_bftn_report"
+            model="bank.forward.bftn"
+            string="Bank Forwarding BFTN Report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_bank_forwarding_bftn"
+            file="corporate_hr_reports.report_bank_forwarding_bftn"
+            paperformat="corporate_hr_reports.bank_forwarding_paperformat"
+            print_report_name="Bank_Forwarding_bftn_Report"
+    />
+
+    <report
+            id="action_bank_forwarding_bftn_report_increment"
+            model="bank.forward.bftn.increment"
+            string="Bank Forwarding BFTN increment Report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_bank_forwarding_bftn_increment"
+            file="corporate_hr_reports.report_bank_forwarding_bftn_increment"
+            paperformat="corporate_hr_reports.bank_forwarding_paperformat"
+            print_report_name="Bank_Forwarding_bftn_increment_Report"
+    />
+
+    <report
+            id="action_bank_forwarding_report_for_arrear"
+            model="bank.forward.increment"
+            string="Bank Forwarding Report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_bank_forwarding_for_arrear"
+            file="corporate_hr_reports.report_bank_forwarding_for_arrear"
+            paperformat="corporate_hr_reports.bank_forwarding_paperformat"
+            print_report_name="Bank_Forwarding_Report"
+    />
+
+    <report
+            id="action_monthly_attendance_pdf_report"
+            model="bank.forward.increment"
+            string="monthly_attendance_report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_monthly_all_emp_attendance"
+            file="corporate_hr_reports.report_monthly_all_emp_attendance"
+            paperformat="corporate_hr_reports.corporate_standard_attendance_format"
+            print_report_name="monthly_attendance_Report"
+    />
+
+    <report
+            id="action_daily_attendance_recap_pdf_report"
+            model="daily.attendance.recap.wizard"
+            string="daily_attendance_recap"
+            report_type="qweb-html"
+            name="corporate_hr_reports.daily_attendance_recap_pdf_report"
+            file="corporate_hr_reports.daily_attendance_recap_pdf_report"
+            paperformat="corporate_hr_reports.daily_attendance_recap_paperformat"
+            print_report_name="daily_attendance_recap"
+    />
+
+    <report
+            id="action_cash_salary_report"
+            model="cash.salary.wizard"
+            string="cash_salary"
+            report_type="qweb-html"
+            name="corporate_hr_reports.cash_salary_report_template"
+            file="corporate_hr_reports.cash_salary_report_template"
+            paperformat="corporate_hr_reports.daily_attendance_recap_paperformat"
+            print_report_name="'Cash Salary - ' + object.employee_name"
+    />
+
+    <report
+            id="action_bonus_salary_report"
+            model="bonus.salary.sheet.report.wizard"
+            string="bonus_salary"
+            report_type="qweb-html"
+            name="corporate_hr_reports.bonus_sheet_template"
+            file="corporate_hr_reports.bonus_sheet_template"
+            print_report_name="Bonus Salary"
+            paperformat="bonus_sheet_paperformat"
+    />
+
+    <report
+            id="action_bonus_salary_top_sheet_report"
+            model="bonus.salary.sheet.report.wizard"
+            string="Bonus Top Sheet"
+            report_type="qweb-html"
+            name="corporate_hr_reports.bonus_top_sheet_template"
+            file="corporate_hr_reports.bonus_top_sheet_template"
+            print_report_name="Bonus Top Sheet"
+            paperformat="bonus_sheet_paperformat"
+        />
+
+    <report
+            id="action_factory_bonus_salary_report"
+            model="factory.bonus.salary.sheet.report.wizard"
+            string="bonus_salary"
+            report_type="qweb-html"
+            name="corporate_hr_reports.factory_bonus_sheet_template"
+            file="corporate_hr_reports.factory_bonus_sheet_template"
+            print_report_name="Bonus Salary"
+            paperformat="bonus_sheet_paperformat"
+    />
+
+    <report
+            id="action_factory_bonus_salary_top_sheet_report"
+            model="factory.bonus.salary.sheet.report.wizard"
+            string="Bonus Top Sheet"
+            report_type="qweb-html"
+            name="corporate_hr_reports.factory_bonus_top_sheet_template"
+            file="corporate_hr_reports.factory_bonus_top_sheet_template"
+            print_report_name="Bonus Top Sheet"
+            paperformat="bonus_sheet_paperformat"
+        />
+
+    <report
+            id="action_salary_certificate_report"
+            model="salary.certificate.wizard"
+            string="Salary Certificate"
+            report_type="qweb-html"
+            name="corporate_hr_reports.salary_certificate_template"
+            file="corporate_hr_reports.salary_certificate_template"
+            print_report_name="Salary Certificate"
+            paperformat="salary_certificate_paperformat"
+        />
+
+    <report
+            id="action_tds_deduction_report"
+            model="tds.deduction.wizard"
+            string="TDS Deduction Report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_tds_deduction_pdf"
+            file="corporate_hr_reports.report_tds_deduction_pdf"
+            print_report_name="TDS Deduction Report - %(month_name)s"
+            paperformat="bonus_sheet_paperformat"
+        />
+
+    <report
+            id="action_salary_comparison_report"
+            model="salary.comparison.wizard"
+            string="Salary Comparison"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.salary_comparison_report_template"
+            file="corporate_hr_reports.salary_comparison_report_template"
+            print_report_name="Salary Comparison report - %(month_one_name)s to %(month_two_name)s"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+        />
+    <!--    foreign bida -->
+    <report
+            id="action_foreign_bida_salary_report"
+            model="foreign.bida.salary"
+            string="Salary BIDA"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_bida_salary_foreign_staff"
+            file="corporate_hr_reports.report_bida_salary_foreign_staff"
+            print_report_name="BIDA Salary report - %(month_one_name)s to %(month_two_name)s"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+        />
+    <!--    foreign cash -->
+    <report
+            id="action_foreign_cash_salary_report"
+            model="foreign.cash.salary.wizard"
+            string="Foreign Salary Cash"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_cash_salary_foreign_staff"
+            file="corporate_hr_reports.report_cash_salary_foreign_staff"
+            print_report_name="Cash Salary report - %(month_one_name)s to %(month_two_name)s"
+            paperformat="corporate_standard_salary_sheet_paper_format"
+        />
+    <!-- Fund Transfer Through RTGS-->
+    <report
+            id="fund_transfer_report_rtgs"
+            model="fund.transfer.rtgs"
+            string="Fund Transfer Report"
+            report_type="qweb-pdf"
+            name="corporate_hr_reports.report_fund_transfer_template_rtgs"
+            file="corporate_hr_reports.report_fund_transfer_template_rtgs"
+            print_report_name="Cash Salary report - %(date_from)s"
+            paperformat="bank_forwarding_paperformat"
+        />
+</odoo>

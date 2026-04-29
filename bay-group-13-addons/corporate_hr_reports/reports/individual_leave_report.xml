@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_template_individual_leave_status">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <style>
+                    .bottom-content {
+                    padding-top: 50px;
+                    text-size: 11px;
+                    }
+                </style>
+                <div class="page">
+                    <h2 style="text-align: center; line-height: 1;">Individual Leave Status</h2>
+                    <p style="text-align: center; line-height: 0.5;">Name:
+                        <t t-esc="report_data['name']"/>
+                    </p>
+                    <p style="text-align: center;line-height: 0.5;">Department:
+                        <t t-esc="report_data['department']"/>
+                    </p>
+                    <p style="text-align: center;line-height: 0.5;">Designation:
+                        <t t-esc="report_data['designation']"/>
+                    </p>
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Leave Type</th>
+                                <th>Leave Accumulated</th>
+                                <th>Leave Taken</th>
+                                <th>Leave Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sick Leave</td>
+                                <td>
+                                    <t t-esc="report_data['sick_leave']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['sick_leave_taken']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['sick_leave_balance']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Casual Leave</td>
+                                <td>
+                                    <t t-esc="report_data['casual_leave']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['casual_leave_taken']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['casual_leave_balance']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Compensatory Leave</td>
+                                <td>
+                                    <t t-esc="report_data['compensatory_leave']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['compensatory_leave_taken']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['compensatory_leave_balance']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Maternity Leave</td>
+                                <td>
+                                    <t t-esc="report_data['maternity_leave']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['maternity_leave_taken']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['maternity_leave_balance']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Earn Leave</td>
+                                <td>
+                                    <t t-esc="report_data['earn_leave']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['earn_leave_taken']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="report_data['earn_leave_balance']"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="bottom-content">
+                        <p style="float: left;">Printed by:
+                            <t t-esc="user.name"/>
+                        </p>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

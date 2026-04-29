@@ -1,0 +1,55 @@
+<odoo>
+    <record id="view_late_support_wizard_form" model="ir.ui.view">
+        <field name="name">late.support.wizard.form</field>
+        <field name="model">late.support</field>
+        <field name="arch" type="xml">
+            <form string="Update Late Minutes">
+                <sheet>
+                    <H3>
+                        This wizard updates late minutes calculations for attendance records.
+                        <br/>
+                    </H3>
+                    <p>
+                        <br/>
+                        <b>Special Rule:</b>
+                        For "Bay Emporium Ltd.-Factory Unit (Worker)",
+                        employees will be marked late immediately if they check-in after
+                        their scheduled start time (no grace period).
+                        <br/>
+                        <br/>
+                        For all other companies, a standard 15-minute grace period applies.
+                    </p>
+                    <group>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="company_id"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_update_late_minutes" string="Correction Late Time" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_late_support_wizard" model="ir.actions.act_window">
+        <field name="name">Update Late Minutes</field>
+        <field name="res_model">late.support</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem
+            id="hr_support_menu"
+            name="HR Support"
+            parent="base.menu_administration"
+            sequence="2"
+            groups="approval_module.beta_access_user"/>
+    <menuitem
+            id="hr_attendance_support_menu"
+            name="Late Update"
+            parent="employee_late.hr_support_menu"
+            sequence="2"
+            action="action_late_support_wizard"
+            groups="approval_module.beta_access_user"/>
+</odoo>

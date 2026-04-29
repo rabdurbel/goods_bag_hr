@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_cash_salary_foreign_staff">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <!-- Header Section -->
+                    <table style="width: 100%; border: none; margin-bottom: 10px; text-align: center;">
+                        <tr style="text-align: center;">
+                            <td style="width: 100%; text-align: center;">
+                                <h4 style="margin: 0; padding: 0; text-align: center;">
+                                    <t t-esc="company_data['company_name']"/>
+                                </h4>
+                                <p style="margin: 0; padding: 0; font-weight: bold; text-align: center;">Salary of
+                                    Foreign Staff
+                                </p>
+                                <p style="margin: 0; padding: 0; font-weight: bold; text-align: center;">Remaining Cash
+                                    salary for the month of
+                                    <t t-esc="company_data['date_from']"/>
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered" style="width: 100%; border-collapse: collapse;" border="1">
+                        <thead>
+                            <tr>
+                                <th style="text-align: center;">Name</th>
+                                <th style="text-align: center;">Currency</th>
+                                <th style="text-align: center;">Currency Rate</th>
+                                <th style="text-align: center;">Gross Salary</th>
+                                <th style="text-align: center;">Paid By BIDA</th>
+                                <th style="text-align: center;">EMP TDS</th>
+                                <th style="text-align: center;">Comp TDS</th>
+                                <th style="text-align: center;">Remi Amount</th>
+                                <th style="text-align: center;">EMP Remittance</th>
+                                <th style="text-align: center;">Comp Remittance</th>
+                                <th style="text-align: center;">Refund To Company</th>
+                                <th style="text-align: center;">Arrear</th>
+                                <th style="text-align: center;">Advance</th>
+                                <th style="text-align: center;">Net Payable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-if="report_data">
+                                <t t-set="total_net_payable_cash" t-value="0"/>
+                                <t t-foreach="report_data" t-as="doc">
+                                    <tr>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['employee']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['currency']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['currency_rate']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['gross_salary']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['paid_bida']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['emp_tds']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['company_tds']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['remittance_amount']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['remittance_emp']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['remittance_company']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['refundable_to_company']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['arrear']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['advance']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['net_payable_cash']"/>
+                                            <t t-set="total_net_payable_cash"
+                                               t-value="total_net_payable_cash + doc['net_payable_cash']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <!-- Total Row -->
+                                <tr>
+                                    <td colspan="13" style="text-align: center; font-weight: bold;">Total</td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_net_payable_cash"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-else="">
+                                <tr>
+                                    <td colspan="14" style="text-align: center;">No data available for the selected
+                                        criteria.
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <table style="width: 100%; margin-top: 30px;">
+                        <tr>
+                            <td>Prepared by</td>
+                            <td>Checked by (A/F)</td>
+                            <td>AGM(HRA)</td>
+                            <td>AGM (A/F)</td>
+                            <td>MD / Chairman</td>
+                        </tr>
+                    </table>
+
+
+                    <div class="footer" style="text-align: right;">
+                        <p style="margin: 0; padding: 0;">Print:
+                            <t t-esc="company_data['date_to']"/>
+                        </p>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

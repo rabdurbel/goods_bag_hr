@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="increment_report_template_id">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <style>
+                    .page {
+                    page-break-after: always;
+                    page-break-inside: avoid;
+                    }
+                    .page:last-child {
+                    page-break-after: auto;
+                    }
+                    body {
+                    font-family: "Cambria", serif;
+
+                    }
+                    .justified-text {
+                    text-align: justify;
+                    text-justify: inter-word;
+                    }
+                    .cc-info {
+                    font-size: 12pt;  <!-- Smaller font size for CC information -->
+                    }
+                </style>
+                <t t-foreach="employees" t-as="employee" t-new-page="true">
+                    <div class="page"
+                         style="font-family: Cambria, serif; font-size: 13pt; line-height: 1.5; padding: 20px;">
+                        <div style="width: 100%; display: flex; justify-content: space-between; margin-bottom: 60px; gap: 20px;">
+                            <div style="flex: 1;text-align: left;">  <!-- Allows text to shrink -->
+                                <strong>Ref:</strong>
+                                <span t-esc="employee['letter_reference']"/>
+                            </div>
+                            <div style="margin-left: auto;text-align: right;">  <!-- Prevents shrinking -->
+                                <strong>Date:</strong>
+                                <t t-esc="employee['letter_issue_date']"/>
+                            </div>
+                        </div>
+
+                        <!-- Employee Address -->
+                        <div style="margin-bottom: 20px; font-size: 13pt;">
+                            <div t-esc="employee['employee_name']"/>
+<!--                            <div t-esc="employee['current_designation']"/>-->
+                            <div>
+                                <t t-if="employee['current_designation'] and employee['department_name']">
+            <t t-esc="employee['current_designation']"/>, <t t-esc="employee['department_name']"/>
+        </t>
+                            </div>
+                            <div t-esc="employee['company']"/>
+                        </div>
+
+                        <!-- Subject Line -->
+                        <div style="margin: 30px 0; font-weight: bold; font-size: 13pt;">
+                            <t t-if="employee['promotion_status'] == 'increment'">
+                                Subject: Salary Increment
+                            </t>
+                            <t t-elif="employee['promotion_status'] == 'promotion'">
+                                Subject: Promotion Letter
+                            </t>
+                            <t t-elif="employee['promotion_status'] == 'promotion-increment'">
+                                Subject: Promotion
+                            </t>
+                            <t t-elif="employee['promotion_status'] == 'demotion'">
+                                Subject: Demotion Notice
+                            </t>
+                            <t t-else="">
+                                Subject: Salary Adjustment
+                            </t>
+                        </div>
+
+                        <!-- Salutation -->
+                        <div style="margin-bottom: 20px; font-size: 13pt;">
+                            Dear
+                            <t t-if="employee.get('gender') == 'female'">Ms.</t>
+                            <t t-elif="employee.get('gender') == 'male'">Mr.</t>
+                            <t t-else="">Mr./Ms.</t>
+                            <t t-esc="employee['employee_name'] if employee['employee_name'] else ''"/>,
+                        </div>
+
+                        <!-- Body Content -->
+                        <div style="margin-bottom: 20px; font-size: 13pt;" class="justified-text">
+                            <t t-if="employee['promotion_status'] == 'increment'">
+                                <p>It is our immense pleasure to inform you that, in recognition of your sincere service
+                                    to the company, Management has decided to award annual increment.
+                                </p>
+                                <p>Following the changes, you have received an increment of BDT
+                                    <t t-esc="employee['increment_amount']"/>
+                                    only per month and your monthly gross salary will be BDT.
+                                    <t t-esc="employee['new_salary']"/>
+                                    (Taka<t t-esc="employee['new_salary_str']"/>) only after increment with
+                                    effect from<t t-esc="employee['effective_date']"/>.
+                                </p>
+                            </t>
+                            <t t-elif="employee['promotion_status'] == 'promotion'">
+                                <p>We are pleased to inform you that, in recognition of your outstanding performance and
+                                    contribution to the company, Management has decided to promote you.
+                                </p>
+                                <p>Effective from<t t-esc="employee['effective_date']"/>, you are promoted to
+                                    the position of<t t-esc="employee['new_designation']"/>.
+                                </p>
+                            </t>
+                            <t t-elif="employee['promotion_status'] == 'promotion-increment'">
+                                <p>It is our immense pleasure to inform you that, in recognition of your sincere service
+                                    to the company,
+                                    Management has decided to promote you to the position of
+                                       <span style="font-weight: bold;"><t t-esc="employee['new_designation']"/></span>
+                                    under <t t-esc="employee['company']"/>, with immediate effect.
+                                </p>
+<!--                                <p>Following the changes, you have received an increment of BDT-->
+<!--                                    <t t-esc="employee['increment_amount']"/>-->
+<!--                                    only per month and your monthly gross salary will be BDT.-->
+<!--                                    <t t-esc="employee['new_salary']"/>-->
+<!--                                    (Taka<t t-esc="employee['new_salary_str']"/>) only after increment with effect from-->
+<!--                                    <t t-esc="employee['effective_date']"/>.-->
+<!--                                </p>-->
+                            </t>
+                            <t t-elif="employee['promotion_status'] == 'demotion'">
+                                <p>This letter serves as official notice of your demotion effective<t
+                                        t-esc="employee.effective_date"/>.
+                                </p>
+                                <p>Your new position will be
+                                    <t t-esc="employee['new_designation']"/>
+                                    with a revised monthly gross salary of BDT.
+                                    <t t-esc="employee['new_salary']"/>
+                                    (Taka<t t-esc="employee['new_salary_str']"/>).
+                                </p>
+                            </t>
+                        </div>
+
+                        <!--Salary Breakdown -->
+<!--                        <t t-if="employee['promotion_status'] in ['increment', 'promotion-increment']">-->
+<!--                            <div style="margin-left: 120px;margin-right: 120px;">-->
+<!--                                <table style="width: 100%; border-collapse: collapse;">-->
+<!--                                    <tr>-->
+<!--                                        <td style="width: 60%; font-weight: bold; padding-bottom: 10px;">Salary-->
+<!--                                            Component-->
+<!--                                        </td>-->
+<!--                                        <td style="text-align: right; font-weight: bold; padding-bottom: 10px;">Amount-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!--                                    <tr>-->
+<!--                                        <td style="width: 60%; padding: 3px 0;">Basic Salary</td>-->
+<!--                                        <td style="text-align: right; padding: 3px 0;">BDT.-->
+<!--                                            <t t-esc="employee['new_salary'] * 0.6"/>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!--                                    <tr>-->
+<!--                                        <td style="padding: 3px 0;">House Rent Allowances</td>-->
+<!--                                        <td style="text-align: right; padding: 3px 0;">BDT.-->
+<!--                                            <t t-esc="employee['new_salary'] * 0.3"/>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!--                                    <tr>-->
+<!--                                        <td style="padding: 3px 0;">Medical Allowances</td>-->
+<!--                                        <td style="text-align: right; padding: 3px 0;">BDT.-->
+<!--                                            <t t-esc="employee['new_salary'] * 0.06"/>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!--                                    <tr>-->
+<!--                                        <td style="padding: 3px 0;">Conveyance Allowances</td>-->
+<!--                                        <td style="text-align: right; padding: 3px 0;">BDT.-->
+<!--                                            <t t-esc="employee['new_salary'] * 0.04"/>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!--                                    <tr style="border-top: 1px solid #000;">-->
+<!--                                        <td style="font-weight: bold; padding: 5px 0;">Gross Salary</td>-->
+<!--                                        <td style="text-align: right; font-weight: bold; padding: 5px 0;">BDT.-->
+<!--                                            <t t-esc="employee['new_salary']"/>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!--                                </table>-->
+<!--                            </div>-->
+<!--                        </t>-->
+
+                        <!-- Closing Paragraph -->
+                        <div style="margin: 10px 40; margin-bottom: 50px; font-size: 13pt;" class="justified-text">
+                            <p>Management looks forward to your continued contribution and performance in achieving the
+                                overall objectives of the organization.
+                            </p>
+                            <p style="margin-bottom: 0;">We wish you a prosperous and successful career with Bay.
+                            </p>
+                        </div>
+
+                        <!-- Signature -->
+                        <div style="margin-top: 40px; padding-top: 60px; font-size: 13pt;">
+<!--                            <div>Best Regards,</div>-->
+                            <div style="margin-top: 40px;">
+                                <div t-esc="signatory.get('name', '')"/>
+                                <t t-if="signatory.get('designation')">
+                                    <div t-esc="signatory.get('designation')"/>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 40px;" class="cc-info">
+                            <div>Cc for kind information:</div>
+                            <div style="margin-top: 10px;">
+                                <t t-if="company_data.get('cc_information')">
+                                    <t t-foreach="company_data.get('cc_information', '').split('\n')" t-as="line">
+                                        <t t-if="line.strip()">  <!-- Only show non-empty lines -->
+                                            <div t-esc="line"/>
+                                        </t>
+                                    </t>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

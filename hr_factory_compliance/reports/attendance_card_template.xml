@@ -1,0 +1,409 @@
+<odoo>
+   <template id="attendance_card_template">
+    <t t-call="web.external_layout">
+      <main class="o_report_layout" style="font-family: Arial, sans-serif; font-size:14px; color:#333;">
+
+        <t t-foreach="docs" t-as="wizard">
+          <t t-foreach="wizard.employee_ids" t-as="emp">
+
+            <div class="page">
+              <!-- COMPANY HEADER -->
+              <div style="text-align:center; font-weight:bold; color:#1F4E79;">
+                  <div style="font-size:22px; margin-bottom:2px;">
+                      <t t-esc="wizard.company_id.name"/>
+                  </div>
+                  <div style="font-size:14px; color:#555;">
+                      <t t-esc="wizard.company_id.street or ''"/>
+                      <t t-if="wizard.company_id.city">, <t t-esc="wizard.company_id.city"/></t>
+                      <t t-if="wizard.company_id.country_id">, <t t-esc="wizard.company_id.country_id.name"/></t>
+                  </div>
+              </div>
+
+              <br/>
+
+              <div style="text-align:center; font-size:20px; font-weight:bold;
+                          color:#2E75B6; border-bottom:2px solid #2E75B6;
+                          padding-bottom:5px; margin-bottom:10px;">
+                  Attendance Card
+              </div>
+
+              <!-- EMPLOYEE INFO -->
+              <table width="100%" style="border:0; margin-bottom:10px; font-size:12px;">
+                  <tr>
+                      <td><b>Employee ID:</b> <t t-esc="emp.employee_id_serial or ''"/></td>
+                      <td><b>Shift:</b> <t t-esc="emp.resource_calendar_id.name or ''"/></td>
+                      <td><b>Joining Date:</b> <t t-esc="emp.initial_employment_date or ''"/></td>
+                  </tr>
+                  <tr>
+                      <td><b>Name:</b> <t t-esc="emp.name"/></td>
+                      <td><b>Department:</b> <t t-esc="emp.department_id.name or ''"/></td>
+                      <td><b>Date:</b> <t t-esc="wizard.date_from"/> To <t t-esc="wizard.date_to"/></td>
+                  </tr>
+                  <tr>
+                      <td><b>Designation:</b> <t t-esc="emp.job_id.name or ''"/></td>
+                      <td><b>Section:</b> <t t-esc="emp.department_id.name or ''"/></td>
+                      <td><b>Status:</b> Active</td>
+                  </tr>
+              </table>
+
+              <!-- ATTENDANCE TABLE -->
+              <t t-set="data" t-value="wizard.get_lines(emp)"/>
+              <table width="100%" style="border-collapse:collapse; border:1px solid #333; font-size:10px;">
+                  <thead>
+                      <tr style="background-color:#2E75B6; color:white; text-align:center;">
+                          <th style="border:1px solid #333;">Date</th>
+                          <th style="border:1px solid #333;">Status</th>
+                          <th style="border:1px solid #333;">Shift</th>
+                          <th style="border:1px solid #333;">Shift-Time</th>
+                          <th style="border:1px solid #333;">In</th>
+                          <th style="border:1px solid #333;">Out</th>
+                          <th style="border:1px solid #333;">Late</th>
+                          <th style="border:1px solid #333;">Early</th>
+                          <th style="border:1px solid #333;">OT</th>
+                          <th style="border:1px solid #333;">Remarks</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <t t-foreach="data['lines']" t-as="l">
+                          <tr style="text-align:center;">
+                              <td style="border:1px solid #333;"><t t-esc="l['date']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['status']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['shift']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['shift_time']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['time_in']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['time_out']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['late']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['early_out']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['ot']"/></td>
+                              <td style="border:1px solid #333;"><t t-esc="l['remarks']"/></td>
+                          </tr>
+                      </t>
+                  </tbody>
+              </table>
+
+              <!-- SUMMARY -->
+              <br/>
+              <table width="100%" style="border-collapse:collapse; border:1px solid #333; font-size:12px;">
+                  <tr style="background:#2E75B6;color:white;">
+                      <td colspan="6"><b>Attendance Summary</b></td>
+                  </tr>
+                  <tr style="text-align:center;">
+                      <td style="border:1px solid #333;">Present</td><td style="border:1px solid #333;"><t t-esc="data['summary']['present']"/></td>
+                      <td style="border:1px solid #333;">Absent</td><td style="border:1px solid #333;"><t t-esc="data['summary']['absent']"/></td>
+                      <td style="border:1px solid #333;">Leave</td><td style="border:1px solid #333;"><t t-esc="data['summary']['leave']"/></td>
+                  </tr>
+                  <tr style="text-align:center;">
+                      <td style="border:1px solid #333;">Weekly Holidays</td><td style="border:1px solid #333;"><t t-esc="data['summary']['weekly']"/></td>
+                      <td style="border:1px solid #333;">Public Holiday</td><td style="border:1px solid #333;"><t t-esc="data['summary']['public_holiday']"/></td>
+                      <td style="border:1px solid #333;">Special Holiday</td><td style="border:1px solid #333;"><t t-esc="data['summary']['special_weekend']"/></td>
+                  </tr>
+                  <tr style="text-align:center;">
+                      <td style="border:1px solid #333;">Working Days</td><td style="border:1px solid #333;"><t t-esc="data['summary']['working_days']"/></td>
+                      <td style="border:1px solid #333;">Total OT Hours</td><td style="border:1px solid #333;"><t t-esc="data['summary']['total_ot']"/></td>
+                      <td style="border:1px solid #333;">Total Late Min</td><td style="border:1px solid #333;"><t t-esc="data['summary']['total_late']"/></td>
+                  </tr>
+              </table>
+                <br/>
+                <br/>
+
+                <!-- SIGNATURE -->
+                <table width="100%" style="border:0; margin-top:20px;">
+                    <tr>
+                        <td style="text-align:left; font-weight:bold;">Signature</td>
+                        <td style="text-align:right; font-weight:bold;">Authority</td>
+                    </tr>
+                </table>
+
+              <div style="page-break-after:always;"></div>
+            </div>
+
+          </t>
+        </t>
+      </main>
+    </t>
+  </template>
+</odoo>
+
+
+
+<!--<odoo>-->
+<!--<template id="attendance_card_template">-->
+
+<!--<t t-call="web.external_layout">-->
+
+<!--<main>-->
+
+<!--    <t t-set="wizard" t-value="docs and docs[0]"/>-->
+
+<!--    <t t-if="wizard">-->
+<!--        <t t-foreach="wizard.employee_ids" t-as="emp">-->
+
+<!--            <div class="page" style="font-family: Arial, sans-serif; font-size:12px; color:#333;">-->
+
+<!--                &lt;!&ndash; COMPANY HEADER &ndash;&gt;-->
+<!--                <div style="text-align:center; font-weight:bold; color:#1F4E79;">-->
+<!--                    <div style="font-size:18px; margin-bottom:2px;">-->
+<!--                        <t t-esc="wizard.company_id.name"/>-->
+<!--                    </div>-->
+<!--                    <div style="font-size:12px; color:#555;">-->
+<!--                        <t t-esc="wizard.company_id.street or ''"/>-->
+<!--                        <t t-if="wizard.company_id.city">, <t t-esc="wizard.company_id.city"/></t>-->
+<!--                        <t t-if="wizard.company_id.country_id">, <t t-esc="wizard.company_id.country_id.name"/></t>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <br/>-->
+
+<!--                <div style="text-align:center; font-size:16px; font-weight:bold; color:#2E75B6; border-bottom:2px solid #2E75B6; padding-bottom:5px; margin-bottom:10px;">-->
+<!--                    Attendance Card-->
+<!--                </div>-->
+
+<!--                &lt;!&ndash; EMPLOYEE INFO TABLE &ndash;&gt;-->
+<!--                <table width="100%" style="border:0; margin-bottom:10px;">-->
+<!--                    <tr>-->
+<!--                        <td><b>Employee ID:</b> <t t-esc="emp.employee_id_serial or ''"/></td>-->
+<!--                        <td><b>Shift:</b> <t t-esc="emp.resource_calendar_id.name or ''"/></td>-->
+<!--                        <td><b>Joining Date:</b> <t t-esc="emp.initial_employment_date or ''"/></td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td><b>Name:</b> <t t-esc="emp.name"/></td>-->
+<!--                        <td><b>Department:</b> <t t-esc="emp.department_id.name or ''"/></td>-->
+<!--                        <td><b>Date:</b> <t t-esc="wizard.date_from"/> To <t t-esc="wizard.date_to"/></td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td><b>Designation:</b> <t t-esc="emp.job_id.name or ''"/></td>-->
+<!--                        <td><b>Section:</b> <t t-esc="emp.department_id.name or ''"/></td>-->
+<!--                        <td><b>Status:</b> Active</td>-->
+<!--                    </tr>-->
+<!--                </table>-->
+<!--&lt;!&ndash; ATTENDANCE TABLE &ndash;&gt;-->
+<!--<table width="100%"-->
+<!--       style="border-collapse:collapse; border:1px solid #333; margin-bottom:10px; font-size:11px;">-->
+<!--    <thead>-->
+<!--        <tr style="background-color:#2E75B6; color:white; font-weight:bold; text-align:center; height:30px;">-->
+<!--            <th style="border:1px solid #333;">Date</th>-->
+<!--            <th style="border:1px solid #333;">Status</th>-->
+<!--            <th style="border:1px solid #333;">Shift</th>-->
+<!--            <th style="border:1px solid #333;">Shift-Time</th>-->
+<!--            <th style="border:1px solid #333;">Time In</th>-->
+<!--            <th style="border:1px solid #333;">Time Out</th>-->
+<!--            <th style="border:1px solid #333;">Late (min)</th>-->
+<!--            <th style="border:1px solid #333;">Early Out (min)</th>-->
+<!--            <th style="border:1px solid #333;">OT (h)</th>-->
+<!--            <th style="border:1px solid #333;">Remarks</th>-->
+<!--        </tr>-->
+<!--    </thead>-->
+
+<!--    <tbody>-->
+<!--        <t t-set="total_ot" t-value="0"/>-->
+<!--        <t t-set="present" t-value="0"/>-->
+<!--        <t t-set="absent" t-value="0"/>-->
+<!--        <t t-set="weekly" t-value="0"/>-->
+
+<!--        <t t-foreach="wizard.get_lines(emp)" t-as="l">-->
+
+<!--            <t t-set="total_ot" t-value="total_ot + l['ot']"/>-->
+
+<!--            <t t-if="l['status'] == 'P'">-->
+<!--                <t t-set="present" t-value="present + 1"/>-->
+<!--            </t>-->
+<!--            <t t-if="l['status'] == 'A'">-->
+<!--                <t t-set="absent" t-value="absent + 1"/>-->
+<!--            </t>-->
+<!--            <t t-if="l['status'] == 'W'">-->
+<!--                <t t-set="weekly" t-value="weekly + 1"/>-->
+<!--            </t>-->
+
+<!--            &lt;!&ndash; DATA ROW &ndash;&gt;-->
+<!--            <tr style="text-align:center; height:25px;"-->
+<!--                t-att-style="-->
+<!--                    'background-color:#E2EFDA;' if l['status']=='H'-->
+<!--                    else 'background-color:#FCE4D6;' if l['status']=='A'-->
+<!--                    else 'background-color:#FFF2CC;' if l['status']=='W'-->
+<!--                    else 'background-color:#FFFFFF;'-->
+<!--                ">-->
+
+<!--                <td style="border:1px solid #333;"><b><t t-esc="l['date']"/></b></td>-->
+<!--                <td style="border:1px solid #333;"><b><t t-esc="l['status']"/></b></td>-->
+<!--                <td style="border:1px solid #333;"><b><t t-esc="l['shift']"/></b></td>-->
+<!--                <td style="border:1px solid #333;"><b><t t-esc="l['shift_time']"/></b></td>-->
+<!--                <td style="border:1px solid #333;"><b><t t-esc="l['time_in']"/></b></td>-->
+<!--                <td style="border:1px solid #333;"><b><t t-esc="l['time_out']"/></b></td>-->
+
+<!--                &lt;!&ndash; Late &ndash;&gt;-->
+<!--                <td t-att-style="-->
+<!--                        'background-color:#FFCCCC; border:1px solid #333;'-->
+<!--                        if l['late']>0 else-->
+<!--                        'border:1px solid #333;'-->
+<!--                    ">-->
+<!--                    <b><t t-esc="l['late']"/></b>-->
+<!--                </td>-->
+
+<!--                &lt;!&ndash; Early Out &ndash;&gt;-->
+<!--                <td t-att-style="-->
+<!--                        'background-color:#FFD699; border:1px solid #333;'-->
+<!--                        if l['early_out']>0 else-->
+<!--                        'border:1px solid #333;'-->
+<!--                    ">-->
+<!--                    <b><t t-esc="l['early_out']"/></b>-->
+<!--                </td>-->
+
+<!--                &lt;!&ndash; OT &ndash;&gt;-->
+<!--                <td t-att-style="-->
+<!--                        'background-color:#C6EFCE; border:1px solid #333;'-->
+<!--                        if l['ot']>0 else-->
+<!--                        'border:1px solid #333;'-->
+<!--                    ">-->
+<!--                    <b><t t-esc="l['ot']"/></b>-->
+<!--                </td>-->
+
+<!--                <td style="border:1px solid #333;">-->
+<!--                    <b><t t-esc="l.get('remarks','')"/></b>-->
+<!--                </td>-->
+
+<!--            </tr>-->
+<!--        </t>-->
+<!--    </tbody>-->
+<!--</table>-->
+
+<!--                &lt;!&ndash; SUMMARY SECTION &ndash;&gt;-->
+<!--<table width="100%" style="border-collapse:collapse; border:1px solid #333; margin-top:10px; font-size:11px;">-->
+
+<!--<tr style="background-color:#2E75B6; color:white; font-weight:bold;">-->
+<!--    <td colspan="6" style="border:1px solid #333; padding-left:8px;">-->
+<!--        Attendance Summary-->
+<!--    </td>-->
+<!--</tr>-->
+
+<!--<tr>-->
+<!--    <td style="border:1px solid #333;"><b>Present</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['present']"/></b></td>-->
+
+<!--    <td style="border:1px solid #333;"><b>Absent</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['absent']"/></b></td>-->
+
+<!--    <td style="border:1px solid #333;"><b>Weekly Holiday</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['weekly']"/></b></td>-->
+<!--</tr>-->
+
+<!--<tr>-->
+<!--    <td style="border:1px solid #333;"><b>Leave</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['leave']"/></b></td>-->
+
+<!--    <td style="border:1px solid #333;"><b>Public Holiday</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['public_holiday']"/></b></td>-->
+
+<!--    <td style="border:1px solid #333;"><b>Working Days</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['working_days']"/></b></td>-->
+<!--</tr>-->
+
+<!--<tr>-->
+<!--    <td style="border:1px solid #333;"><b>Total OT (Hours)</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['total_ot']"/></b></td>-->
+
+<!--    <td style="border:1px solid #333;"><b>Total Late (Min)</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['total_late']"/></b></td>-->
+
+<!--    <td style="border:1px solid #333;"><b>Total Early Out (Min)</b></td>-->
+<!--    <td style="border:1px solid #333;"><b><t t-esc="summary['total_early']"/></b></td>-->
+<!--</tr>-->
+
+<!--</table>-->
+
+
+
+
+
+<!--        </t>-->
+<!--    </t>-->
+
+<!--</main>-->
+
+<!--</t>-->
+
+<!--</template>-->
+<!--</odoo>-->
+
+
+
+<!--<odoo>-->
+<!--<template id="attendance_card_template">-->
+
+<!--<t t-call="web.external_layout">-->
+
+<!--<main class="page">-->
+
+<!--    &lt;!&ndash; wizard record &ndash;&gt;-->
+<!--    <t t-set="wizard" t-value="docs and docs[0]"/>-->
+
+<!--    <t t-if="wizard">-->
+
+<!--    <t t-foreach="wizard.employee_ids" t-as="emp">-->
+
+<!--        <div class="page">-->
+
+<!--            <h3 style="text-align:center;">-->
+<!--                <t t-esc="wizard.company_id.name"/>-->
+<!--            </h3>-->
+
+<!--            <h4 style="text-align:center;">Attendance Card</h4>-->
+
+<!--            <p>-->
+<!--                <b>Employee:</b> <t t-esc="emp.name"/><br/>-->
+<!--                <b>Department:</b>-->
+<!--                <t t-esc="emp.department_id.name or ''"/><br/>-->
+<!--                <b>Date:</b>-->
+<!--                <t t-esc="wizard.date_from"/>-->
+<!--                to-->
+<!--                <t t-esc="wizard.date_to"/>-->
+<!--            </p>-->
+
+<!--            <table class="table table-bordered table-sm">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th>Date</th>-->
+<!--                        <th>Status</th>-->
+<!--                        <th>Shift</th>-->
+<!--                        <th>Shift Time</th>-->
+<!--                        <th>Time In</th>-->
+<!--                        <th>Time Out</th>-->
+<!--                        <th>OT</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+
+<!--                <tbody>-->
+<!--                    <t t-set="total_ot" t-value="0"/>-->
+<!--                    <t t-foreach="wizard.get_lines(emp)" t-as="l">-->
+<!--                        <t t-set="total_ot" t-value="total_ot + l['ot']"/>-->
+<!--                        <tr>-->
+<!--                            <td><t t-esc="l['date']"/></td>-->
+<!--                            <td><t t-esc="l['status']"/></td>-->
+<!--                            <td><t t-esc="l['shift']"/></td>-->
+<!--                            <td><t t-esc="l['shift_time']"/></td>-->
+<!--                            <td><t t-esc="l['time_in']"/></td>-->
+<!--                            <td><t t-esc="l['time_out']"/></td>-->
+<!--                            <td style="text-align:right;">-->
+<!--                                <t t-esc="l['ot']"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </tbody>-->
+<!--            </table>-->
+
+<!--            <p>-->
+<!--                <b>Total OT Hours:</b>-->
+<!--                <t t-esc="total_ot"/>-->
+<!--            </p>-->
+
+<!--        </div>-->
+
+<!--    </t>-->
+<!--    </t>-->
+
+<!--</main>-->
+
+<!--</t>-->
+
+<!--</template>-->
+<!--</odoo>-->
+

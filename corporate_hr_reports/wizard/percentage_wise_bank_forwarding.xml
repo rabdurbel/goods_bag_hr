@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="percentage_bank_forward_form" model="ir.ui.view">
+        <field name="name">percentage.bank.forward.form</field>
+        <field name="model">percentage.bank.forward</field>
+        <field name="arch" type="xml">
+            <form string="Percentage Bank Forwarding">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="company" options="{'no_create':1,'no_create_edit':1}"/>
+                            <field name="reference"/>
+                        </group>
+                        <group>
+                            <field name="month_selection"/>
+                            <field name="year"/>
+                            <field name="salary_date_from" invisible="1"/>
+                            <field name="salary_date_to" invisible="1"/>
+                            <field name="subject"/>
+                            <field name="sender_designation"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="excel_file" readonly="1" filename="file_name"/>
+                            <field name="file_name" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <footer>
+                        <button string="Bank Forwarding Excel" class="btn btn-primary" type="object"
+                                name="action_bank_forwarding_excel_report" icon="fa-file-excel-o"/>
+                        <button string="Cancel" class="btn-danger" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="percentage_bank_forward_action" model="ir.actions.act_window">
+        <field name="name">Bank Forwarding</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">percentage.bank.forward</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

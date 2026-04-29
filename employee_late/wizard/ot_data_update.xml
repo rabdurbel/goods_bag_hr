@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_update_ot_hours_wizard_form" model="ir.ui.view">
+        <field name="name">update.ot.hours.wizard.form</field>
+        <field name="model">update.ot.hours.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update OT Hours">
+                <group>
+                    <field name="company_id" options="{'no_create': True}"/>
+                    <field name="employee_id" options="{'no_create': True}"/>
+                    <field name="ot_hour"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button string="Update" type="object" name="action_update_ot_hours" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_update_ot_hours_wizard" model="ir.actions.act_window">
+        <field name="name">Update OT Hours</field>
+        <field name="res_model">update.ot.hours.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_update_ot_hours_wizard" name="Update OT Hours" parent="realtime_attendance.missing_attendance_manu_id"
+              groups="approval_module.missing_attendance_access_user" action="action_update_ot_hours_wizard"/>
+</odoo>

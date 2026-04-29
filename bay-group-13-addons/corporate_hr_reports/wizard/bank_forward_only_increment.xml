@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="bank_forward_increment_form" model="ir.ui.view">
+        <field name="name">bank.forward.increment.form</field>
+        <field name="model">bank.forward.increment</field>
+        <field name="arch" type="xml">
+            <form string="Bank Forwarding For Arrear">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="company"/>
+                            <field name="reference"/>
+                        </group>
+                        <group>
+                            <field name="month_selection"/>
+                            <field name="year"/>
+                            <field name="salary_date_from" invisible="1"/>
+                            <field name="salary_date_to" invisible="1"/>
+                            <field name="subject"/>
+                            <field name="sender_designation"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="excel_file" readonly="1" filename="file_name"/>
+                            <field name="file_name" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <footer>
+                        <button string="Bank Forwarding Excel" class="btn btn-primary" type="object"
+                                name="action_bank_forwarding_excel_report" icon="fa-file-excel-o"/>
+                        <button string="Bank Forwarding" class="btn btn-primary" type="object" name="bank_forwarding"
+                                icon="fa-file-pdf-o"/>
+                        <button string="Cancel" class="btn-danger" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bank_forward_increment_action" model="ir.actions.act_window">
+        <field name="name">Bank Forwarding Arrear</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">bank.forward.increment</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

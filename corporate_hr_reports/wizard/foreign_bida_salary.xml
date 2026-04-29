@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="foreign_bida_salary_report_wizard_form" model="ir.ui.view">
+        <field name="name">foreign.bida.salary.wizard.form</field>
+        <field name="model">foreign.bida.salary</field>
+        <field name="arch" type="xml">
+            <form string="BIDA Report">
+                <div>
+                    <p>Salary Sheet BIDA.</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="company" options="{'no_create': True}"/>
+                        <field name="employee" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="month_selection"/>
+                        <field name="year"/>
+                        <field name="date_from" invisible="1"/>
+                        <field name="date_to" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="BIDA Salary" class="btn btn-info" type="object"
+                            name="bida_salary_generate" icon="fa-file-pdf-o"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="foreign_bida_salary_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">BIDA Sheet Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">foreign.bida.salary</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="employee_ot_tree">
+        <field name="name">employee.ot.tree</field>
+        <field name="model">employee.ot</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" string="OT List">
+                <field name="employee_id"/>
+                <field name="employee" options="{'no_create': True}"/>
+<!--                <field name="employee_id"/>-->
+                <field name="employee_dept"/>
+                <field name="emp_company"/>
+                <field name="cost_center_company"/>
+                <field name="ot_date"/>
+                <field name="ot_date_to"/>
+                <field name="ot_hour"/>
+                <field name="state"/>
+                <field name="remarks"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="ot_details_search">
+        <field name="name">employee.ot.search</field>
+        <field name="model">employee.ot</field>
+        <field name="arch" type="xml">
+            <search string="OT Details">
+                <field name="employee" string="Employee"/>
+                <field name="employee_dept"/>
+                <field name="emp_company"/>
+                <field name="cost_center_company" string="Cost Center Wise"/>
+                <separator/>
+                <filter string="Validated" name="state" domain="[('state', '=', 'validated')]"
+                        help="validated OT"/>
+                <filter string="Confirmed" name="state" domain="[('state', '=', 'confirm')]"
+                        help="Confirmed OT"/>
+                <filter string="Draft" name="state" domain="[('state', '=', 'draft')]"
+                        help="Draft OT"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="emp_company" context="{'group_by': 'emp_company'}"/>
+                    <filter string="Department" name="employee_dept" context="{'group_by': 'employee_dept'}"/>
+                    <filter string="OT Month" name="ot_date" domain="[]"
+                            context="{'group_by': 'ot_date'}"/>
+<!--                    <filter name="current_previous_month"-->
+<!--                        string="Current and Previous Month"-->
+<!--                        domain="[('ot_date', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')),-->
+<!--                             ('ot_date', '&lt;=', context_today().strftime('%%Y-%%m-31'))]"/>-->
+                    <filter name="current_previous_month"
+                            string="Current and Previous Month"
+                            domain="[('ot_date', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')),
+                            ('ot_date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%%Y-%%m-%%d'))]"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action definition -->
+    <record id="action_employee_ot_details" model="ir.actions.act_window">
+        <field name="name">Employee OT</field>
+        <field name="res_model">employee.ot</field>
+        <field name="view_mode">tree,search</field>
+        <field name="context">{
+            'group_by': ['emp_company', 'ot_date'],
+            'search_default_current_previous_month': 1
+            }
+        </field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create a new OT.
+            </p>
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="ot_details_confirm">
+        <field name="name">Confirm OT</field>
+        <field name="model_id" ref="model_employee_ot"/>
+        <field name="binding_model_id" ref="model_employee_ot"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_confirm_ot()</field>
+    </record>
+
+    <record model="ir.actions.server" id="ot_details_validate">
+        <field name="name">OT Validate</field>
+        <field name="model_id" ref="model_employee_ot"/>
+        <field name="binding_model_id" ref="model_employee_ot"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_validated_ot()</field>
+    </record>
+
+</odoo>

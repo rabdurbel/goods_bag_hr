@@ -1,0 +1,6 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_late_show,late_show,model_late_show,,1,1,1,1
+access_late_adjust_lieu,late_adjust_lieu,model_late_adjust_lieu,,1,1,1,1
+access_lieu_attendance,lieu_attendance,model_lieu_attendance,,1,1,1,1
+access_attendance_generate,attendance_generate,model_attendance_generate,,1,1,1,1
+access_late_details,late_details,model_late_details,,1,1,1,1

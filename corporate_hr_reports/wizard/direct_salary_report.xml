@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="direct_salary_sheet_report_wizard_form" model="ir.ui.view">
+        <field name="name">direct.salary.sheet.report.wizard.form</field>
+        <field name="model">direct.salary.sheet.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Salary-Sheet Report">
+                <div>
+                    <p>Salary Sheet Reports.</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="company" options="{'no_create': True}"/>
+                        <field name="mode" widget="boolean_toggle" />
+                        <field name="employee_id" attrs="{'invisible': [('mode', '=', False)]}"/>
+                        <field name="department" attrs="{'invisible': [('mode', '=', False)]}"/>
+                        <field name="deduction_active" widget="boolean_toggle"/>
+                        <field name="deduction" attrs="{'invisible': [('deduction_active', '=', False)]}"/>
+                    </group>
+                    <group>
+                        <field name="month_selection"/>
+                        <field name="year"/>
+                        <field name="date_from" invisible="1"/>
+                        <field name="date_to" invisible="1"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Salary-Sheet-Check" class="btn btn-warning" type="object"
+                            name="salary_sheet_report_generate" icon="fa-file-excel-o"/>
+                    <button string="Salary-Process" class="btn btn-success" type="object"
+                            name="salary_generate_process" icon="fa-cogs"/>
+                    <button string="Salary-Sheet" class="btn btn-info" type="object"
+                            name="approved_salary_pdf_report" icon="fa-file-pdf-o"/>
+                    <button string="Salary-Top-Sheet" class="btn btn-info" type="object"
+                            name="approved_salary_top_sheet_pdf_report" icon="fa-file-pdf-o"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="direct_salary_sheet_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Salary Sheet Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">direct.salary.sheet.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

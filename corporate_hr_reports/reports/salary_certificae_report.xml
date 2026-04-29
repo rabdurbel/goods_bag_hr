@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="salary_certificate_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <!-- Header with Reference and Date -->
+                    <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>Ref:</strong>
+                            <span>
+                                <t t-esc="report_datas['reference']"/>
+                            </span>
+                        </div>
+                        <div style="text-align: right;">
+                            <strong>Date:</strong>
+                            <span>
+                                <t t-esc="report_datas['report_date']"/>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <h2 style="text-align: center; margin-top: 20px;">TO WHOM IT MAY CONCERN</h2>
+
+                    <!-- Employee Details -->
+                    <p>This is to certify that
+                        <strong>Mr.
+                            <t t-esc="report_datas['employee_data']['employee_name']"/>
+                        </strong>
+                        is a permanent employee of
+                        <strong>
+                            <t t-esc="report_datas['employee_data']['company_name']"/>
+                        </strong>
+                        .
+                    </p>
+
+                    <p>His employment details are as follows:</p>
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                        <tr>
+                            <td style="padding: 8px; width: 35%;">
+                                <strong>Joining Date</strong>
+                            </td>
+                            <td style="padding: 8px; width: 65%;">
+                                :
+                                <t t-esc="report_datas['employee_data']['joining_date']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; width: 35%;">
+                                <strong>Designation</strong>
+                            </td>
+                            <td style="padding: 8px; width: 65%;">
+                                :
+                                <t t-esc="report_datas['employee_data']['designation']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; width: 35%;">
+                                <strong>Department</strong>
+                            </td>
+                            <td style="padding: 8px; width: 65%;">
+                                :
+                                <t t-esc="report_datas['employee_data']['department']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; width: 35%;">
+                                <strong>Concern</strong>
+                            </td>
+                            <td style="padding: 8px; width: 65%;">
+                                :
+                                <t t-esc="report_datas['employee_data']['company_name']"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Salary Breakdown -->
+                    <h3>Salary Breakdown:</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Amount (BDT)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Basic Salary</td>
+                                <td>
+                                    <t t-esc="report_datas['salary_data']['basic_salary']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>House Rent Allowance</td>
+                                <td>
+                                    <t t-esc="report_datas['salary_data']['house_rent_allowance']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Medical Allowance</td>
+                                <td>
+                                    <t t-esc="report_datas['salary_data']['medical_allowance']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Conveyance Allowance</td>
+                                <td>
+                                    <t t-esc="report_datas['salary_data']['conveyance_allowance']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Gross Salary</strong>
+                                </td>
+                                <td>
+                                    <strong>
+                                        <t t-esc="report_datas['salary_data']['gross_salary']"/>
+                                    </strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Less: Tax Deduction</td>
+                                <td>
+                                    <t t-esc="report_datas['salary_data']['tax_deduction']"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Net Payable</strong>
+                                </td>
+                                <td>
+                                    <strong>
+                                        <t t-esc="report_datas['salary_data']['net_payable']"/>
+                                    </strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>In word:
+                        <strong>
+                            <t t-esc="report_datas['salary_data']['net_payable_word']"/>
+                        </strong>
+                    </p>
+
+                    <!-- Footer -->
+                    <br/>
+                    <br/>
+
+                    <p>_____________________________</p>
+                    <p>
+                        <strong>
+                            <t t-esc="report_datas['signatory_name']"/>
+                        </strong>
+                        <br/>
+                        <t t-esc="report_datas['signatory_designation']"/>,
+                        <t t-esc="report_datas['signatory_dept']"/>
+                        <br/>
+                        <strong>
+                            <t t-esc="report_datas['signatory_company']"/>
+                        </strong>
+                        <br/>
+                        Email:
+                        <t t-esc="report_datas['signatory_email']"/>
+                    </p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

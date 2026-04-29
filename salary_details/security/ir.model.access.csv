@@ -1,0 +1,12 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_salary_details,salary_details,model_salary_details,,1,1,1,1
+access_factory_salary_details,factory_salary_details,model_factory_salary_details,,1,1,1,1
+access_hr_festival_bonus,hr_festival_bonus,model_hr_festival_bonus,,1,1,1,1
+access_foreign_salary_bida,foreign_salary_bida,model_foreign_salary_bida,,1,1,1,0
+access_foreign_cash_salary,foreign_cash_salary,model_foreign_cash_salary,,1,1,1,0
+access_foreign_salary_config,foreign_salary_config,model_foreign_salary_config,,1,1,1,0
+access_salary_increment,salary_increment,model_salary_increment,,1,1,1,1
+access_hr_factory_festival_bonus,hr_factory_festival_bonus,model_hr_factory_festival_bonus,,1,1,1,0
+access_hr_factory_festival_bonus_manager,hr_factory_festival_bonus_manager,model_hr_factory_festival_bonus,approval_module.group_employee_hr_admin,1,1,1,1
+access_salary_increment_wizard,access_salary_increment_wizard,model_salary_increment_wizard,base.group_user,1,1,1,1
+

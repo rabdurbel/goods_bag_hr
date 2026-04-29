@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="new_join_employee_wizard_view_id" model="ir.ui.view">
+        <field name="name">new.join.employee.wizard.view</field>
+        <field name="model">new.join.employee.wizard</field>
+        <field name="arch" type="xml">
+            <form string="New Join Report">
+                <div>
+                    <p>New Join Employee Report.</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to" />
+                        <field name="company" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="New Join Employees" class="btn btn-primary" type="object"
+                            name="generate_new_join_report" icon="fa-file-excel-o"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="new_join_employee_wizard_action" model="ir.actions.act_window">
+        <field name="name">New Join Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">new.join.employee.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

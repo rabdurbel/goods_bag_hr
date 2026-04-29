@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_leave_form_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='state']" position="attributes">
+                    <attribute name="widget">statusbar</attribute>
+                    <attribute name="statusbar_visible">draft,confirm,validate1,hr,unit,management,validate,refuse,
+                        cancel
+                    </attribute>
+                </xpath>
+                <xpath expr="//header" position="inside">
+                </xpath>
+                <xpath expr="//button[@name='action_approve']" position="attributes">
+                    <attribute name="string">Confirm</attribute>
+                    <attribute name="attrs">{'invisible': [('state', 'in', ['draft','confirm', 'validate1', 'hr',
+                        'unit', 'management',
+                        'validate', 'refuse'])]}
+                    </attribute>
+                    <attribute name="groups">approval_module.leave_approve_group_officer_user</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_validate']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_refuse']" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', 'in', ['draft', 'confirm',
+                        'refuse'])]}
+                    </attribute>
+                </xpath>
+            </data>
+        </field>
+    </record>
+    <record id="view_hr_leave_form_inherit_for_apply" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit.modify</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager_approve"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='state']" position="attributes">
+                    <attribute name="widget">statusbar</attribute>
+                    <attribute name="statusbar_visible">draft,confirm,validate1,hr,unit,management,validate,refuse,
+                        cancel
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="after">
+<!--                    <group style="margin-left: 20px;">-->
+                        <field name="leave_attachment" string="Leave Attachment"/>
+<!--                    </group>-->
+                </xpath>
+                <xpath expr="//header" position="inside">
+                    <button string="Approve" name="approve_leave_state" type="object" class="oe_highlight"
+                            attrs="{'invisible': [('state', 'in', ['draft','validate', 'refuse'])]}"
+                    />
+                </xpath>
+                <xpath expr="//button[@name='action_approve']" position="attributes">
+                    <attribute name="string">Confirm</attribute>
+                    <attribute name="attrs">{'invisible': [('state', 'in', ['draft','confirm', 'validate1', 'hr',
+                        'unit', 'management',
+                        'validate', 'refuse'])]}
+                    </attribute>
+                    <attribute name="groups">approval_module.leave_approve_group_officer_user</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_validate']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_refuse']" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', 'in', ['draft', 'confirm',
+                        'refuse'])]}
+                    </attribute>
+                </xpath>
+            </data>
+        </field>
+    </record>
+    <!-- employee self leave apply view-->
+    <record id="view_hr_leave_form_inherit_for_self_apply" model="ir.ui.view">
+        <field name="name">hr.leave.apply.form.inherit.modify</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='state']" position="attributes">
+                    <attribute name="widget">statusbar</attribute>
+                    <attribute name="statusbar_visible">draft,confirm,validate1,hr,unit,management,validate,refuse,
+                        cancel
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="after">
+                    <group style="margin-left: 20px;">
+                        <field name="leave_attachment" string="Leave Attachment"/>
+                    </group>
+                </xpath>
+                <xpath expr="//header" position="inside">
+                </xpath>
+                <xpath expr="//button[@name='action_approve']" position="attributes">
+                    <attribute name="string">Confirm</attribute>
+                    <attribute name="attrs">{'invisible': [('state', 'in', ['draft', 'confirm', 'validate1', 'hr',
+                        'unit', 'management',
+                        'validate', 'refuse'])]}
+                    </attribute>
+                    <attribute name="groups">approval_module.leave_approve_group_officer_user</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_validate']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='request_unit_half']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//label[@for='request_unit_half']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_refuse']" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', 'in', ['draft', 'confirm',
+                        'refuse'])]}
+                    </attribute>
+                </xpath>
+                <xpath expr="//div[@name='status_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//div[@name='status_id']" position="before">
+                    <group>
+                        <group>
+                            <field name="holiday_status_id" options='{"no_create": 1, "no_create_edit": 1}'/>
+                            <field name="lieu_available" attrs="{'invisible': [('lieu','!=', True)]}"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                </xpath>
+                <xpath expr="//sheet" position="inside">
+                    <notebook>
+                        <page string="Leave Balance Details">
+                            <field name="leave_balance_details" readonly="1"/>
+                        </page>
+                        <page string="Leave Policy">
+                            <field name="leave_policy"/>
+                        </page>
+                    </notebook>
+                </xpath>
+            </data>
+        </field>
+    </record>
+    <!--Public leave inherit-->
+    <record id="resource_calendar_leave_form_inherit" model="ir.ui.view">
+        <field name="name">resource_calendar_leave_form_inherit</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="inherit_id" ref="resource.resource_calendar_leave_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='holiday_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="leave_type" required="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--Filter data-->
+    <record id="custom_hr_view_hr_holidays_filter" model="ir.ui.view">
+        <field name="name">custom_hr.view_hr_holidays_filter</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_holidays_filter"/>
+        <field name="arch" type="xml">
+            <search string="Search Time Off">
+                <!-- Rename the existing filter -->
+                <filter domain="[('state', '=', 'confirm')]" string="Waiting For Department Approval" name="confirm"/>
+                <filter domain="[('state', '=', 'validate1')]" string="Waiting For HR Approval" name="validate1"/>
+                <filter domain="[('state', '=', 'hr')]" string="Waiting For Unit Approval" name="hr"/>
+                <filter domain="[('state', '=', 'unit')]" string="Waiting For Management Approval" name="unit"/>
+                <filter string="Approved Leave" domain="[('state', '=', 'validate')]" name="validated"/>
+                <!--                <filter name="current_previous_month"-->
+                <!--                        string="Current and Previous Month"-->
+                <!--                        domain="[('date_from', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')),-->
+                <!--                             ('date_from', '&lt;=', context_today().strftime('%%Y-%%m-31'))]"/>-->
+                <filter name="current_previous_month"
+                        string="Current and Previous Month"
+                        domain="[('date_from', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')),
+                 ('date_from', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%%Y-%%m-%%d'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_tree_inherited" model="ir.ui.view">
+        <field name="name">hr.leave.tree.inherited</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <!-- Hide the 'holiday_status_id' field -->
+            <xpath expr="//field[@name='duration_display']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="custom_hr_leave_view_tree" model="ir.ui.view">
+        <field name="name">custom.hr.holidays.view.tree</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <!-- Hiding the Approve button -->
+            <button name="action_approve" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
+            <!-- Hiding the Validate button -->
+            <button name="action_validate" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
+            <!-- Hiding the Refuse button -->
+            <button name="action_refuse" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
+            <field name="payslip_status" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="hr_leave_form_hide_right_column" model="ir.ui.view">
+        <field name="name">hr.leave.form.hide.right.column</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager_approve"/>
+        <field name="arch" type="xml">
+            <!-- Hide the right column by replacing its contents -->
+            <xpath expr="//widget[@name='hr_leave_stats']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!--            <xpath expr="//widget[@name='hr_leave_stats']" position="replace">-->
+            <!--                <p>Your Leave Details</p>-->
+            <!--                <field name="leave_balance_details" readonly="1"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='name']" position="attributes">
+                <field name="leave_balance_details" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+

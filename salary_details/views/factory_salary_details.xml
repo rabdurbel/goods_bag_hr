@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="factory_salary_details_tree" model="ir.ui.view">
+        <field name="name">factory.salary.details.tree</field>
+        <field name="model">factory.salary.details</field>
+        <field name="arch" type="xml">
+            <tree string="Salary Details" default_order="salary_month desc" editable="top" create="false"
+                  limit="500" decoration-danger="salary_held_up == 'held-up'">
+                <field name="employee" width="50px"/>
+                <field name="designation" readonly="1"/>
+                <field name="employee_grade"/>
+                <field name="department" readonly="1"/>
+                <field name="join_date" readonly="1"/>
+                <field name="payable_days" readonly="1"/>
+                <field name="basic_salary" readonly="1" optional="hide"/>
+                <field name="house_rent" readonly="1" optional="hide"/>
+                <field name="medical" readonly="1" optional="hide"/>
+                <field name="transport" readonly="1" optional="hide"/>
+                <field name="gross_salary" readonly="1"/>
+                <field name="attendance_bonus"/>
+                <field name="total_gross"/>
+                <field name="absent_late_deduct" readonly="1" optional="hide"/>
+                <field name="attendance_salary" readonly="1"/>
+                <field name="increment_arrear" readonly="1" optional="hide"/>
+                <field name="ot_rate"/>
+                <field name="ot_hour"/>
+                <field name="ot" readonly="1"/>
+                <!--                <field name="allowance" readonly="1"/>-->
+                <field name="salary_pay" readonly="1"/>
+                <field name="advance" readonly="1" optional="hide"/>
+                <field name="tds" readonly="1" optional="hide"/>
+                <field name="lunch_contribution" readonly="1"/>
+                <field name="total_deduction" readonly="1"/>
+                <field name="consolidated" readonly="1"/>
+                <field name="net_pay_without_increment" readonly="1"/>
+                <field name="remarks"/>
+                <field name="salary_held_up" attrs="{'readonly': [('state', '=', 'm_approved')]}"/>
+                <field name="held_up_approved_date" optional="hide"/>
+                <field name="salary_month" readonly="1"/>
+                <field name="company" readonly="1" optional="hide"/>
+                <field name="state" readonly="1"/>
+                <field name="confirm_date" optional="hide"/>
+                <field name="hr_approved_date" optional="hide"/>
+                <field name="accounts_approved_date" optional="hide"/>
+                <field name="finance_approved_date" optional="hide"/>
+                <field name="management_approved_date" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="factory_salary_details_form" model="ir.ui.view">
+        <field name="name">factory.salary.details.form</field>
+        <field name="model">factory.salary.details</field>
+        <field name="arch" type="xml">
+            <form string="Salary Details">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee" width="50px"/>
+                            <field name="designation" readonly="1"/>
+                            <field name="employee_grade"/>
+                            <field name="department" readonly="1"/>
+                            <field name="join_date" readonly="1"/>
+                            <field name="payable_days" readonly="1"/>
+                            <field name="basic_salary" readonly="1"/>
+                            <field name="house_rent" readonly="1"/>
+                            <field name="medical" readonly="1"/>
+                            <field name="transport" readonly="1"/>
+                            <field name="gross_salary" readonly="1"/>
+                            <field name="absent_late_deduct" readonly="1"/>
+                            <field name="attendance_salary" readonly="1"/>
+                            <field name="increment_arrear" readonly="1"/>
+                            <field name="ot_rate"/>
+                            <field name="ot_hour"/>
+                            <field name="ot" readonly="1"/>
+                            <field name="salary_pay" readonly="1"/>
+                            <field name="advance" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="tds" readonly="1"/>
+                            <field name="lunch_contribution" readonly="1"/>
+                            <field name="total_deduction" readonly="1"/>
+                            <field name="consolidated" readonly="1"/>
+                            <field name="net_pay_without_increment" readonly="1"/>
+                            <field name="remarks"/>
+                            <field name="salary_held_up" attrs="{'readonly': [('state', '=', 'm_approved')]}"/>
+                            <field name="salary_month" readonly="1"/>
+                            <field name="company" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                            <field name="confirm_date"/>
+                            <field name="hr_approved_date" />
+                            <field name="accounts_approved_date"/>
+                            <field name="finance_approved_date"/>
+                            <field name="management_approved_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="factory_salary_details_search">
+        <field name="name">factory.salary.details.search</field>
+        <field name="model">factory.salary.details</field>
+        <field name="arch" type="xml">
+            <search string="Salary Details">
+                <field name="employee" string="Employee"/>
+                <field name="department"/>
+                <field name="company"/>
+                <separator/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'm_approved')]"
+                        help="Confirmed events"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="company" context="{'group_by': 'company'}"/>
+                    <filter string="Department" name="department" context="{'group_by': 'department'}"/>
+                    <filter string="Status" name="state" context="{'group_by': 'state'}"/>
+                    <filter string="Salary Month" name="salary_month" domain="[]"
+                            context="{'group_by': 'salary_month'}"/>
+<!--                    <filter name="current_previous_month"-->
+<!--                        string="Current and Previous Month"-->
+<!--                        domain="[('salary_month', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')),-->
+<!--                             ('salary_month', '&lt;=', context_today().strftime('%%Y-%%m-31'))]"/>-->
+                    <filter name="current_previous_month"
+                        string="Current and Previous Month"
+                        domain="[('salary_month', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')),
+                 ('salary_month', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%%Y-%%m-%%d'))]"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="factory_salary_details_action" model="ir.actions.act_window">
+        <field name="name">Salary Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">factory.salary.details</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{
+            'group_by': ['company', 'salary_month', 'department'],
+            'search_default_current_previous_month': 1
+            }
+        </field>
+    </record>
+
+    <record id="factory_salary_details_approval_action" model="ir.actions.act_window">
+        <field name="name">Salary Approval</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">factory.salary.details</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{
+            'group_by': ['company', 'salary_month'],
+            'search_default_current_previous_month': 1
+            }
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="factory_salary_details_approval_server">
+        <field name="name">Confirm Salary</field>
+        <field name="model_id" ref="model_factory_salary_details"/>
+        <field name="binding_model_id" ref="model_factory_salary_details"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_confirm_salary()</field>
+        <field name="groups_id" eval="[(4, ref('approval_module.salary_access_hr_level'))]"/>
+    </record>
+
+    <record model="ir.actions.server" id="factory_salary_details_approval_hr">
+        <field name="name">HR Approval</field>
+        <field name="model_id" ref="model_factory_salary_details"/>
+        <field name="binding_model_id" ref="model_factory_salary_details"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_hr_approval_salary()</field>
+        <field name="groups_id" eval="[(4, ref('approval_module.salary_access_hr_level'))]"/>
+    </record>
+
+    <record model="ir.actions.server" id="factory_salary_details_approval_accounce">
+        <field name="name">Accounts Approval</field>
+        <field name="model_id" ref="model_factory_salary_details"/>
+        <field name="binding_model_id" ref="model_factory_salary_details"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_accounce_approval_salary()</field>
+    </record>
+
+    <record model="ir.actions.server" id="factory_salary_details_approval_finance">
+        <field name="name">Finance Approval</field>
+        <field name="model_id" ref="model_factory_salary_details"/>
+        <field name="binding_model_id" ref="model_factory_salary_details"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_finance_approval_salary()</field>
+    </record>
+
+    <record model="ir.actions.server" id="factory_salary_details_approval_management">
+        <field name="name">Management Approval</field>
+        <field name="model_id" ref="model_factory_salary_details"/>
+        <field name="binding_model_id" ref="model_factory_salary_details"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_managemenr_approval_salary()</field>
+    </record>
+
+    <record model="ir.actions.server" id="factory_salary_details_approval_reverse">
+        <field name="name">Reverse Approval</field>
+        <field name="model_id" ref="model_factory_salary_details"/>
+        <field name="binding_model_id" ref="model_factory_salary_details"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.reverse_approval_salary()</field>
+    </record>
+
+    <record id="factory_salary_details_action_approve_held_up" model="ir.actions.server">
+        <field name="name">Approve Held-Up</field>
+        <field name="model_id" ref="model_factory_salary_details"/>
+        <field name="binding_model_id" ref="model_factory_salary_details"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_approve_held_up()
+        </field>
+    </record>
+</odoo>

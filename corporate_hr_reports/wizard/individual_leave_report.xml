@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="individual_leave_report_wizard_form" model="ir.ui.view">
+        <field name="name">individual.leave.report.wizard.form</field>
+        <field name="model">individual.leave.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Individual Leave Report">
+                <div>
+                    <p>Individual Leave Report Status.</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="year"/>
+                        <field name="employee_id" options="{'no_create': True}"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Leave report" class="btn btn-primary" type="object"
+                            name="action_generate_excel_report" icon="fa-file"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="individual_leave_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Individual Leave Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">individual.leave.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

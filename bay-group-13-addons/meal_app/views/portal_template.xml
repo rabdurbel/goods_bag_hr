@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="portal_my_meal" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/my/meal</t>
+                <t t-set="title">Meal</t>
+                <t t-set="placeholder_count" t-value="'meal_counts'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="meal_list_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-center">Name</th>
+                        <th class="text-center">Meal Date</th>
+                        <th class="text-center">Meal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="meals" t-as="meal">
+                        <tr>
+                            <td class="text-center">
+                                <t t-esc="meal.employee.id"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-esc="meal.meal_date"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-esc="meal.meal"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+</odoo>

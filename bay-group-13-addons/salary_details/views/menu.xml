@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    <menuitem id="salary_details_app" name="Salary Details"-->
+<!--              groups="corporate_hr_reports.corporate_report_payroll_group_user"/>-->
+    <menuitem id="salary_details_id" name="Details" groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              action="salary_details_action"
+    />
+    <menuitem id="salary_details_approval_id" name="Approval"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              action="salary_details_approval_action"
+    />
+
+
+
+    <!--    Hided these menu from payroll app -->
+    <record model="ir.ui.menu" id="hr_payroll_community.menu_department_tree">
+        <field name="action" eval="False"/>
+    </record>
+
+    <record model="ir.ui.menu" id="hr_payroll_community.menu_hr_payslip_run">
+        <field name="action" eval="False"/>
+    </record>
+
+    <record model="ir.ui.menu" id="hr_payroll_community.menu_hr_payroll_community_root">
+        <field name="action" eval="False"/>
+    </record>
+
+</odoo>

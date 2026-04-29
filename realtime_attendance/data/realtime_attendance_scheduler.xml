@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="cron_get_realtime_attendance_data" model="ir.cron">
+            <field name="name">Real-Time Attendance</field>
+            <field name="interval_number">10</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False" />
+            <field name="model_id" ref="model_hr_attendance" />
+            <field name="state">code</field>
+            <field name="code">model.get_biotime_data()</field>
+        </record>
+    </data>
+</odoo>

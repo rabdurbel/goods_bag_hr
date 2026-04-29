@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_attendance_card_wizard,attendance.card.wizard,model_attendance_card_wizard,,1,1,1,0
+access_hr_section,hr.section,model_hr_section,,1,1,1,1
+access_hr_line,hr.line,model_hr_line,,1,1,1,1
+access_hr_process_name,hr.process.name,model_hr_process_name,,1,1,1,1
+access_attendance_missing_wizard,attendance.missing.wizard,model_attendance_missing_wizard,,1,1,1,0
+access_continuous_absent_wizard,continuous_absent_wizard,model_continuous_absent_wizard,,1,1,1,0
+access_employee_details_excel_wizard,employee.details.excel.wizard,model_employee_details_excel_wizard,,1,1,1,0
+access_daily_attendance_wizard,daily.attendance.wizard,model_daily_attendance_wizard,,1,1,1,0
+access_id.card.wizard,id.card.wizard,model_id_card_wizard,,1,1,1,0
+access_report_wizard,report.wizard,model_employee_report_wizard,base.group_user,1,1,1,1

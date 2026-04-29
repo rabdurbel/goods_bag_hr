@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="company_meal_view_form" model="ir.ui.view">
+        <field name="name">company.meal.view.form</field>
+        <field name="model">company.meal</field>
+        <field name="arch" type="xml">
+            <form string="company_meal">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="company_name" placeholder="Select Company" options='{"no_create": 1, "no_create_edit": 1}'/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="meal_date"/>
+                            <field name="meal_qty"/>
+                            <field name="per_meal_cost"/>
+                        </group>
+                        <group>
+                            <field name="meal_cost" readonly="1"/>
+                            <field name="company_contribution"/>
+                            <field name="token_printed" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="company_meal_view_list" model="ir.ui.view">
+        <field name="name">company.meal.view.list</field>
+        <field name="model">company.meal</field>
+        <field name="arch" type="xml">
+            <tree string="company_meal">
+                <field name="company_name"/>
+                <field name="meal_date"/>
+                <field name="meal_qty"/>
+                <field name="per_meal_cost"/>
+                <field name="meal_cost"/>
+                <field name="company_contribution"/>
+                <field name="token_printed" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="company_meal_action" model="ir.actions.act_window">
+        <field name="name">company meal</field>
+        <field name="res_model">company.meal</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first comapny meal!
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="company_meal_menu" name="Company Meal" parent="meal_app.menu_meal"
+              sequence="2" action="company_meal_action" groups="approval_module.meal_access_user,approval_module.meal_access_manager"/>
+</odoo>

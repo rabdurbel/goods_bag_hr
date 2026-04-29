@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherited_company_view_form" model="ir.ui.view">
+        <field name="name">inherited.company.view.form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='favicon']" position="after">
+                <separator/>
+                <p>Bank Information</p>
+                <field name="bank_name"/>
+                <field name="bank_branch"/>
+                <field name="bank_address"/>
+                <field name="account_name"/>
+                <field name="account_number"/>
+                <separator/>
+                <p>Signatory Designation for Salary Sheet</p>
+                <field name="signatory_designation"/>
+                <separator/>
+                <p>Signatory For Salary</p>
+                <field name="signatory"/>
+                <field name="signatory_two"/>
+                <separator/>
+                <p>Forwarding Signatory Designation</p>
+                <field name="forward_signatory_designation_one_name" placeholder="MR. ..."/>
+                <field name="forward_signatory_designation_one" placeholder="MD"/>
+                <field name="forward_signatory_designation_two_name" placeholder="MR. ..."/>
+                <field name="forward_signatory_designation_two" placeholder="MD.."/>
+                <separator/>
+                <p>Forwarding Signatory</p>
+                <field name="forward_signatory_one"/>
+                <field name="forward_signatory_two"/>
+            </xpath>
+            <xpath expr="//field[@name='short_code']" position="after">
+                <field name="salary_type"/>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="tax_pay_bank_name"/>
+                <field name="company_registered_name"/>
+            </xpath>
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="company_phone_numbers"/>
+                <field name="registered_address"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_company_form_inherit_for_cc" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.cc</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='social_media']" position="replace">
+                <group string="CC Information" name="cc">
+                    <field name="cc_information"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

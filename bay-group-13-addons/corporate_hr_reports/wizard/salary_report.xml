@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="salary_sheet_report_wizard_form" model="ir.ui.view">
+        <field name="name">salary.sheet.report.wizard.form</field>
+        <field name="model">salary.sheet.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Salary-Sheet Report">
+                <div>
+                    <p>Salary Sheet Reports. Here if select Single then payslip will be for one employee otherwise all employee Salary Sheet.</p>
+                </div>
+                <group>
+                    <group>
+                        <field name="company" options="{'no_create': True}"/>
+                        <field name="mode" widget="boolean_toggle"/>
+                        <field name="employee_id" attrs="{'invisible': [('mode', '=', False)]}"/>
+                        <field name="department" attrs="{'invisible': [('mode', '=', False)]}"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="excel_file" readonly="1" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Salary-Sheet" class="btn btn-primary" type="object"
+                            name="salary_sheet_report_generate" icon="fa-file"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="salary_sheet_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Salary Sheet Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.sheet.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

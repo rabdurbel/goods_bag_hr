@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="bulk_leave_allocation_view_form" model="ir.ui.view">
+        <field name="name">bulk.leave.allocation.view.form</field>
+        <field name="model">bulk.leave.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Leave Allocation">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company" options='{"no_create": True}'/>
+                            <field name="leave_type" options='{"no_create": True}'/>
+                        </group>
+                        <group>
+                            <field name="duration"/>
+                            <field name="duration_day"/>
+                            <field name="validate_from"/>
+                            <field name="validate_to"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="create_bulk_leave_allocations" type="object" string="Bulk Leave Allocation" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bulk_leave_allocation_view_action" model="ir.actions.act_window">
+        <field name="name">bulk Leave Allocation</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">bulk.leave.allocation</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem name="Bulk Leave Allocation" id="bulk_leave_allocation_manu_id"
+              action="hr_leave_custom.bulk_leave_allocation_view_action"
+              parent="hr_holidays.menu_hr_holidays_configuration"
+              sequence="2"/>
+</odoo>

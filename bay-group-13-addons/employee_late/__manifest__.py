@@ -1,0 +1,36 @@
+{
+    'name': "Employee Late",
+    'author': "Arjun Baidya",
+    'version': '13.0.0',
+    'sequence': 10,
+    'category': 'Human Resources',
+    'website': 'http://www.bayit.co',
+    'summary': "Count employee late check-in",
+    'depends': [
+        'base',
+        'hr',
+        'hr_holidays',
+        'hr_attendance',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/leave_type.xml',
+        'views/late_check_in.xml',
+        'views/custom_attendance.xml',
+        'views/lieu_leave.xml',
+        'views/lieu_request_attendance.xml',
+        'views/late_details.xml',
+        'wizard/late_show.xml',
+        'wizard/late_adjust_by_lieu.xml',
+        'wizard/attendance_generate.xml',
+        'wizard/late_details_wizard.xml',
+        # 'wizard/attendance_report.xml',
+        # 'wizard/daily_attendance_report_wizard.xml',
+        # 'reports/report.xml',
+        # 'reports/daily_attendance_report.xml',
+
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False
+}

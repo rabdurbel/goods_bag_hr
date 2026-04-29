@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="leave_policy_view_tree" model="ir.ui.view">
+        <field name="name">leave.policy.view.form</field>
+        <field name="model">leave.policy</field>
+        <field name="arch" type="xml">
+            <tree string="Companies">
+                <field name="leave_name" options='{"no_create": True}'/>
+                <field name="policy"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="leave_policy_view_form" model="ir.ui.view">
+        <field name="name">leave.policy.view.form</field>
+        <field name="model">leave.policy</field>
+        <field name="arch" type="xml">
+            <form string="Leave Policy">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="leave_name" options='{"no_create": True}'/>
+                            <field name="policy"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="leave_policy_view_action" model="ir.actions.act_window">
+        <field name="name">Leave Policy</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">leave.policy</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Leave Policy" id="leave_policy_manu_id"
+              action="hr_leave_custom.leave_policy_view_action"
+              parent="hr_holidays.menu_hr_holidays_configuration"
+              sequence="4"/>
+</odoo>

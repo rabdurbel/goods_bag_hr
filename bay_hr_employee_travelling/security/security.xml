@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="bay_hr_group_travelling" model="res.groups">
+            <field name="name">Employee Travelling</field>
+            <!-- <field name="category_id" ref="base.module_category_human_resources" /> -->
+        </record>
+
+        <!-- New Group for HR/Managers who can see all travel data -->
+        <record id="bay_hr_group_travelling_manager" model="res.groups">
+            <field name="name">Travel Manager (All Access)</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record model="ir.rule" id="record_restricted_company_employee_hr_employee_travelling_rule">
+            <field name="name">Bay Hr Employee Travelling  Rule</field>
+            <field name="model_id" ref="model_bay_hr_employee_travelling"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">
+                [('company_id', 'in', company_ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!--Access rule assign for travel approval assign -->
+        <record id="rule_general_user_access_travel" model="ir.rule">
+            <field name="name">Access Rule for travel approval</field>
+            <field name="model_id" ref="bay_hr_employee_travelling.model_bay_hr_employee_travelling"/>
+<!--            <field name="domain_force">-->
+<!--                ['|',-->
+<!--                    ('employee_id.user_id', '=', user.id),-->
+<!--                    ('employee_id', 'in', user.responsible_for_employee.ids)-->
+<!--                ]-->
+<!--            </field>-->
+            <field name="domain_force">
+                ['|', '|', '|',
+                    ('employee_id.user_id', '=', user.id),
+                    ('employee_id.approver_line_ids.employee_approver.user_id', '=', user.id),
+                    ('employee_id.department_id.manager_id.user_id', '=', user.id),
+                    ('employee_id.department_id.member_ids.user_id', '=', user.id)
+                ]
+            </field>
+            <field name="groups" eval="[(6, 0, [(ref('bay_hr_group_travelling'))])]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <!-- Special rule for Travel Managers - no domain restrictions -->
+        <record id="rule_travel_manager_access" model="ir.rule">
+            <field name="name">Travel Manager Access Rule</field>
+            <field name="model_id" ref="model_bay_hr_employee_travelling"/>
+            <field name="domain_force">[(1, '=', 1)]</field>  <!-- Always true condition -->
+            <field name="groups" eval="[(6, 0, [ref('bay_hr_group_travelling_manager')])]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

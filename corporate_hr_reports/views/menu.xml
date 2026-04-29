@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem name="Reports" id="corporate_report"
+              groups="approval_module.general_group_officer_user"
+              sequence="1"/>
+    <menuitem name="Reports" id="corporate_report_view" action="corporate_hr_reports.report_view_action"
+              parent="corporate_hr_reports.corporate_report" sequence="2"/>
+    <menuitem name="Attendance Reports" id="corporate_attendance_report"
+              parent="corporate_hr_reports.corporate_report"
+              groups="approval_module.general_group_officer_user"
+              sequence="3"
+    />
+    <menuitem name="Daily Attendance Top Sheet" id="daily_attendance_report_top_sheet"
+              action="corporate_hr_reports.daily_attendance_report_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="5"/>
+    <menuitem name="Daily Attendance Summary" id="daily_attendance_report"
+              action="corporate_hr_reports.daily_attendance_summary_wizard_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="6"/>
+    <menuitem name="Monthly Attendance Report" id="monthly_attendance_report"
+              action="corporate_hr_reports.monthly_attendance_report_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="7"/>
+    <menuitem name="Monthly Attendance Report With Time" id="monthly_attendance_report_with_time"
+              action="corporate_hr_reports.monthly_attendance_report_time_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_department_user"
+              sequence="8"/>
+    <menuitem name="Daily All Employee Attendance Report" id="daily_all_emp_attendance_report_menu_id"
+              action="corporate_hr_reports.daily_all_employee_attendance_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="9"/>
+    <menuitem name="Single Employee Monthly Attendance" id="single_emp_monthly_attendance_report_id"
+              action="corporate_hr_reports.single_employee_attendance_report_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_officer_user"
+              sequence="10"/>
+    <menuitem name="Single Employee Monthly Attendance Show" id="single_emp_monthly_attendance_show_report_id"
+              action="corporate_hr_reports.single_employee_attendance_show_report_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="11"/>
+    <menuitem name="Yearly Leave Report" id="individual_leave_report_id" action="corporate_hr_reports.individual_leave_report_wizard_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="12"/>
+    <menuitem name="Daily Attendance Recap" id="daily_attendance_recap_menu_id" action="corporate_hr_reports.daily_attendance_recap_wizard_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="13"/>
+    <menuitem name="Missing Punch" id="missing_out_punch_menu_id" action="corporate_hr_reports.missing_out_punch_report_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_hr_manager_user"
+              sequence="14"/>
+    <menuitem name="Monthly Attendance Department" id="monthly_attendance_department_menu_id" action="corporate_hr_reports.monthly_attendance_department_wizard_report_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_department_user"
+              sequence="14"/>
+    <menuitem name="Daily Absent Report" id="daily_absent_report_menu_id" action="corporate_hr_reports.daily_absent_report_wizard_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_department_user"
+              sequence="15"/>
+    <menuitem name="New Join Employee Report" id="new_join_employee_report_menu_id" action="corporate_hr_reports.new_join_employee_wizard_action"
+              parent="corporate_hr_reports.corporate_attendance_report"
+              groups="approval_module.general_group_department_user"
+              sequence="16"/>
+
+    <!--    <menuitem name="Monthly Overtime report" id="monthly_overtime_report_id" action="factory_hr_reports.monthly_overtime_wizard_action"-->
+    <!--              parent="factory_hr_reports.factory_attendance_report"-->
+    <!--              sequence="9"/>-->
+    <!-- ==============payRoll=================-->
+    <menuitem name="PayRoll Reports" id="corporate_payroll_report_id" parent="hr_payroll_community.menu_hr_payroll_community_root"
+              sequence="99"/>
+    <menuitem name="Salary Sheet" id="direct_salary_sheet_report_id"
+              action="corporate_hr_reports.direct_salary_sheet_report_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="3"/>
+    <menuitem name="Bank Forwarding" id="bank_forwarding_report_id"
+              action="corporate_hr_reports.bank_forward_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="4"/>
+    <menuitem name="Percentage Bank Forwarding" id="percentage_bank_forwarding_report_id"
+              action="corporate_hr_reports.percentage_bank_forward_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="5"/>
+    <menuitem name="Bank Forwarding(Arrear)" id="bank_forwarding_arrear_report_id"
+              action="corporate_hr_reports.bank_forward_increment_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="6"/>
+    <menuitem name="Bank Forwarding(BFTN)" id="bank_forwarding_bftn_report_id"
+              action="corporate_hr_reports.bank_forward_bftn_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="7"/>
+    <menuitem name="Bank Forwarding(BFTN) Increment" id="bank_forwarding_bftn_increment_report_id"
+              action="corporate_hr_reports.bank_forward_bftn_increment_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="8"/>
+    <menuitem name="Bonus Salary Sheet" id="bonus_salary_sheet_report_id"
+              action="corporate_hr_reports.bonus_salary_report_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="9"/>
+    <menuitem name="Cash Salary" id="cash_salary_report_id"
+              action="corporate_hr_reports.cash_salary_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="10"/>
+    <menuitem name="Salary Certificate" id="salary_certificate_id"
+              action="corporate_hr_reports.salary_certificate_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="11"/>
+    <menuitem name="Salary Comparison" id="salary_comparison_report_id"
+              action="corporate_hr_reports.salary_comparison_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="12"/>
+    <menuitem name="TDS Deduction Report" id="tds_deduction_report_id"
+              action="corporate_hr_reports.tds_deduction_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="13"/>
+    <menuitem name="Employee TDS" id="employee_tds_report_id"
+              action="corporate_hr_reports.employee_tds_certificate_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="corporate_hr_reports.corporate_payroll_report_id" sequence="14"/>
+    <!--    Factory Payroll -->
+    <menuitem name="Salary Process" id="factory_salary_process_menu_id"
+              action="corporate_hr_reports.factory_salary_sheet_report_wizard_action"
+              groups="approval_module.factory_payroll_generate_access"
+              parent="salary_details.factory_salary_details_approval_id" sequence="3"/>
+
+<!--    <menuitem name="GoodsBag Salary Process" id="goodsbag_factory_salary_process_menu_id"-->
+<!--              action="corporate_hr_reports.goods_factory_salary_sheet_report_wizard_action"-->
+<!--              groups="approval_module.factory_payroll_generate_access"-->
+<!--              parent="salary_details.factory_salary_details_approval_id" sequence="4"/>-->
+
+    <menuitem name="Bank Forwarding" id="factory_bank_forwarding_report_id"
+              action="corporate_hr_reports.factory_bank_forward_action"
+              groups="approval_module.factory_payroll_generate_access"
+              parent="salary_details.factory_salary_details_approval_id" sequence="5"/>
+    <menuitem name="Bonus Salary Sheet" id="factory_bonus_salary_sheet_report_id"
+              action="corporate_hr_reports.factory_bonus_salary_report_wizard_action"
+              groups="approval_module.factory_payroll_generate_access"
+              parent="salary_details.factory_salary_details_approval_id" sequence="6"/>
+
+    <!--    Freign Payroll -->
+    <menuitem name="BIDA Salary Report" id="bida_salary_process_menu_id"
+              action="corporate_hr_reports.foreign_bida_salary_report_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="salary_details.foreign_salary_details_approval_id" sequence="4"/>
+    <menuitem name="Cash Salary Report" id="cash_salary_process_menu_id"
+              action="corporate_hr_reports.foreign_cash_salary_report_wizard_action"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="salary_details.foreign_salary_details_approval_id" sequence="5"/>
+    <menuitem name="Fund Transfer RTGS"  id="menu_fund_transfer_rtgs"
+              action="corporate_hr_reports.action_fund_transfer_rtgs"
+              groups="corporate_hr_reports.corporate_report_payroll_group_user"
+              parent="salary_details.foreign_salary_details_approval_id" sequence="6"/>
+</odoo>

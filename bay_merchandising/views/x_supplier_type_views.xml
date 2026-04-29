@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<data>
+		<record id="supplier_type_view_form" model="ir.ui.view">
+			<field name="name">supplier.type.form</field>
+			<field name="model">supplier.type</field>
+			<field name="arch" type="xml">
+				<form string="Supplier type Form">
+					<sheet>
+						<group>
+							<group>
+								<field name="name" />
+								<field name="active" />
+								<field name="description"/>
+							</group>
+							<group></group>
+						</group>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record id="supplier_type_view_tree" model="ir.ui.view">
+			<field name="name">supplier.type.tree</field>
+			<field name="model">supplier.type</field>
+			<field name="arch" type="xml">
+				<tree string="Supplier type tree">
+					<field name="name" />
+					<field name="active" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="supplier_type_view_search" model="ir.ui.view">
+			<field name="name">supplier.type.search</field>
+			<field name="model">supplier.type</field>
+			<field name="arch" type="xml">
+				<search>
+					<field name="name" />
+					<filter string="Active" name="active" domain="[('active','=',True)]"
+						help="Filtered by Active Status" />
+					<filter string="Inactive" name="inactive" domain="[('active','=',False)]"
+						help="Filtered by Inactive Status" />
+				</search>
+			</field>
+		</record>
+
+		<record id="supplier_type_list_action" model="ir.actions.act_window">
+			<field name="name">Supplier Types</field>
+			<field name="res_model">supplier.type</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Create Supplier Types
+				</p>
+			</field>
+		</record>
+		<menuitem id="supplier_type_menu" name="Types"
+			parent="supplier_setting_menu" action="supplier_type_list_action"
+			sequence="4" />
+	</data>
+</odoo>

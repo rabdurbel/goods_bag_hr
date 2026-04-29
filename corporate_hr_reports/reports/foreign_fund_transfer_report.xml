@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_fund_transfer_letter_template">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <!-- Header Section -->
+                <p>
+                    <b>Ref:</b> <span t-field="o.reference"/><br/>
+                    <b>Date:</b> <span t-field="o.date"/>
+                </p>
+                <br/>
+
+                <!-- Recipient Information -->
+                <p>
+                    The Manager<br/>
+                    <b>One Bank Limited</b><br/>
+                    Corporate HQ<br/>
+                    HRC Building, 46 Kawran Bazar<br/>
+                    C.A, Dhaka-1215, Bangladesh
+                </p>
+                <br/>
+
+                <!-- Subject Section -->
+                <p>
+                    <b>Subject:</b> Request for fund transfer
+                    <b>USD <span t-field="o.amount"/>
+                    (<span t-field="o.amount_words"/>)</b><br/>
+                    from Bay Tanneries Ltd. ERQ Account No:
+                    <span t-field="o.debit_account"/> to Aziz Tannery Unit-2 Ltd. ERQ Account No:
+                    <span t-field="o.credit_account"/>
+                </p>
+                <br/>
+
+                <!-- Letter Body -->
+                <p>Dear Sir,</p>
+                <p>
+                    Reference to the above-mentioned subject, we would like to draw your kind attention that we need to transfer
+                    <b>USD <span t-field="o.amount"/>
+                    (<span t-field="o.amount_words"/>)</b>
+                    from Bay Tanneries Ltd. ERQ Account No:
+                    <span t-field="o.debit_account"/> to Aziz Tannery Unit-2 Ltd. ERQ Account No:
+                    <span t-field="o.credit_account"/> for business purposes.
+                </p>
+                <p>
+                    We therefore, request you to please take necessary initiative to transfer the said amount of USD as per the above-stated information and debit all charges to our CD Account No:
+                    <span t-field="o.charges_account"/>
+                </p>
+                <p>Your prompt co-operation in this regard will be highly appreciated.</p>
+                <br/>
+
+                <!-- Closing Section -->
+                <p>Thanking You</p>
+                <br/><br/>
+                <p>___________________________</p>
+                <p><b>Asifur Rahman</b><br/>Managing Director</p>
+            </div>
+        </t>
+    </template>
+
+    <report
+        id="fund_transfer_letter_report"
+        model="your.model.name"
+        string="Fund Transfer Letter"
+        report_type="qweb-pdf"
+        file="your_module_name.report_fund_transfer_letter_template"
+        name="your_module_name.report_fund_transfer_letter_template"
+    />
+</odoo>

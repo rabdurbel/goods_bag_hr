@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_worker_payroll_setting,worker_payroll_setting,model_goodsbag_worker_payroll_setting,,1,1,1,1
+access_goods_worker_payroll_setting,goods_worker_payroll_setting,model_worker_payroll_setting,,1,1,1,1
+access_multiple_cost_center,multiple_cost_center,model_multiple_cost_center,,1,1,1,1

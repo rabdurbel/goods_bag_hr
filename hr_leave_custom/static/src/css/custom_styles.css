@@ -1,0 +1,18 @@
+
+/* custom_menu_style.css data-menu-xmlid*/
+.o_main_navbar a[data-menu-xmlid="hr_leave_custom.pending_approval_leave_id"] {
+    color: black !important; /* Apply black color to the specific menu item */
+}
+
+.o_main_navbar a[data-menu-xmlid="hr_leave_custom.pending_approval_leave_id"]:hover {
+    color: white !important; /* Ensure the color remains black on hover */
+    background-color: black !important;
+}
+.o_main_navbar a[data-menu-xmlid="hr_leave_custom.approved_leave_list_id"] {
+    color: black !important; /* Apply black color to the specific menu item */
+}
+
+.o_main_navbar a[data-menu-xmlid="hr_leave_custom.approved_leave_list_id"]:hover {
+    color: white !important; /* Ensure the color remains black on hover */
+    background-color: black !important;
+}

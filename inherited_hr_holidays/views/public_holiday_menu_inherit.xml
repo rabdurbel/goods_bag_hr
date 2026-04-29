@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="public_holiday_create_id" name="Public Holiday" parent="hr_holidays.menu_hr_holidays_configuration"
+			sequence="1" groups="approval_module.general_group_hr_manager_user" action="resource.action_resource_calendar_leave_tree" />
+</odoo>

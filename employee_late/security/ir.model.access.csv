@@ -1,0 +1,16 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_late_show,late_show,model_late_show,,1,1,1,1
+access_late_adjust_lieu,late_adjust_lieu,model_late_adjust_lieu,,1,1,1,1
+access_lieu_attendance,lieu_attendance,model_lieu_attendance,,1,1,1,1
+access_attendance_generate,attendance_generate,model_attendance_generate,,1,1,1,1
+access_late_details,late_details,model_late_details,,1,1,1,1
+access_missing_punch,missing_punch,model_missing_punch,,1,1,1,1
+access_hr_attendance,hr_attendance,model_hr_attendance,,1,0,1,0
+access_hr_attendance,hr_attendance,model_hr_attendance,approval_module.beta_access_user,1,1,1,1
+access_custom_out_punch_time,custom_out_punch_time,model_custom_out_punch_time,,1,1,1,1
+access_custom_in_punch_time,custom_in_punch_time,model_custom_in_punch_time,,1,1,1,1
+access_custom_day_status,custom_day_status,model_custom_day_status,,1,1,1,1
+access_absent_start,absent_start,model_absent_start,,1,1,1,1
+access_hr_attendance_mass_update_wizard,hr_attendance_mass_update_wizard,model_hr_attendance_mass_update_wizard,,1,1,1,1
+
+

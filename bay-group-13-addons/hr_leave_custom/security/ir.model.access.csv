@@ -1,0 +1,4 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_leave_check,leave_check,model_leave_check,,1,1,1,1
+access_leave_check_line,leave_check_line,model_leave_check_line,,1,1,1,1
+access_leave_policy,leave_policy,model_leave_policy,,1,1,1,1

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="view_id_card_wizard_form" model="ir.ui.view">
+        <field name="name">id.card.wizard.form</field>
+        <field name="model">id.card.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Employee ID Card">
+                <group>
+                    <field name="company_id" options="{'no_create': True}"/>
+                    <field name="employee_ids" widget="many2many_tags"
+                           options="{'no_create': True}"
+                           placeholder="Select Employees"/>
+                </group>
+                <footer>
+                    <button name="action_print_id_card" string="Print ID Card"
+                            type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="action_id_card_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Employee ID Card</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">id.card.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">list,form</field>
+    </record>
+
+     <menuitem id="menu_id_card"
+              name="Employee ID Card"
+              parent="menu_hr_complience_attendance_reports_root"
+              action="action_id_card_wizard"
+                sequence="6"/>
+</odoo>

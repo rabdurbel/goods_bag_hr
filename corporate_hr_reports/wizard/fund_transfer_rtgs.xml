@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_fund_transfer_rtgs_form" model="ir.ui.view">
+        <field name="name">fund.transfer.rtgs.form</field>
+        <field name="model">fund.transfer.rtgs</field>
+        <field name="arch" type="xml">
+            <form string="Fund Transfer Through RTGS">
+                <sheet>
+                    <group>
+                        <group string="Employee and Period">
+                            <field name="date"/>
+                            <field name="employee" required="1" options="{'no_create': True}"/>
+                            <field name="date_from" required="1"/>
+                            <field name="date_to" required="1"/>
+                            <field name="month_selection" required="1"/>
+                            <field name="year" required="1"/>
+                        </group>
+                        <group string="Debit Account Details">
+                            <field name="debit_account_name"/>
+                            <field name="debit_account_number"/>
+                            <field name="debit_bank_name"/>
+                            <field name="debit_branch_name"/>
+                        </group>
+                        <group string="Credit Account Details">
+                            <field name="credit_account_number"/>
+                            <field name="credit_bank_name"/>
+                            <field name="credit_branch_name"/>
+                            <field name="routing_number"/>
+                            <field name="swift_code"/>
+                            <field name="amount"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" placeholder="Enter purpose for the fund transfer"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Transfer Funds" type="object" class="btn-primary" name="action_transfer_funds"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_fund_transfer_rtgs" model="ir.actions.act_window">
+        <field name="name">Fund Transfer Through RTGS</field>
+        <field name="res_model">fund.transfer.rtgs</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

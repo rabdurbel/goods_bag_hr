@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="view_salary_increment_wizard" model="ir.ui.view">
+        <field name="name">salary.increment.wizard.form</field>
+        <field name="model">salary.increment.wizard</field>
+        <field name="arch" type="xml">
+             <form string="Salary Increment Report">
+                <group>
+                    <field name="year"/>
+                    <field name="cost_center_id" options="{'no_create': True}" required="1"/>
+                    <field name="effective_date"/>
+                </group>
+                <footer>
+                    <button name="action_generate_report" string="Generate Excel Report" type="object" class="btn-primary"/>
+<!--                    <button name="action_create_increments" string="Create Increments" type="object" class="btn-primary"/>-->
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+     <!-- Action to Open Wizard -->
+    <record id="action_salary_increment_wizard" model="ir.actions.act_window">
+        <field name="name">Salary Increment Report</field>
+        <field name="res_model">salary.increment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+<!--        <field name="binding_model_id" ref="hr.model_hr_employee"/>-->
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_salary_increment_report"
+              name="Salary Increment Report"
+              parent="salary_details.menu_hr_salary_increment_root"
+              action="action_salary_increment_wizard"
+              sequence="10"/>
+</odoo>

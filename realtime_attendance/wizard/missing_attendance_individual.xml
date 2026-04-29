@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_missing_attendance_range_wizard" model="ir.ui.view">
+        <field name="name">missing.attendance.range.wizard.form</field>
+        <field name="model">missing.attendance.range</field>
+        <field name="arch" type="xml">
+            <form string="Update Attendance from BioTime">
+                <sheet>
+                    <group>
+                        <group string="Employee Selection" colspan="2">
+                            <field name="employee_ids"
+                                   widget="many2many_tags"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                        <group string="Date Range">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="trigger_get_biotime_data_for_range"
+                            string="Update Attendance"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('employee_ids', '=', False)]}"/>
+                    <button name="trigger_get_biotime_data_for_range_and_shift_employee"
+                            string="Update Shift Attendance"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('employee_ids', '=', False)]}"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_missing_attendance_range_wizard" model="ir.actions.act_window">
+        <field name="name">Update Attendance from BioTime</field>
+        <field name="res_model">missing.attendance.range</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_missing_attendance_range"
+              name="Update Attendance Range"
+              parent="missing_attendance_manu_id"
+              action="action_missing_attendance_range_wizard"
+              groups="approval_module.missing_attendance_access_user"
+              sequence="22"/>
+</odoo>

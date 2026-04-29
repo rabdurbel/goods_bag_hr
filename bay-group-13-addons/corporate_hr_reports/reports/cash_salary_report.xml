@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="cash_salary_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <div class="row">
+                        <!-- Left side: Company Logo -->
+                        <div class="col-4 text-left">
+                            <t t-if="company_info['logo']">
+                                <img t-att-src="'data:image/png;base64,' + company_info['logo']" alt="Company Logo"
+                                     style="max-height: 120px;"/>
+                            </t>
+                        </div>
+                        <!-- Centered: Company Name and Report Info -->
+                        <div class="col-4 text-center">
+                            <h2>
+                                <t t-esc="company_info['company']"/>
+                            </h2>
+                            <p>Monthly Cash Debit Note:
+                                <t t-esc="company_info['month']"/>,
+                                <t t-esc="company_info['year']"/>
+                            </p>
+                        </div>
+                        <!-- Right side: Empty (or you can use this space for other details) -->
+                        <div class="col-4 text-right">
+                            <!-- Optionally, add something here -->
+                        </div>
+                    </div>
+
+                    <table class="table table-sm mt-4">
+                        <tr>
+                            <td>Employee ID No:</td>
+                            <td>
+                                <t t-esc="report_data['employee_id']"/>
+                            </td>
+                            <td>Bank Name:</td>
+                            <td>
+                                <t t-esc="report_data['bank_name']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Employee Name:</td>
+                            <td>
+                                <t t-esc="report_data['employee_name']"/>
+                            </td>
+                            <td>Bank Account No:</td>
+                            <td>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Designation:</td>
+                            <td>
+                                <t t-esc="report_data['designation']"/>
+                            </td>
+                            <td>Name of Concern:</td>
+                            <td>
+                                <t t-esc="report_data['concern_name']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Department:</td>
+                            <td>
+                                <t t-esc="report_data['department']"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <h4>Payment:</h4>
+                    <table class="table table-sm table-bordered">
+                        <tr>
+                            <th>Consolidated Salary</th>
+                            <td class="text-right">
+                                <t t-esc="report_data['consolidated_salary']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Basic Salary</td>
+                            <td class="text-right">
+                                <t t-esc="report_data['basic_salary']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>House Rent Allowance</td>
+                            <td class="text-right">
+                                <t t-esc="report_data['house_rent_allowance']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Medical Allowance</td>
+                            <td class="text-right">
+                                <t t-esc="report_data['medical_allowance']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Transport Allowance</td>
+                            <td class="text-right">
+                                <t t-esc="report_data['transport_allowance']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Other Allowance</td>
+                            <td class="text-right">
+                                <t t-esc="report_data['other_allowance']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Total Salary</th>
+                            <td class="text-right">
+                                <t t-esc="report_data['total_salary']"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <h4>Deduction:</h4>
+                    <table class="table table-sm table-bordered">
+                        <tr>
+                            <td>Advance (if any)</td>
+                            <td class="text-right">
+                                <t t-esc="report_data['advance']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Income Tax</td>
+                            <td class="text-right">
+                                <t t-esc="report_data['income_tax']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Other Deduction</td>
+                            <td class="text-right">
+                                <t t-esc="report_data['other_deduction']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Total Deduction</th>
+                            <td class="text-right">
+                                <t t-esc="report_data['total_deduction']"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <h4>Net Payment:</h4>
+                    <table class="table table-sm table-bordered">
+                        <tr>
+                            <th>Net Payment</th>
+                            <td class="text-right">
+                                <t t-esc="report_data['net_payment']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>In Word</th>
+                            <td class="text-right">
+                                <t t-esc="report_data['amount_in_words']"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div class="mt-5">
+                        <div class="row">
+                            <div class="col-3 text-left">
+                                <t t-set="employee" t-value="env['hr.employee'].browse(114)"/>
+                                <t t-if="employee.signature">
+                                    <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                         alt="Signature"
+                                         style="width: 80px; height: 15px; margin:0px; padding:0px;"/>
+                                </t>
+                                <div class="row text-center" style="font-size: 10px;">
+                                    <t t-esc="approval_dates['confirm_date']"/>
+                                </div>
+                                <div class="row text-center" style="font-size: 10px;">
+                                    <t t-esc="employee.name"/>
+                                </div>
+                                <p>Prepared by</p>
+                            </div>
+                            <div class="col-3 text-center">
+                                <t t-set="employee" t-value="env['hr.employee'].browse(97)"/>
+                                <t t-if="employee.signature">
+                                    <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                         alt="Signature" style="width: 80px; height: 15px;"/>
+                                </t>
+                                <div class="row text-center" style="font-size: 10px;">
+                                    <t t-esc="approval_dates['accounts_approved_date']"/>
+                                </div>
+                                <div class="row text-center" style="font-size: 10px;">
+                                    <t t-esc="employee.name"/>
+                                </div>
+                                <p>Checked by (F/A)</p>
+                            </div>
+                            <div class="col-3 text-center">
+                                <t t-set="employee" t-value="env['hr.employee'].browse(110)"/>
+                                <t t-if="employee.signature">
+                                    <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                         alt="Signature" style="width: 80px; height: 15px;"/>
+                                </t>
+                                <div class="row text-center" style="font-size: 10px;">
+                                    <t t-esc="approval_dates['hr_approved_date']"/>
+                                </div>
+                                <div class="row text-center" style="font-size: 10px;">
+                                    <t t-esc="employee.name"/>
+                                </div>
+                                <p>AGM (HR/Admin)</p>
+                            </div>
+                            <div class="col-3 text-right">
+                                <t t-set="employee" t-value="env['hr.employee'].browse(94)"/>
+                                <t t-if="employee.signature">
+                                    <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                         alt="Signature" style="width: 80px; height: 15px;"/>
+                                </t>
+                                <div class="row text-center" style="font-size: 10px;">
+                                    <t t-esc="approval_dates['finance_approved_date']"/>
+                                </div>
+                                <div class="row text-center" style="font-size: 10px;">
+                                    <t t-esc="employee.name"/>
+                                </div>
+                                <p>AGM (F/T)</p>
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="row">
+                            <div class="col-6" style="text-align:left;">
+                                <p style="text-align:left">
+                                    <t t-if="company_info['signatory']">
+                                        <img t-att-src="'data:image/png;base64,' + company_info['signatory']"
+                                             alt="Signature" style="width: 50px; height: 30px;"/>
+                                        <br/>
+                                        ___________________________
+                                    </t>
+                                    <p class="row text-center" style="font-size: 10px;">
+                                        <t t-esc="approval_dates['management_approved_date']"/>
+                                    </p>
+                                    <p style="line-height:1px">
+                                        <t t-esc="company_info['forward_signatory_designation_one_name']"/>
+                                    </p>
+                                    <p style="line-height:.5px">
+                                        <t t-esc="company_info['forward_signatory_designation_one']"/>
+                                    </p>
+                                    <br/>
+                                </p>
+                            </div>
+                            <div class="col-6" style="text-align:right;">
+                                <p style="text-align:right">
+                                    <t t-if="company_info['signatory_two']">
+                                        <img t-att-src="'data:image/png;base64,' + company_info['signatory_two']"
+                                             alt="Signature" style="width: 50px; height: 30px;"/>
+                                        <br/>
+                                        ___________________________
+                                    </t>
+                                    <p class="row text-center" style="font-size: 10px;">
+                                        <t t-esc="approval_dates['management_approved_date']"/>
+                                    </p>
+                                    <p style="line-height:1px">
+                                        <t t-esc="company_info['forward_signatory_designation_two_name']"/>
+                                    </p>
+                                    <p style="line-height:.5px">
+                                        <t t-esc="company_info['forward_signatory_designation_two']"/>
+                                    </p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

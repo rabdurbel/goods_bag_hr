@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <data>
+        <record id="pending_approval_action" model="ir.actions.act_window">
+            <field name="name">Pending Approval</field>
+            <field name="res_model">hr.leave</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{
+                'group_by': ['company_id', 'date_from', 'holiday_status_id']
+                }
+            </field>
+            <field name="domain">[('state', '!=', 'validate')]</field>
+        </record>
+
+<!--        &lt;!&ndash;pending for department action&ndash;&gt;-->
+<!--        <record id="pending_approval_department_leave_action" model="ir.actions.act_window">-->
+<!--            <field name="name">Pending Approval Department</field>-->
+<!--            <field name="res_model">hr.leave</field>-->
+<!--            <field name="view_mode">tree,form</field>-->
+<!--            <field name="domain">[('state', '=', 'validate1')]</field>-->
+<!--        </record>-->
+
+<!--        &lt;!&ndash;pending for HR action&ndash;&gt;-->
+<!--        <record id="pending_approval_hr_leave_action" model="ir.actions.act_window">-->
+<!--            <field name="name">Pending Approval HR</field>-->
+<!--            <field name="res_model">hr.leave</field>-->
+<!--            <field name="view_mode">tree,form</field>-->
+<!--            <field name="domain">[('state', '=', 'hr')]</field>-->
+<!--        </record>-->
+
+<!--        &lt;!&ndash;pending for unit action&ndash;&gt;-->
+<!--        <record id="pending_approval_unit_leave_action" model="ir.actions.act_window">-->
+<!--            <field name="name">Pending Approval Unit </field>-->
+<!--            <field name="res_model">hr.leave</field>-->
+<!--            <field name="view_mode">tree,form</field>-->
+<!--            <field name="domain">[('state', '=', 'unit')]</field>-->
+<!--        </record>-->
+
+<!--        &lt;!&ndash;pending for management action&ndash;&gt;-->
+<!--        <record id="pending_approval_management_leave_action" model="ir.actions.act_window">-->
+<!--            <field name="name">Pending Approval Management </field>-->
+<!--            <field name="res_model">hr.leave</field>-->
+<!--            <field name="view_mode">tree,form</field>-->
+<!--            <field name="domain">[('state', '=', 'management')]</field>-->
+<!--        </record>-->
+
+        <record id="approved_list_leave_action" model="ir.actions.act_window">
+            <field name="name">Approved Leave </field>
+            <field name="res_model">hr.leave</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{
+                'group_by': ['company_id', 'date_from', 'holiday_status_id']
+                }
+            </field>
+            <field name="domain">[('state', '=', 'validate')]</field>
+        </record>
+
+        <record id="pending_approval_leave_id" model="ir.ui.menu">
+            <field name="name">Pending Approval</field>
+            <field name="parent_id" ref="hr_holidays.menu_hr_holidays_root"/>
+            <field name="sequence">20</field>
+            <field name="action" ref="hr_leave_custom.pending_approval_action"/>
+        </record>
+
+        <record id="approved_leave_list_id" model="ir.ui.menu">
+            <field name="name">Approved Leave</field>
+            <field name="parent_id" ref="hr_holidays.menu_hr_holidays_root"/>
+<!--            <field name="groups_id" eval="[(6, 0, [ref('approval_module.leave_approve_group_hr_manager_user')])]"/>-->
+            <field name="sequence">21</field>
+            <field name="action" ref="hr_leave_custom.approved_list_leave_action"/>
+        </record>
+
+<!--        <record id="pending_approval_department_leave_id" model="ir.ui.menu">-->
+<!--            <field name="name">Pending Approval Department</field>-->
+<!--            <field name="parent_id" ref="hr_holidays.menu_hr_holidays_root"/>-->
+<!--            <field name="groups_id" eval="[(6, 0, [ref('approval_module.leave_approve_group_department_user')])]"/>-->
+<!--            &lt;!&ndash;<field name="action" ref="hr_holidays.hr_leave_action_all"/>&ndash;&gt;-->
+<!--            <field name="sequence">21</field>-->
+<!--            <field name="action" ref="hr_leave_custom.pending_approval_department_leave_action"/>-->
+<!--        </record>-->
+
+<!--        <record id="pending_approval_hr_leave_id" model="ir.ui.menu">-->
+<!--            <field name="name">Pending Approval HR</field>-->
+<!--            <field name="parent_id" ref="hr_holidays.menu_hr_holidays_root"/>-->
+<!--            <field name="groups_id" eval="[(6, 0, [ref('approval_module.leave_approve_group_hr_manager_user')])]"/>-->
+<!--            <field name="sequence">22</field>-->
+<!--            <field name="action" ref="hr_leave_custom.pending_approval_hr_leave_action"/>-->
+<!--        </record>-->
+
+<!--        <record id="pending_approval_unit_leave_id" model="ir.ui.menu">-->
+<!--            <field name="name">Pending Approval Unit</field>-->
+<!--            <field name="parent_id" ref="hr_holidays.menu_hr_holidays_root"/>-->
+<!--            <field name="groups_id" eval="[(6, 0, [ref('approval_module.leave_approve_group_unit_user')-->
+<!--            ])]"/>-->
+<!--            <field name="sequence">23</field>-->
+<!--            <field name="action" ref="hr_leave_custom.pending_approval_unit_leave_action"/>-->
+<!--        </record>-->
+
+<!--        <record id="pending_approval_management_leave_id" model="ir.ui.menu">-->
+<!--            <field name="name">Pending Approval Management</field>-->
+<!--            <field name="parent_id" ref="hr_holidays.menu_hr_holidays_root"/>-->
+<!--            <field name="groups_id" eval="[(6, 0, [ref('approval_module.leave_approve_group_management_user')])]"/>-->
+<!--            <field name="sequence">24</field>-->
+<!--            <field name="action" ref="hr_leave_custom.pending_approval_management_leave_action"/>-->
+<!--        </record>-->
+
+    </data>
+</odoo>

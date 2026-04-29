@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Tree View for Document Management -->
+    <record id="view_document_management_tree" model="ir.ui.view">
+        <field name="name">document.management.tree</field>
+        <field name="model">custom.document.management</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state=='done'" decoration-muted="state=='draft'">
+                <field name="accessible_by" invisible="1"/>
+                <field name="uploaded_by" invisible="1"/>
+                <field name="name" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="type_id" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="sub_type_id" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="uploaded_by" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="importance" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="upload_date" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="company_id" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for Document Management -->
+    <record id="view_document_management_form" model="ir.ui.view">
+        <field name="name">document.management.form</field>
+        <field name="model">custom.document.management</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_done" type="object" string="Mark as Done" class="btn-primary"
+                            state="draft" attrs="{'invisible': [('state', '=', 'done')]}"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary"
+                            state="done" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                            <field name="type_id" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                            <field name="sub_type_id" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                            <field name="sub_type__two_id" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                            <field name="importance" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                        </group>
+                        <group>
+                            <field name="uploaded_by" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                            <field name="upload_date" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                            <field name="company_id" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="accessible_by" widget="many2many_tags"
+                               attrs="{'readonly': [('state', '=', 'done')]}"/>
+                        <field name="description" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                    </group>
+                    <notebook>
+                        <page string="Documents">
+                            <field name="document_line_ids">
+                                <tree editable="bottom">
+                                    <field name="name" attrs="{'readonly': [('parent.state', '=', 'done')]}"/>
+                                    <field name="attachment" widget="binary"
+                                           attrs="{'readonly': [('parent.state', '=', 'done')]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="o_attachment_preview"/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="custom_document_management_search">
+        <field name="name">custom.document.management.search</field>
+        <field name="model">custom.document.management</field>
+        <field name="arch" type="xml">
+            <search string="Documents">
+                <field name="name" string="Document Name"/>
+                <field name="type_id"/>
+                <field name="state"/>
+                <separator/>
+                <filter string="Approved" name="done" domain="[('state', '=', 'done')]"
+                        help="Confirmed events"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_company" string="By Company" context="{'group_by':'company_id'}"/>
+                    <filter name="group_by_type" string="By Type" context="{'group_by':'type_id'}"/>
+                    <filter name="group_by_subtype" string="By Subtype" context="{'group_by':'sub_type_id'}"/>
+                    <filter string="Name" name="name" context="{'group_by': 'name'}"/>
+                    <filter string="Status" name="state" context="{'group_by': 'state'}"/>
+                    <filter string="Month" name="upload_date" domain="[]"
+                            context="{'group_by': 'upload_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_custom_document_management" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">custom.document.management</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_group_by_company': 1, 'search_default_group_by_type': 1, 'search_default_group_by_subtype': 1}</field>
+        <field name="help" type="html">
+            <p>
+                Manage all documents here. You can upload files, assign importance, and control access by specifying
+                employees who can view the document.
+            </p>
+        </field>
+    </record>
+
+</odoo>

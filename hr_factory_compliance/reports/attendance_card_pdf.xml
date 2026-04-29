@@ -1,0 +1,48 @@
+<odoo>
+    <!-- Create a custom paper format for landscape -->
+    <record id="paperformat_attendance_landscape" model="report.paperformat">
+        <field name="name">Attendance Landscape</field>
+        <field name="default">False</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">5</field>
+    </record>
+
+    <!-- Report Action -->
+    <record id="action_attendance_card_pdf" model="ir.actions.report">
+        <field name="name">Attendance Card</field>
+        <field name="model">attendance.card.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_factory_compliance.attendance_card_template</field>
+        <field name="report_file">hr_factory_compliance.attendance_card_template</field>
+        <!-- Assign landscape paperformat -->
+        <field name="paperformat_id" ref="paperformat_attendance_landscape"/>
+    </record>
+
+     <!-- Report Action -->
+    <record id="employee_id_card_report_action" model="ir.actions.report">
+        <field name="name">Employee ID Card (Bangla)</field>
+        <field name="model">id.card.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_factory_compliance.employee_id_card_bn_template</field>
+        <field name="report_file">hr_factory_compliance.employee_id_card_bn_template</field>
+        <!-- Assign landscape paperformat -->
+        <field name="paperformat_id" ref="paperformat_attendance_landscape"/>
+    </record>
+
+
+
+<!--    <report-->
+<!--        id="employee_id_card_report_action"-->
+<!--        model="hr.employee"-->
+<!--        string="Employee ID Card (Bangla)"-->
+<!--        report_type="qweb-pdf"-->
+<!--        name="hr_factory_compliance.employee_id_card_bn_template"-->
+<!--        file="hr_factory_compliance.employee_id_card_bn_template"-->
+<!--        attachment_use="False"-->
+<!--    />-->
+</odoo>

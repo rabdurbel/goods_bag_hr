@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Tree View for hr.festival.bonus -->
+    <record id="view_hr_factory_festival_bonus_tree" model="ir.ui.view">
+        <field name="name">hr.factory.festival.bonus.tree</field>
+        <field name="model">hr.factory.festival.bonus</field>
+        <field name="arch" type="xml">
+            <tree string="Festival Bonus" editable="bottom">
+                <field name="employee_serial" />
+                <field name="employee" />
+                <field name="designation" />
+                <field name="department" />
+                <field name="joining_date" />
+                <field name="festival_date" />
+                <field name="total_days" />
+                <field name="service_length_year" />
+                <field name="service_length_month" />
+                <field name="service_length_day" />
+                <field name="gross_salary" />
+                <field name="festival_bonus" />
+                <field name="company" />
+                <field name="state" />
+                <field name="confirm_date" invisible="1"/>
+                <field name="hr_approved_date" invisible="1"/>
+                <field name="accounts_approved_date" invisible="1"/>
+                <field name="finance_approved_date" invisible="1"/>
+                <field name="management_approved_date" invisible="1"/>
+                <field name="held_up_approved_date" invisible="1"/>
+                <field name="salary_held_up"/>
+                <field name="remarks"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for hr.festival.bonus -->
+    <record id="view_hr_factory_festival_bonus_form" model="ir.ui.view">
+        <field name="name">hr.factory.festival.bonus.form</field>
+        <field name="model">hr.factory.festival.bonus</field>
+        <field name="arch" type="xml">
+            <form string="Festival Bonus">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee"/>
+                            <field name="employee_serial"/>
+                            <field name="designation"/>
+                            <field name="department"/>
+                        </group>
+                        <group>
+                            <field name="joining_date"/>
+                            <field name="festival_date"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="total_days"/>
+                            <field name="service_length_year"/>
+                            <field name="service_length_month"/>
+                            <field name="service_length_day"/>
+                        </group>
+                        <group>
+                            <field name="gross_salary"/>
+                            <field name="festival_bonus"/>
+                            <field name="remarks"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="festival_factory_bonus_salary_details_search">
+        <field name="name">hr.factory.festival.bonus.search</field>
+        <field name="model">hr.factory.festival.bonus</field>
+        <field name="arch" type="xml">
+            <search string="Bonus Salary">
+                <field name="employee" string="Employee"/>
+                <field name="department"/>
+                <field name="company"/>
+                <separator/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'm_approved')]"
+                        help="Confirmed events"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="company" context="{'group_by': 'company'}"/>
+                    <filter string="Department" name="department" context="{'group_by': 'department'}"/>
+                    <filter string="Status" name="state" context="{'group_by': 'state'}"/>
+                    <filter string="Festival Month" name="festival_date" domain="[]"
+                            context="{'group_by': 'festival_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action to open the hr.festival.bonus view -->
+    <record id="action_hr_factory_festival_bonus" model="ir.actions.act_window">
+        <field name="name">Festival Bonus</field>
+        <field name="res_model">hr.factory.festival.bonus</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create the first employee festival bonus
+            </p>
+        </field>
+        <field name="context">{
+            'group_by': ['company', 'festival_date']
+            }
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="factory_bonus_details_approval_server">
+        <field name="name">Confirm Bonus</field>
+        <field name="model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="binding_model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_confirm_salary()</field>
+        <field name="groups_id" eval="[(4, ref('approval_module.salary_access_prepared_level'))]"/>
+    </record>
+
+    <record model="ir.actions.server" id="factory_bonus_details_approval_hr">
+        <field name="name">HR Approval</field>
+        <field name="model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="binding_model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_hr_approval_salary()</field>
+        <field name="groups_id" eval="[(4, ref('approval_module.salary_access_hr_level'))]"/>
+    </record>
+
+    <record model="ir.actions.server" id="factory_bonus_details_approval_accounce">
+        <field name="name">Accounts Approval</field>
+        <field name="model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="binding_model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_accounce_approval_salary()</field>
+    </record>
+
+    <record model="ir.actions.server" id="factory_bonus_details_approval_finance">
+        <field name="name">Finance Approval</field>
+        <field name="model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="binding_model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_finance_approval_salary()</field>
+    </record>
+
+    <record model="ir.actions.server" id="factory_bonus_details_approval_management">
+        <field name="name">Management Approval</field>
+        <field name="model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="binding_model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_managemenr_approval_salary()</field>
+    </record>
+
+    <record model="ir.actions.server" id="factory_bonus_details_approval_reverse">
+        <field name="name">Reverse Approval</field>
+        <field name="model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="binding_model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.reverse_approval_salary()</field>
+    </record>
+
+    <record id="factory_bonus_details_action_approve_held_up" model="ir.actions.server">
+        <field name="name">Approve Held-Up</field>
+        <field name="model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="binding_model_id" ref="model_hr_factory_festival_bonus"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_approve_held_up()
+        </field>
+    </record>
+
+</odoo>

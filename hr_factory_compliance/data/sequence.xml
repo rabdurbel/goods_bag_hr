@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="sequence_factory_emw_id" model="ir.sequence">
+            <field name="name">Good Bags Factory Worker Sequence</field>
+            <field name="code">employee.factory.emw.serial</field>
+            <field name="prefix">EMW-</field>
+            <field name="padding">6</field>
+            <field name="number_next">100001</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="sequence_factory_ems_id" model="ir.sequence">
+            <field name="name">Good Bags Factory Staff Sequence</field>
+            <field name="code">employee.factory.ems.serial</field>
+            <field name="prefix">EMS-</field>
+            <field name="padding">6</field>
+            <field name="number_next">700001</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

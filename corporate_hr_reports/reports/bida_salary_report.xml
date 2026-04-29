@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_bida_salary_foreign_staff">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <!-- Header Section -->
+                    <table style="width: 100%; border: none; margin-bottom: 10px; text-align: center;">
+                        <tr style="text-align: center;">
+                            <td style="width: 90%; text-align: center;">
+                                <h4 style="margin: 0; padding: 0; text-align: center;">
+                                    <t t-esc="company_data['company_name']"/>
+                                </h4>
+                                <p style="margin: 0; padding: 0; font-weight: bold; text-align: center;">Salary of Foreign Staff</p>
+                                <p style="margin: 0; padding: 0; font-weight: bold; text-align: center;">For the month of
+                                    <t t-esc="company_data['date_from']"/>
+                                </p>
+                            </td>
+                            <td style="text-align: right;">
+                                <p style="margin: 0; padding: 0; font-weight: bold;">Date:
+                                    <t t-esc="company_data['date_to']"/>
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered" style="width: 100%; border-collapse: collapse;" border="1">
+                        <thead>
+                            <tr>
+                                <th style="text-align: center;">Name</th>
+                                <th style="text-align: center;">Designation</th>
+                                <th style="text-align: center;">Department</th>
+                                <th style="text-align: center;">Join Date</th>
+                                <th style="text-align: center;">Attendance (Days)</th>
+                                <th style="text-align: center;">Basic</th>
+                                <th style="text-align: center;">House Rent</th>
+                                <th style="text-align: center;">Conveyance</th>
+                                <th style="text-align: center;">Medical</th>
+                                <th style="text-align: center;">Allowance</th>
+                                <th style="text-align: center;">Gross Salary</th>
+                                <th style="text-align: center;">Attendance Salary</th>
+                                <th style="text-align: center;">Salary Pay</th>
+                                <th style="text-align: center;">Advance</th>
+                                <th style="text-align: center;">TDS</th>
+                                <th style="text-align: center;">Total Deduction</th>
+                                <th style="text-align: center;">Net Pay</th>
+                            </tr>
+                        </thead>
+                         <tbody>
+                            <!-- Data Rows -->
+                            <t t-if="report_data">
+                                <t t-set="total_basic_salary" t-value="0"/>
+                                <t t-set="total_house_rent" t-value="0"/>
+                                <t t-set="total_conveyance" t-value="0"/>
+                                <t t-set="total_medical" t-value="0"/>
+                                <t t-set="total_allowance" t-value="0"/>
+                                <t t-set="total_gross_salary" t-value="0"/>
+                                <t t-set="total_attendance_salary" t-value="0"/>
+                                <t t-set="total_salary_pay" t-value="0"/>
+                                <t t-set="total_advance" t-value="0"/>
+                                <t t-set="total_tds" t-value="0"/>
+                                <t t-set="total_total_deduction" t-value="0"/>
+                                <t t-set="total_net_pay" t-value="0"/>
+
+                                <t t-foreach="report_data" t-as="doc">
+                                    <tr>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['employee']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['designation']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['department']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['join_date']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['payable_days']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['basic_salary']"/>
+                                            <t t-set="total_basic_salary" t-value="total_basic_salary + doc['basic_salary']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['house_rent']"/>
+                                            <t t-set="total_house_rent" t-value="total_house_rent + doc['house_rent']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['conveyance']"/>
+                                            <t t-set="total_conveyance" t-value="total_conveyance + doc['conveyance']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['medical']"/>
+                                            <t t-set="total_medical" t-value="total_medical + doc['medical']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['allowance']"/>
+                                            <t t-set="total_allowance" t-value="total_allowance + doc['allowance']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['gross_salary']"/>
+                                            <t t-set="total_gross_salary" t-value="total_gross_salary + doc['gross_salary']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['attendance_salary']"/>
+                                            <t t-set="total_attendance_salary" t-value="total_attendance_salary + doc['attendance_salary']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['salary_pay']"/>
+                                            <t t-set="total_salary_pay" t-value="total_salary_pay + doc['salary_pay']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['advance']"/>
+                                            <t t-set="total_advance" t-value="total_advance + doc['advance']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['tds']"/>
+                                            <t t-set="total_tds" t-value="total_tds + doc['tds']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['total_deduction']"/>
+                                            <t t-set="total_total_deduction" t-value="total_total_deduction + doc['total_deduction']"/>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <t t-esc="doc['net_pay']"/>
+                                            <t t-set="total_net_pay" t-value="total_net_pay + doc['net_pay']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <!-- Total Row -->
+                                <tr>
+                                    <td colspan="5" style="text-align: center; font-weight: bold;">Total</td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_basic_salary"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_house_rent"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_conveyance"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_medical"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_allowance"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_gross_salary"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_attendance_salary"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_salary_pay"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_advance"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_tds"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_total_deduction"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <t t-esc="total_net_pay"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-else="">
+                                <tr>
+                                    <td colspan="18" style="text-align: center;">No data available for the selected criteria.</td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <table style="width: 100%; margin-top: 30px;">
+                        <tr>
+                            <td>Prepared by</td>
+                            <td>Checked by (A/F)</td>
+                            <td>AGM(HRA)</td>
+                            <td>AGM (A/F)</td>
+                            <td>MD / Chairman</td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

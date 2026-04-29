@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_salary_increment_tree" model="ir.ui.view">
+        <field name="name">salary.increment.tree</field>
+        <field name="model">salary.increment</field>
+        <field name="arch" type="xml">
+            <tree string="Salary Increments">
+                <field name="emp_id"/>
+                <field name="employee_id"/>
+                <field name="job_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="previous_promoted_date"/>
+                <field name="contract_id" invisible="1"/>
+                <field name="promotion_status"/>
+                <field name="promoted_job_id"/>
+                <field name="previous_increment_amount"/>
+                <field name="last_increment_effective_date"/>
+                <field name="increment_amount"/>
+                <field name="previous_salary"/>
+                <field name="salary"/>
+                <field name="increment_date"/>
+                <field name="effective_date"/>
+                <field name="applied_date"/>
+                <field name="end_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_salary_increment_form" model="ir.ui.view">
+        <field name="name">salary.increment.form</field>
+        <field name="model">salary.increment</field>
+        <field name="arch" type="xml">
+            <form string="Salary Increment">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="emp_id"/>
+                            <field name="employee_id" options='{"no_create": 1}'/>
+                            <field name="contract_id" invisible="1"/>
+                            <field name="job_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="previous_promoted_date"/>
+                            <field name="promotion_status"/>
+                            <field name="promoted_job_id"/>
+                        </group>
+                        <group>
+                            <field name="previous_increment_amount"/>
+                            <field name="last_increment_effective_date"/>
+                            <field name="increment_amount"/>
+                            <field name="previous_salary"/>
+                            <field name="salary"/>
+                        </group>
+                        <group>
+                            <field name="increment_date"/>
+                            <field name="effective_date"/>
+                            <field name="applied_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_salary_increment_search" model="ir.ui.view">
+        <field name="name">salary.increment.search</field>
+        <field name="model">salary.increment</field>
+        <field name="arch" type="xml">
+            <search string="Salary Increment Search">
+                <field name="emp_id"/>
+                <field name="employee_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="increment_date"/>
+                <field name="effective_date"/>
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state','=','confirm')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Employee" name="employee" context="{'group_by':'employee_id'}"/>
+                    <filter string="Month" name="month" context="{'group_by':'increment_date:month'}"/>
+                    <filter string="State" name="state" context="{'group_by':'state'}"/>
+                    <filter name="current_previous_month"
+                            string="Current and Previous Month"
+                            domain="[('increment_date', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')),
+                 ('increment_date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%%Y-%%m-%%d'))]"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_salary_increment" model="ir.actions.act_window">
+        <field name="name">Salary Increments</field>
+        <field name="res_model">salary.increment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create new salary increment</p>
+        </field>
+    </record>
+
+    <record id="action_confirm_salary_increment" model="ir.actions.server">
+        <field name="name">Confirm Salary Increment</field>
+        <field name="model_id" ref="model_salary_increment"/>
+        <field name="binding_model_id" ref="model_salary_increment"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_confirm()
+        </field>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <menuitem name="Salary Increments" id="menu_hr_salary_increment_root"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              sequence="99"/>
+    <menuitem id="menu_hr_salary_increment" name="Increments" parent="menu_hr_salary_increment_root"
+              action="action_salary_increment"/>
+</odoo>

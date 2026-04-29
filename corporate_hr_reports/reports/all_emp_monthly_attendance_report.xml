@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_monthly_all_emp_attendance">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page" style="padding-top:10px;">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="company-info text-center" style="line-height: 1;">
+                                <p style="line-height: 0.5;">
+                                    <b>
+                                        <t t-esc="company_data['company_name']"/>
+                                    </b>
+                                </p>
+                                <p style="line-height: 0.5;">
+                                    <t t-esc="company_data['company_street']"/>,
+                                    <t t-esc="company_data['company_street2']"/>,
+                                    <t t-esc="company_data['company_city']"/>,
+                                    <t t-esc="company_data['company_country']"/>
+                                </p>
+                                <p style="line-height: 0.5;">
+                                    <b>Attendance for the month of:</b>
+                                    <t t-esc="company_data['date_from']"/>
+                                </p>
+                            </div>
+                            <style>
+                                table {
+                                width: 100%;
+                                border-collapse: collapse; /* Ensures borders are collapsed into a single line */
+                                }
+                                th, td {
+                                border: 1px solid black; /* Adds a 1px solid black border to all table headers and cells
+                                */
+                                padding: 8px; /* Adds some padding inside each cell for better readability */
+                                text-align: left; /* Aligns text to the left in each cell */
+                                }
+                                thead tr {
+                                border: 1px solid black; /* Ensures borders on all sides of the header cells */
+                                border-bottom: 2px solid black !important;
+                                }
+                                .department-row {
+                                background-color: #f0f0f0;
+                                font-weight: bold;
+                                }
+                            </style>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Designation</th>
+                                        <t t-foreach="days_of_month" t-as="day">
+                                            <th>
+                                                <t t-esc="day"/>
+                                            </th>
+                                        </t>
+                                        <th>Late</th>
+                                        <th>WH</th>
+                                        <th>FH</th>
+                                        <th>CL(H)</th>
+                                        <th>ML(H)</th>
+                                        <th>LWP(H)</th>
+                                        <th>Lieu(H)</th>
+                                        <th>SPL</th>
+                                        <th>EL</th>
+                                        <th>Total Leave(D)</th>
+                                        <th>Absent</th>
+                                        <th>TWD</th>
+                                        <th>Payable Days</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--                            <t t-foreach="attendance_details" t-as="attendance">-->
+                                    <!--                                <tr>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('employee_id', '')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('employee_name', '')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('designation')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <t t-foreach="attendance.get('daywise_status', [])" t-as="status">-->
+                                    <!--                                        <td>-->
+                                    <!--                                            <t t-esc="status.get('status')"/>-->
+                                    <!--                                        </td>-->
+                                    <!--                                    </t>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('late_days')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('weekend')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('festival_days')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('casual_leave_hour')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('medical_leave_hour')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('leave_without_hour')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('lieu_leave_hour')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('spl_leave_hour')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('total_leave_days')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('absent_days')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('total_working_day')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="attendance.get('payable_days')"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                </tr>-->
+                                    <!--                            </t>-->
+                                    <t t-foreach="attendance_details.items()" t-as="department_group">
+                                        <!-- Department Row -->
+                                        <tr class="department-row">
+                                            <td colspan="100%">
+                                                <t t-esc="department_group[0]"/>
+                                            </td>
+                                        </tr>
+                                        <!-- Employee Rows -->
+                                        <t t-foreach="department_group[1]" t-as="attendance">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="attendance.get('employee_id', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('employee_name', '')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('designation')"/>
+                                                </td>
+                                                <t t-foreach="attendance.get('daywise_status', [])" t-as="status">
+                                                    <td>
+                                                        <t t-esc="status.get('status')"/>
+                                                    </td>
+                                                </t>
+                                                <td>
+                                                    <t t-esc="attendance.get('late_days')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('weekend')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('festival_days')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('casual_leave_hour')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('medical_leave_hour')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('leave_without_hour')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('lieu_leave_hour')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('spl_leave_hour')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('earn_leave_hour')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('total_leave_days')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('absent_days')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('total_working_day')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="attendance.get('payable_days')"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer" style="padding-top: 5px; margin-bottom:30px;">
+                    <div class="row" style="padding-bottom: 30px !important;">
+                        <div class="col-2">
+                            <t t-set="employee" t-value="env['hr.employee'].browse(114)"/>
+                            <t t-if="employee.signature">
+                                <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                     alt="Signature"
+                                     style="width: 80px; height: 15px; margin:0px; padding:0px;"/>
+                            </t>
+                            <t t-if="not employee.signature">
+                                <span style="border-bottom: 1px solid black; display: block;"/>
+                            </t>
+                            <!--                                        <span style="font-size: 10px;">-->
+                            <!--                                            <t t-esc="approval_dates['confirm_date']"/>-->
+                            <!--                                        </span>-->
+                            <div class="row" style="font-size: 10px;">
+                                <t t-esc="employee.name"/>
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                Prepared by
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <t t-set="employee" t-value="env['hr.employee'].browse(97)"/>
+                            <t t-if="employee.signature">
+                                <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                     alt="Signature" style="width: 80px; height: 15px;"/>
+                            </t>
+                            <t t-if="not employee.signature">
+                                <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                            </t>
+                            <!--                                        <span style="font-size: 10px;">-->
+                            <!--                                            <t t-esc="approval_dates['accounts_approved_date']"/>-->
+                            <!--                                        </span>-->
+                            <div class="row" style="font-size: 10px;">
+                                <t t-esc="employee.name"/>
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                Checked BY(F/A)
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <t t-set="employee" t-value="env['hr.employee'].browse(110)"/>
+                            <t t-if="employee.signature">
+                                <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                     alt="Signature" style="width: 80px; height: 15px;"/>
+                            </t>
+                            <t t-if="not employee.signature">
+                                <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                            </t>
+                            <!--                                        <span style="font-size: 10px;">-->
+                            <!--                                            <t t-esc="approval_dates['hr_approved_date']"/>-->
+                            <!--                                        </span>-->
+                            <div class="row" style="font-size: 10px;">
+                                <t t-esc="employee.name"/>
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                AGM(HR)
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <t t-set="employee" t-value="env['hr.employee'].browse(94)"/>
+                            <t t-if="employee.signature">
+                                <img t-att-src="'data:image/png;base64,' + employee.signature.decode('utf-8')"
+                                     alt="Signature" style="width: 80px; height: 15px;"/>
+                            </t>
+                            <t t-if="not employee.signature">
+                                <span style="border-bottom: 1px solid black; padding-bottom: 2px; display: block;"/>
+                            </t>
+                            <!--                                        <span style="font-size: 10px;">-->
+                            <!--                                            <t t-esc="approval_dates['finance_approved_date']"/>-->
+                            <!--                                        </span>-->
+                            <div class="row" style="font-size: 10px;">
+                                <t t-esc="employee.name"/>
+                            </div>
+                            <div class="row" style="font-size: 13px;">
+                                AGM(F/T)
+                            </div>
+                        </div>
+                        <div class="col-1">
+                        </div>
+                        <div class="col-3">
+                            <!--                                        <t t-if="company_data['signatory'] or company_data['signatory_two']">-->
+                            <!--                                            <img t-att-src="'data:image/png;base64,' + (company_data['signatory'] if company_data['signatory'] else '')"-->
+                            <!--                                                 alt="Signature" style="width: 80px; height: 15px;"/>-->
+                            <!--                                        </t>-->
+                            <!--                                        <t t-if="company_data['signatory_two']">-->
+                            <!--                                            <img t-att-src="'data:image/png;base64,' + (company_data['signatory_two'] if company_data['signatory_two'] else '')"-->
+                            <!--                                                 alt="Signature" style="width: 80px; height: 15px;"/>-->
+                            <!--                                        </t>-->
+                            <!--                                        <span style="font-size: 10px;">-->
+                            <!--                                            <t t-esc="approval_dates['management_approved_date']"/>-->
+                            <!--                                        </span>-->
+                            <div class="row" style="font-size: 10px;">
+                                Asifur Rahman / Ziaur Rahman
+                            </div>
+                            <!--                                        <div class="row" style="font-size: 13px;">-->
+                            <!--                                            <t t-esc="company_data['signatory_designation']"/>-->
+                            <!--                                        </div>-->
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

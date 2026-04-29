@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Extend the existing HR attendance search view -->
+        <record id="hr_attendance_view_filter_employee_serial" model="ir.ui.view">
+            <field name="name">hr.attendance.search.employee.serial</field>
+            <field name="model">hr.attendance</field>
+            <field name="inherit_id" ref="hr_attendance.hr_attendance_view_filter"/>
+            <field name="arch" type="xml">
+                <!-- Add employee serial field after employee_id field -->
+                <field name="employee_id" position="after">
+                    <field name="employee_serial" string="Employee Serial"/>
+                </field>
+            </field>
+        </record>
+        <record id="view_attendance_tree_custom" model="ir.ui.view">
+            <field name="name">hr.attendance.tree.custom</field>
+            <field name="model">hr.attendance</field>
+            <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='employee_id']" position="after">
+                    <field name="employee_serial"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

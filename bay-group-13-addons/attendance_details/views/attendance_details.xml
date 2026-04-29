@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="attendance_details_tree" model="ir.ui.view">
+        <field name="name">attendance.details.tree</field>
+        <field name="model">attendance.details</field>
+        <field name="arch" type="xml">
+            <tree string="attendance Details" default_order="date_from desc" editable="top" create="false"
+                   limit="400">
+                <field name="employee_id" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="name" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="department" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="designation" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="late_days" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="weekend" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="festival_days" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="casual_leave_hour" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="medical_leave_hour" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="leave_without_hour" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="lieu_leave_hour" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="spl_leave_hour" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="total_leave_days" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="absent_days" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="total_working_day" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="payable_days" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                <field name="date_from" readonly="1"/>
+                <field name="date_to" readonly="1"/>
+                <field name="company" readonly="1" invisible="1"/>
+                <field name="state" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="attendance_details_search">
+        <field name="name">attendance.details.search</field>
+        <field name="model">attendance.details</field>
+        <field name="arch" type="xml">
+            <search string="Attendance Details">
+                <field name="name" string="Employee"/>
+                <field name="department"/>
+                <field name="company"/>
+                <separator/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'confirmed')]"
+                        help="Confirmed Attendance"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="company" context="{'group_by': 'company'}"/>
+                    <filter string="Department" name="department" context="{'group_by': 'department'}"/>
+                    <filter string="Status" name="state" context="{'group_by': 'state'}"/>
+                    <filter string="Salary Month" name="date_from" domain="[]"
+                            context="{'group_by': 'date_from'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="attendance_details_approval_server">
+        <field name="name">Attendance Confirm</field>
+        <field name="model_id" ref="model_attendance_details"/>
+        <field name="binding_model_id" ref="model_attendance_details"/>
+        <field name="state">code</field>
+        <field name="code">if records: records.action_confirm_attendance()</field>
+    </record>
+
+<!--    <record model="ir.actions.server" id="salary_details_approval_hr">-->
+<!--        <field name="name">Approval HR</field>-->
+<!--        <field name="model_id" ref="model_salary_details"/>-->
+<!--        <field name="binding_model_id" ref="model_salary_details"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">if records: records.action_hr_approval_salary()</field>-->
+<!--    </record>-->
+
+<!--    <record model="ir.actions.server" id="salary_details_approval_accounce">-->
+<!--        <field name="name">Approval Accounce</field>-->
+<!--        <field name="model_id" ref="model_salary_details"/>-->
+<!--        <field name="binding_model_id" ref="model_salary_details"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">if records: records.action_accounce_approval_salary()</field>-->
+<!--    </record>-->
+
+<!--    <record model="ir.actions.server" id="salary_details_approval_management">-->
+<!--        <field name="name">Approval Management</field>-->
+<!--        <field name="model_id" ref="model_salary_details"/>-->
+<!--        <field name="binding_model_id" ref="model_salary_details"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">if records: records.action_managemenr_approval_salary()</field>-->
+<!--    </record>-->
+
+    <record id="attendance_details_action" model="ir.actions.act_window">
+        <field name="name">Attendance Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">attendance.details</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{
+            'group_by': ['company']
+            }
+        </field>
+    </record>
+
+<!--    <record id="salary_details_approval_action" model="ir.actions.act_window">-->
+<!--        <field name="name">Salary Approval</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">salary.details</field>-->
+<!--        <field name="view_mode">tree</field>-->
+<!--        <field name="context">{-->
+<!--            'group_by': ['company', 'salary_month']-->
+<!--            }-->
+<!--        </field>-->
+<!--    </record>-->
+
+</odoo>
