@@ -19,7 +19,9 @@ class HrAttendance(models.Model):
     late_adjusted = fields.Boolean(default=False, string="Late Adjusted")
     lieu_adjust = fields.Selection([('half', 'Half'), ('full', 'Full')], string="Lieu Status")
     lieu_adjusted = fields.Boolean(default=False, string="Lieu Adjusted")
-    emp_status = fields.Selection([('travel', 'Travel'), ('lieu', 'Lieu'), ('lieu_applied', 'Lieu Applied'), ('overtime', 'Overtime'), ('absent', 'Absent')], string="Status")
+    emp_status = fields.Selection(
+        [('travel', 'Travel'), ('lieu', 'Lieu'), ('lieu_applied', 'Lieu Applied'), ('overtime', 'Overtime'),
+         ('absent', 'Absent')], string="Status")
     comment = fields.Char(string="Comment")
     ot_hour = fields.Float(string="OT", compute="_compute_ot_hour")
     attendance_status = fields.Selection([
@@ -179,8 +181,6 @@ class HrAttendance(models.Model):
     #             ot_hours = floor(ot_hours * 2) / 2
     #         record.ot_hour = ot_hours
 
-
-
     # commented for normal time
     ####----------New update code for roja time ot deduct 30 minutes for BEFL -------#
 
@@ -189,133 +189,396 @@ class HrAttendance(models.Model):
     def _compute_ot_hour(self):
         for record in self:
             ot_hours = 0
-            if record.check_out and record.employee_id:
-                public_holiday_ot = self._calculate_public_holiday_ot(record)
-                if public_holiday_ot:
-                    ot_hours += public_holiday_ot  # Add public holiday OT
+
+            if not record.check_out or not record.employee_id:
+                record.ot_hour = 0
+                continue
+
+            #  PUBLIC HOLIDAY
+            public_holiday_ot = self._calculate_public_holiday_ot(record)
+            if public_holiday_ot:
+                record.ot_hour = floor(public_holiday_ot * 2) / 2
+                continue
+
+            check_out = record.check_out
+            check_in = record.check_in
+            check_out_day = check_out.weekday()
+            company = record.employee_id.company_id
+
+
+            # OT ELIGIBILITY
+
+            company_name = company.name or ''
+            is_ot_eligible_company = (
+                    'Bay Emporium Ltd.-Factory Unit (Worker)' in company_name or
+                    'Bay Emporium Ltd.-Factory Unit' in company_name
+            )
+            is_employee_ot_eligible = record.employee_id.ot_eligible or False
+
+
+            #  CUSTOM OUT PUNCH
+
+            custom_out = self.env['custom.out.punch.time'].search([
+                ('date_from', '<=', check_out.date()),
+                ('date_to', '>=', check_out.date()),
+                ('company', '=', company.id)
+            ], limit=1)
+
+            if custom_out:
+                out_time = custom_out.out_punch_time
+                hours = int(out_time)
+                minutes = int((out_time - hours) * 60)
+
+                scheduled_end = check_out.replace(hour=hours, minute=minutes, second=0, microsecond=0)
+
+                if check_out > scheduled_end:
+                    ot_hours = (check_out - scheduled_end).total_seconds() / 3600.0
+
+                    # BREAK DEDUCTION
+                    if is_ot_eligible_company and is_employee_ot_eligible:
+                        break_start = check_out.replace(hour=18, minute=0, second=0, microsecond=0)
+                        break_end = check_out.replace(hour=18, minute=30, second=0, microsecond=0)
+
+                        overlap_start = max(scheduled_end, break_start)
+                        overlap_end = min(check_out, break_end)
+
+                        if overlap_start < overlap_end:
+                            ot_hours -= (overlap_end - overlap_start).total_seconds() / 3600.0
+
+                record.ot_hour = self._round_ot(ot_hours)
+                continue
+
+
+            # SHIFT ASSIGNMENT
+            assigned_shift = self.env['work.shift.assign'].search([
+                ('employee_shift_id', '=', record.employee_id.id),
+                ('date_from', '<=', check_in.date()),
+                ('date_to', '>=', check_in.date())
+            ], limit=1)
+
+            if assigned_shift and assigned_shift.shift_name:
+                shift = assigned_shift.shift_name
+
+                day_start = check_in.replace(hour=0, minute=0, second=0, microsecond=0)
+                scheduled_end = day_start + timedelta(hours=shift.shift_end_time)
+
+                #  NIGHT SHIFT FIX
+                if shift.shift_end_time <= shift.shift_start_time:
+                    scheduled_end += timedelta(days=1)
+
+                if check_out > scheduled_end:
+                    ot_hours = (check_out - scheduled_end).total_seconds() / 3600.0
+
+                record.ot_hour = self._round_ot(ot_hours)
+                continue
+
+            # WEEKEND
+
+            contract = record.employee_id.contract_id
+            if contract:
+                weekend_days = self._get_weekend_days(contract)
+                ot_hours = self._calculate_weekend_ot(record, check_out_day, weekend_days)
+                if ot_hours:
+                    record.ot_hour = self._round_ot(ot_hours)
+                    continue
+
+
+            # CALENDAR
+            calendar = record.employee_id.resource_calendar_id
+            if calendar:
+                work_hours = calendar.attendance_ids.filtered(
+                    lambda a: int(a.dayofweek) == check_out_day
+                )
+
+                if work_hours:
+                    max_hour_to = max(work_hours.mapped('hour_to'))
+                    day_start = check_out.replace(hour=0, minute=0, second=0, microsecond=0)
+                    scheduled_end = day_start + timedelta(hours=max_hour_to)
+
+                    if check_out > scheduled_end:
+                        ot_hours = (check_out - scheduled_end).total_seconds() / 3600.0
                 else:
-                    check_out_day = record.check_out.weekday()
-                    company_id = record.employee_id.company_id.id
+                    ot_hours = (check_out - check_in).total_seconds() / 3600.0
 
-                    # Check if employee is OT eligible based on company and employee's ot_eligible field
-                    company_name = record.employee_id.company_id.name or ''
-                    is_ot_eligible_company = any([
-                        'Bay Emporium Ltd.-Factory Unit (Worker)' in company_name,
-                        'Bay Emporium Ltd.-Factory Unit' in company_name
-                    ])
-
-                    # Check if employee has ot_eligible = True
-                    is_employee_ot_eligible = record.employee_id.ot_eligible or False
-
-                    # Check if there is a custom out-punch time for the check-out date
-                    custom_out_punch_time = self.env['custom.out.punch.time'].search([
-                        ('date_from', '<=', record.check_out.date()),
-                        ('date_to', '>=', record.check_out.date()),
-                        ('company', '=', company_id)
-                    ], limit=1)
-
-                    if custom_out_punch_time:
-                        # Use the custom out-punch time
-                        out_punch_time = custom_out_punch_time.out_punch_time
-                        hours = int(out_punch_time)
-                        minutes = int((out_punch_time - hours) * 60)
-                        scheduled_end_time = record.check_out.replace(hour=hours, minute=minutes, second=0,
-                                                                      microsecond=0)
-
-                        # Calculate OT if `custom_check_out` exceeds scheduled end time
-                        if record.check_out > scheduled_end_time:
-                            ot_delta = record.check_out - scheduled_end_time
-                            ot_hours = ot_delta.total_seconds() / 3600.0  # Convert seconds to hours
-
-                            # Apply break time deduction ONLY for custom_out_punch_time
-                            # and when both company and employee are OT eligible
-                            if is_ot_eligible_company and is_employee_ot_eligible and ot_hours > 0:
-                                # Break time is from 18:00 to 18:30 (6:00 PM to 6:30 PM)
-                                # Create datetime objects for break start and end on the same day
-                                break_start = record.check_out.replace(hour=18, minute=0, second=0, microsecond=0)
-                                break_end = record.check_out.replace(hour=18, minute=30, second=0, microsecond=0)
-
-                                # OT period is from scheduled_end_time to actual check_out
-                                ot_start = scheduled_end_time
-                                ot_end = record.check_out
-
-                                # Calculate overlap between OT period and break time
-                                overlap_start = max(ot_start, break_start)
-                                overlap_end = min(ot_end, break_end)
-
-                                # If there is overlap, subtract break time from OT
-                                if overlap_start < overlap_end:
-                                    break_duration = (overlap_end - overlap_start).total_seconds() / 3600.0
-                                    ot_hours -= break_duration
-
-                                # Ensure OT hours don't go negative
-                                if ot_hours < 0:
-                                    ot_hours = 0
-                    else:
-                        # Get the employee's assigned shift within the date range
-                        assigned_shift = self.env['work.shift.assign'].search([
-                            ('employee_shift_id', '=', record.employee_id.id),
-                            ('date_from', '<=', record.check_in.date()),
-                            ('date_to', '>=', record.check_in.date())
-                        ], limit=1)
-
-                        if assigned_shift and assigned_shift.shift_name:
-                            # Use shift times if an assigned shift is found
-                            shift_start_time = assigned_shift.shift_name.shift_start_time
-                            shift_end_time = assigned_shift.shift_name.shift_end_time
-
-                            # Define the shift's start and end time based on check-in day
-                            day_start = record.check_in.replace(hour=0, minute=0, second=0, microsecond=0)
-                            scheduled_start_time = day_start + timedelta(hours=shift_start_time)
-                            scheduled_end_time = day_start + timedelta(hours=shift_end_time)
-
-                            # Calculate OT for shift assignment
-                            if record.check_out > scheduled_end_time:
-                                ot_delta = record.check_out - scheduled_end_time
-                                ot_hours = ot_delta.total_seconds() / 3600.0
-                        else:
-                            # Fallback to the employee's regular calendar if no shift is found
-                            contract = record.employee_id.contract_id
-                            if contract:
-                                weekend_days = self._get_weekend_days(contract)
-                                ot_hours = self._calculate_weekend_ot(record, check_out_day, weekend_days)
-                                if ot_hours:
-                                    record.ot_hour = ot_hours
-                                    continue  # Skip further calculations for weekends
-                            calendar = record.employee_id.resource_calendar_id
-                            if calendar:
-                                # Find the latest `hour_to` for the day of the week
-                                work_hours = calendar.attendance_ids.filtered(
-                                    lambda a: int(a.dayofweek) == check_out_day)
-                                if work_hours:
-                                    max_hour_to = max(work_hours.mapped('hour_to'))
-                                    day_start = record.check_out.replace(hour=0, minute=0, second=0, microsecond=0)
-                                    scheduled_end_time = day_start + timedelta(hours=max_hour_to)
-
-                                    # Calculate OT for regular calendar
-                                    if record.check_out > scheduled_end_time:
-                                        ot_delta = record.check_out - scheduled_end_time
-                                        ot_hours = ot_delta.total_seconds() / 3600.0
-                                else:
-                                    # If no work schedule is found for that day, consider the full duration as OT
-                                    total_duration = record.check_out - record.check_in
-                                    ot_hours = total_duration.total_seconds() / 3600.0
-                                    record.ot_hour = ot_hours
-                                    continue
-
-            # Handle special case for OT hours less than 1
-            if ot_hours < 1:
-                ot_hours = 0
-            else:
-                # Round OT hours to the nearest 0.5 increment
-                ot_hours = floor(ot_hours * 2) / 2
-            record.ot_hour = ot_hours
+            record.ot_hour = self._round_ot(ot_hours)
 
 
-            ####-----------END ------------###
+    #  HELPER FUNCTION
 
+    def _round_ot(self, ot):
+        if ot < 1:
+            return 0
+        return floor(ot * 2) / 2
 
-    #pervious code for roja time
+    # @api.depends('custom_check_out', 'employee_id.resource_calendar_id.attendance_ids', 'employee_id')
+    # def _compute_ot_hour(self):
+    #     for record in self:
+    #         ot_hours = 0
+    #
+    #         if record.check_out and record.employee_id:
+    #
+    #             public_holiday_ot = self._calculate_public_holiday_ot(record)
+    #             if public_holiday_ot:
+    #                 ot_hours += public_holiday_ot
+    #
+    #             else:
+    #                 check_out_day = record.check_out.weekday()
+    #                 company_id = record.employee_id.company_id.id
+    #
+    #                 company_name = record.employee_id.company_id.name or ''
+    #                 is_ot_eligible_company = any([
+    #                     'Bay Emporium Ltd.-Factory Unit (Worker)' in company_name,
+    #                     'Bay Emporium Ltd.-Factory Unit' in company_name
+    #                 ])
+    #
+    #                 is_employee_ot_eligible = record.employee_id.ot_eligible or False
+    #
+    #                 # ==========================
+    #                 # CUSTOM OUT PUNCH
+    #                 # ==========================
+    #                 custom_out_punch_time = self.env['custom.out.punch.time'].search([
+    #                     ('date_from', '<=', record.check_out.date()),
+    #                     ('date_to', '>=', record.check_out.date()),
+    #                     ('company', '=', company_id)
+    #                 ], limit=1)
+    #
+    #                 if custom_out_punch_time:
+    #
+    #                     out_punch_time = custom_out_punch_time.out_punch_time
+    #                     hours = int(out_punch_time)
+    #                     minutes = int((out_punch_time - hours) * 60)
+    #
+    #                     scheduled_end_time = record.check_out.replace(
+    #                         hour=hours, minute=minutes, second=0, microsecond=0
+    #                     )
+    #
+    #                     if record.check_out > scheduled_end_time:
+    #                         ot_delta = record.check_out - scheduled_end_time
+    #                         ot_hours = ot_delta.total_seconds() / 3600.0
+    #
+    #                         #  BREAK TIME DEDUCTION
+    #                         if is_ot_eligible_company and is_employee_ot_eligible and ot_hours > 0:
+    #                             break_start = record.check_out.replace(hour=18, minute=0, second=0, microsecond=0)
+    #                             break_end = record.check_out.replace(hour=18, minute=30, second=0, microsecond=0)
+    #
+    #                             overlap_start = max(scheduled_end_time, break_start)
+    #                             overlap_end = min(record.check_out, break_end)
+    #
+    #                             if overlap_start < overlap_end:
+    #                                 break_duration = (overlap_end - overlap_start).total_seconds() / 3600.0
+    #                                 ot_hours -= break_duration
+    #
+    #                             if ot_hours < 0:
+    #                                 ot_hours = 0
+    #
+    #                 else:
+    #                     # ==========================
+    #                     #  SHIFT ASSIGNMENT
+    #                     # ==========================
+    #                     assigned_shift = self.env['work.shift.assign'].search([
+    #                         ('employee_shift_id', '=', record.employee_id.id),
+    #                         ('date_from', '<=', record.check_in.date()),
+    #                         ('date_to', '>=', record.check_in.date())
+    #                     ], limit=1)
+    #
+    #                     if assigned_shift and assigned_shift.shift_name:
+    #
+    #                         shift_start_time = assigned_shift.shift_name.shift_start_time
+    #                         shift_end_time = assigned_shift.shift_name.shift_end_time
+    #
+    #                         day_start = record.check_in.replace(hour=0, minute=0, second=0, microsecond=0)
+    #
+    #                         scheduled_start_time = day_start + timedelta(hours=shift_start_time)
+    #                         scheduled_end_time = day_start + timedelta(hours=shift_end_time)
+    #
+    #                         # ==========================================
+    #                         #  FIX: NIGHT SHIFT HANDLE
+    #                         # ==========================================
+    #                         if shift_end_time <= shift_start_time:
+    #                             scheduled_end_time += timedelta(days=1)
+    #
+    #                         # ==========================================
+    #                         # OT CALCULATION
+    #                         # ==========================================
+    #                         if record.check_out > scheduled_end_time:
+    #                             ot_delta = record.check_out - scheduled_end_time
+    #                             ot_hours = ot_delta.total_seconds() / 3600.0
+    #
+    #                     else:
+    #                         # ==========================
+    #                         # WEEKEND
+    #                         # ==========================
+    #                         contract = record.employee_id.contract_id
+    #                         if contract:
+    #                             weekend_days = self._get_weekend_days(contract)
+    #                             ot_hours = self._calculate_weekend_ot(record, check_out_day, weekend_days)
+    #                             if ot_hours:
+    #                                 record.ot_hour = ot_hours
+    #                                 continue
+    #
+    #                         # ==========================
+    #                         #  CALENDAR
+    #                         # ==========================
+    #                         calendar = record.employee_id.resource_calendar_id
+    #                         if calendar:
+    #                             work_hours = calendar.attendance_ids.filtered(
+    #                                 lambda a: int(a.dayofweek) == check_out_day
+    #                             )
+    #
+    #                             if work_hours:
+    #                                 max_hour_to = max(work_hours.mapped('hour_to'))
+    #
+    #                                 day_start = record.check_out.replace(
+    #                                     hour=0, minute=0, second=0, microsecond=0
+    #                                 )
+    #                                 scheduled_end_time = day_start + timedelta(hours=max_hour_to)
+    #
+    #                                 if record.check_out > scheduled_end_time:
+    #                                     ot_delta = record.check_out - scheduled_end_time
+    #                                     ot_hours = ot_delta.total_seconds() / 3600.0
+    #                             else:
+    #                                 total_duration = record.check_out - record.check_in
+    #                                 ot_hours = total_duration.total_seconds() / 3600.0
+    #                                 record.ot_hour = ot_hours
+    #                                 continue
+    #
+    #         if ot_hours < 1:
+    #             ot_hours = 0
+    #         else:
+    #             ot_hours = floor(ot_hours * 2) / 2
+    #
+    #         record.ot_hour = ot_hours
+
+    # @api.depends('custom_check_out', 'employee_id.resource_calendar_id.attendance_ids', 'employee_id')
+    # def _compute_ot_hour(self):
+    #     for record in self:
+    #         ot_hours = 0
+    #         if record.check_out and record.employee_id:
+    #             public_holiday_ot = self._calculate_public_holiday_ot(record)
+    #             if public_holiday_ot:
+    #                 ot_hours += public_holiday_ot  # Add public holiday OT
+    #             else:
+    #                 check_out_day = record.check_out.weekday()
+    #                 company_id = record.employee_id.company_id.id
+    #
+    #                 # Check if employee is OT eligible based on company and employee's ot_eligible field
+    #                 company_name = record.employee_id.company_id.name or ''
+    #                 is_ot_eligible_company = any([
+    #                     'Bay Emporium Ltd.-Factory Unit (Worker)' in company_name,
+    #                     'Bay Emporium Ltd.-Factory Unit' in company_name
+    #                 ])
+    #
+    #                 # Check if employee has ot_eligible = True
+    #                 is_employee_ot_eligible = record.employee_id.ot_eligible or False
+    #
+    #                 # Check if there is a custom out-punch time for the check-out date
+    #                 custom_out_punch_time = self.env['custom.out.punch.time'].search([
+    #                     ('date_from', '<=', record.check_out.date()),
+    #                     ('date_to', '>=', record.check_out.date()),
+    #                     ('company', '=', company_id)
+    #                 ], limit=1)
+    #
+    #                 if custom_out_punch_time:
+    #                     # Use the custom out-punch time
+    #                     out_punch_time = custom_out_punch_time.out_punch_time
+    #                     hours = int(out_punch_time)
+    #                     minutes = int((out_punch_time - hours) * 60)
+    #                     scheduled_end_time = record.check_out.replace(hour=hours, minute=minutes, second=0,
+    #                                                                   microsecond=0)
+    #
+    #                     # Calculate OT if `custom_check_out` exceeds scheduled end time
+    #                     if record.check_out > scheduled_end_time:
+    #                         ot_delta = record.check_out - scheduled_end_time
+    #                         ot_hours = ot_delta.total_seconds() / 3600.0  # Convert seconds to hours
+    #
+    #                         # Apply break time deduction ONLY for custom_out_punch_time
+    #                         # and when both company and employee are OT eligible
+    #                         if is_ot_eligible_company and is_employee_ot_eligible and ot_hours > 0:
+    #                             # Break time is from 18:00 to 18:30 (6:00 PM to 6:30 PM)
+    #                             # Create datetime objects for break start and end on the same day
+    #                             break_start = record.check_out.replace(hour=18, minute=0, second=0, microsecond=0)
+    #                             break_end = record.check_out.replace(hour=18, minute=30, second=0, microsecond=0)
+    #
+    #                             # OT period is from scheduled_end_time to actual check_out
+    #                             ot_start = scheduled_end_time
+    #                             ot_end = record.check_out
+    #
+    #                             # Calculate overlap between OT period and break time
+    #                             overlap_start = max(ot_start, break_start)
+    #                             overlap_end = min(ot_end, break_end)
+    #
+    #                             # If there is overlap, subtract break time from OT
+    #                             if overlap_start < overlap_end:
+    #                                 break_duration = (overlap_end - overlap_start).total_seconds() / 3600.0
+    #                                 ot_hours -= break_duration
+    #
+    #                             # Ensure OT hours don't go negative
+    #                             if ot_hours < 0:
+    #                                 ot_hours = 0
+    #                 else:
+    #                     # Get the employee's assigned shift within the date range
+    #                     assigned_shift = self.env['work.shift.assign'].search([
+    #                         ('employee_shift_id', '=', record.employee_id.id),
+    #                         ('date_from', '<=', record.check_in.date()),
+    #                         ('date_to', '>=', record.check_in.date())
+    #                     ], limit=1)
+    #
+    #                     if assigned_shift and assigned_shift.shift_name:
+    #                         # Use shift times if an assigned shift is found
+    #                         shift_start_time = assigned_shift.shift_name.shift_start_time
+    #                         shift_end_time = assigned_shift.shift_name.shift_end_time
+    #
+    #                         # Define the shift's start and end time based on check-in day
+    #                         day_start = record.check_in.replace(hour=0, minute=0, second=0, microsecond=0)
+    #                         scheduled_start_time = day_start + timedelta(hours=shift_start_time)
+    #                         scheduled_end_time = day_start + timedelta(hours=shift_end_time)
+    #
+    #                         # Calculate OT for shift assignment
+    #                         if record.check_out > scheduled_end_time:
+    #                             ot_delta = record.check_out - scheduled_end_time
+    #                             ot_hours = ot_delta.total_seconds() / 3600.0
+    #                     else:
+    #                         # Fallback to the employee's regular calendar if no shift is found
+    #                         contract = record.employee_id.contract_id
+    #                         if contract:
+    #                             weekend_days = self._get_weekend_days(contract)
+    #                             ot_hours = self._calculate_weekend_ot(record, check_out_day, weekend_days)
+    #                             if ot_hours:
+    #                                 record.ot_hour = ot_hours
+    #                                 continue  # Skip further calculations for weekends
+    #                         calendar = record.employee_id.resource_calendar_id
+    #                         if calendar:
+    #                             # Find the latest `hour_to` for the day of the week
+    #                             work_hours = calendar.attendance_ids.filtered(
+    #                                 lambda a: int(a.dayofweek) == check_out_day)
+    #                             if work_hours:
+    #                                 max_hour_to = max(work_hours.mapped('hour_to'))
+    #                                 day_start = record.check_out.replace(hour=0, minute=0, second=0, microsecond=0)
+    #                                 scheduled_end_time = day_start + timedelta(hours=max_hour_to)
+    #
+    #                                 # Calculate OT for regular calendar
+    #                                 if record.check_out > scheduled_end_time:
+    #                                     ot_delta = record.check_out - scheduled_end_time
+    #                                     ot_hours = ot_delta.total_seconds() / 3600.0
+    #                             else:
+    #                                 # If no work schedule is found for that day, consider the full duration as OT
+    #                                 total_duration = record.check_out - record.check_in
+    #                                 ot_hours = total_duration.total_seconds() / 3600.0
+    #                                 record.ot_hour = ot_hours
+    #                                 continue
+    #
+    #         # Handle special case for OT hours less than 1
+    #         if ot_hours < 1:
+    #             ot_hours = 0
+    #         else:
+    #             # Round OT hours to the nearest 0.5 increment
+    #             ot_hours = floor(ot_hours * 2) / 2
+    #         record.ot_hour = ot_hours
+    #
+    #
+    #         ####-----------END ------------###
+
+    # pervious code for roja time
     # @api.depends('custom_check_out', 'employee_id.resource_calendar_id.attendance_ids', 'employee_id')
     # def _compute_ot_hour(self):
     #     for record in self:
@@ -508,16 +771,15 @@ class HrAttendance(models.Model):
     #                             rec.late_check_in = 0
     #                     if rec.emp_status == 'lieu':
     #                         rec.late_check_in = 0
-                        # t1 = timedelta(hours=custom_check_in_time.hour, minutes=custom_check_in_time.minute)
-                        # t2 = timedelta(hours=start_time.hour, minutes=start_time.minute)
-                        # if custom_check_in_time > start_time:
-                        #     late_duration = t1 - t2
-                        #     rec.late_check_in = late_duration.total_seconds() / 60
-                        # if rec.emp_status == 'lieu':
-                        #     rec.late_check_in = 0
+    # t1 = timedelta(hours=custom_check_in_time.hour, minutes=custom_check_in_time.minute)
+    # t2 = timedelta(hours=start_time.hour, minutes=start_time.minute)
+    # if custom_check_in_time > start_time:
+    #     late_duration = t1 - t2
+    #     rec.late_check_in = late_duration.total_seconds() / 60
+    # if rec.emp_status == 'lieu':
+    #     rec.late_check_in = 0
 
-
-    #commented for normal time
+    # commented for normal time
     ## new update code for all time time
 
     @api.depends('check_in', 'emp_status')
@@ -1125,8 +1387,6 @@ class HrAttendance(models.Model):
     #                 late_duration = t1 - t2
     #                 rec.late_check_in = late_duration.total_seconds() / 60
 
-
-
     # @api.depends('check_in', 'emp_status')
     # def get_late_minutes(self):
     #     for rec in self:
@@ -1178,7 +1438,6 @@ class HrAttendance(models.Model):
     #
     #                     if rec.emp_status == 'lieu':
     #                         rec.late_check_in = 0
-
 
     # testing purpose will test
     # @api.depends('check_in', 'emp_status')
@@ -1253,7 +1512,7 @@ class HrAttendance(models.Model):
     #                             final = t1 - t2
     #                             print("final", final)
     #                             rec.late_check_in = final.total_seconds() / 60
-        ###pervious code
+    ###pervious code
     # def update_filtered_ot_hours(self, company_id=None, date_from=None, date_to=None,ot_hour=None):
     #     domain = []
     #     # Add company filter

@@ -24,6 +24,10 @@
                     <div class="o_row">
                         <field name="advance" nolabel="1"/>
                     </div>
+                    <label for="stamp_deduct" string="Stamp Deduct"/>
+                    <div class="o_row">
+                        <field name="stamp_deduct" nolabel="1"/>
+                    </div>
                 </group>
             </xpath>
             <xpath expr="//group[@name='salary_and_advantages']" position="inside">
@@ -73,7 +77,8 @@
                 </group>
             </xpath>
             <xpath expr="//page[@name='information']" position="after">
-                <page string="Cost Center Allocation" name="cost_center_allocation" attrs="{'invisible': [('salary_split', '=', False)]}">
+                <page string="Cost Center Allocation" name="cost_center_allocation"
+                      attrs="{'invisible': [('salary_split', '=', False)]}">
                     <field name="cost_center_split_ids">
                         <tree string="Cost Center Splits" editable="bottom">
                             <field name="company" options="{'no_create': True}"/>

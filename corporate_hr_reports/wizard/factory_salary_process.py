@@ -631,10 +631,10 @@ class FactorySalarySheetReports(models.TransientModel):
             worksheet2.write(4, col, header, header_format2)
         # Define the headers for the table.
         headers = [
-            "SL", "Id", "Name", "Designation", "Join Date", "Payable days",
+            "SL", "Id", "Name", "Designation","Grade","Section","Line", "Join Date","Payable days","CL","SL","EL",
             "Basic", "H Rent", "Medical", "Conveyance", "Food Allow", "Gross", "Attend Bonus", "Total Gross",
             "Absent/Late", "Attend salary", "Inc Arrear", "OT Rate", "OT Hour", "OT", "Allowance", "Salary Pay",
-            "Advance", "TDS", "Lunch Cont.", "Total Deduct", "Net Pay", "Remarks"
+            "Advance", "TDS", "Lunch Cont.", "Stamp Deduct","Total Deduct", "Net Pay", "Remarks"
         ]
         # Create a cell format for center-aligning text.
         header_format = workbook.add_format({'align': 'center', 'valign': 'vcenter'})
@@ -647,6 +647,8 @@ class FactorySalarySheetReports(models.TransientModel):
         right_align_format.set_font_size(9)
         report_title = workbook.add_format({'align': 'center', 'valign': 'vcenter', 'bold': True})
         num_columns = len(headers)
+
+        print("<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>",num_columns)
         signature_format = xlwt.easyxf('font:height 200;align: horiz center; font:bold 1')
         signature_format.alignment.vert = xlwt.Alignment.VERT_BOTTOM
         # Write the headers to the Excel worksheet.
@@ -676,13 +678,20 @@ class FactorySalarySheetReports(models.TransientModel):
         worksheet.merge_range('B4:B5', 'ID', center_align_format)
         worksheet.merge_range('C4:C5', 'Name', center_align_format)
         worksheet.merge_range('D4:D5', 'Designation', center_align_format)
-        worksheet.merge_range('E4:E5', 'Join Date', center_align_format)
-        worksheet.merge_range('F4:F5', 'Payable days', center_align_format)
-        worksheet.merge_range('G4:U4', 'Payable', center_align_format)
-        worksheet.merge_range('V4:V5', 'Salary Pay', center_align_format)
-        worksheet.merge_range('W4:Z4', 'Deduction', center_align_format)
-        worksheet.merge_range('AA4:AA5', 'Net Pay', center_align_format)
-        worksheet.merge_range('AB4:AB5', 'Remarks', center_align_format)
+        worksheet.merge_range('E4:E5', 'Grade', center_align_format)
+        worksheet.merge_range('F4:F5', 'Section', center_align_format)
+        worksheet.merge_range('G4:G5', 'Line', center_align_format)
+        worksheet.merge_range('H4:H5', 'Join Date', center_align_format)
+        worksheet.merge_range('I4:I5', 'Payable days', center_align_format)
+        worksheet.merge_range('J4:J5', 'CL', center_align_format)
+        worksheet.merge_range('K4:K5', 'SL', center_align_format)
+        worksheet.merge_range('L4:L5', 'EL', center_align_format)
+        worksheet.merge_range('M4:AA4', 'Payable', center_align_format)
+        worksheet.merge_range('AB4:AB5', 'Salary Pay', center_align_format)
+        worksheet.merge_range('AC4:AG4', 'Deduction', center_align_format)
+        # worksheet.merge_range('AC4:AC4', 'Stamp Deduct', center_align_format)
+        worksheet.merge_range('AH4:AH5', 'Net Pay', center_align_format)
+        worksheet.merge_range('AI4:AI5', 'Remarks', center_align_format)
         active_employee = self.env['hr.employee'].search([('contract_ids.state', '=', 'open'),
                                                           ('contract_ids.cost_center', '=', self.company.id)
                                                           ])
@@ -730,6 +739,7 @@ class FactorySalarySheetReports(models.TransientModel):
         grand_tds = 0
         grand_lunch = 0
         grand_latededuct = 0
+        grand_stamp_deduction = 0
         grand_deduction = 0
         department_data_list = []
         for department in sorted_departments:
@@ -773,12 +783,18 @@ class FactorySalarySheetReports(models.TransientModel):
                     payable_days = attendance_detail.payable_days
                     absent_days = attendance_detail.absent_days
                     total_leave_days = attendance_detail.total_leave_days
+                    total_casual_leave = attendance_detail.casual_leave_hour/9
+                    total_sick_leave = attendance_detail.medical_leave_hour/9
+                    total_earn_leave = 0
                     total_late_days = attendance_detail.late_days
                     total_public_holiday = attendance_detail.festival_days
                     weekend_days = attendance_detail.weekend
                     total_present = attendance_detail.total_working_day
                 else:
                     payable_days = 0
+                    total_casual_leave = 0
+                    total_sick_leave = 0
+                    total_earn_leave = 0
                     absent_days = 0
                     total_leave_days = 0
                     total_late_days = 0
@@ -791,6 +807,9 @@ class FactorySalarySheetReports(models.TransientModel):
                 payroll_component = self.get_payroll_components(employee)
                 employee_name = employee.name
                 job_grade = employee.job_grade.id
+                employee_grade = employee.job_grade.name
+                employee_section_id = employee.section_id.name
+                employee_line_id = employee.line_id.name
                 employee_id = employee.employee_id_serial or False
                 join_date = employee.initial_employment_date
                 if employee.initial_employment_date:
@@ -887,48 +906,62 @@ class FactorySalarySheetReports(models.TransientModel):
                 # absent_deduction = round(absent_late_days * daily_salary)
                 salary_pay = round(total_gross + arrear[0] + arrear_ot + arrear_other[0] + allowance - absent_deduction)
                 tds_deduction = employee.contract_id.tds_amount,
+                stamp_deduct = employee.contract_id.stamp_deduct,
                 other_deduction = 0
                 lunch_deduction = self.get_employee_meal_cost(employee_id, self.date_from, self.date_to)
-                # lunch_deduction = employee.contract_id.meal_amount,
-                total_deduction = lunch_deduction + tds_deduction[0] + other_deduction + advance_deduction[0]
+                # lunch_deduction =
+                total_deduction = lunch_deduction + tds_deduction[0] + other_deduction + advance_deduction[0] + stamp_deduct[0]
                 net_salary = round(max(salary_pay - total_deduction, 0))
                 # Populate data in the worksheet row for the current employee.
                 worksheet.write(row, 0, row - 4, center_align_format)  # Serial Number
                 worksheet.write(row, 1, employee_id, center_align_format)  # Employee Id
                 worksheet.write(row, 2, employee_name, left_align_format)  # Employee Name
                 worksheet.write(row, 3, designation, left_align_format)  # Designation
-                worksheet.write(row, 4, join_date_formatted, center_align_format)  # Join Date
+                worksheet.write(row, 4, employee_grade, left_align_format)  # Designation
+                worksheet.write(row, 5, employee_section_id, left_align_format)  # Designation
+                worksheet.write(row, 6, employee_line_id, left_align_format)  # Designation
+                worksheet.write(row, 7, join_date_formatted, center_align_format)  # Join Date
+                worksheet.write(row, 8, "{:.2f}".format(payable_days), center_align_format)  # earned_day
+                worksheet.write(row, 9, total_casual_leave, center_align_format)  # Join Date
+                worksheet.write(row, 10, total_sick_leave, center_align_format)  # Join Date
+                worksheet.write(row, 11,total_earn_leave, center_align_format)  # Join Date
                 # worksheet.write(row, 5, total_payable_days, center_align_format)  # earned_day
-                worksheet.write(row, 5, "{:.2f}".format(payable_days), center_align_format)  # earned_day
-                worksheet.write(row, 6, basic_salary, center_align_format)  # basic_salary
-                worksheet.write(row, 7, house_rent, center_align_format)  # house rent
-                worksheet.write(row, 8, medical, center_align_format)  # medical
-                worksheet.write(row, 9, transport_allowance, center_align_format)  # conveyance
-                worksheet.write(row, 10, food_allow, center_align_format)  # conveyance
-                worksheet.write(row, 11, gross[0], center_align_format)  # GROSS
-                worksheet.write(row, 12, attendance_bonus, center_align_format)
-                worksheet.write(row, 13, total_gross, center_align_format)
-                worksheet.write(row, 14, absent_deduction, center_align_format)  # total_absent
-                worksheet.write(row, 15, attendance_salary[0], center_align_format)  # total_income
-                worksheet.write(row, 16, arrear[0], center_align_format)  # increment arrear
-                worksheet.write(row, 17, ot_hour_rate, center_align_format)
-                worksheet.write(row, 18, arrear_ot_hour, center_align_format)
-                worksheet.write(row, 19, arrear_ot + arrear_other[0], center_align_format)
-                worksheet.write(row, 20, allowance, center_align_format)  # increment arrear
-                worksheet.write(row, 21, salary_pay, center_align_format)  # increment arrear
-                worksheet.write(row, 22, advance_deduction[0], center_align_format)  # advance_deduction
-                worksheet.write(row, 23, tds_deduction[0], center_align_format)  # stamp_deduction
-                worksheet.write(row, 24, lunch_deduction, center_align_format)  # other_deduction
+                worksheet.write(row, 12, basic_salary, center_align_format)  # basic_salary
+                worksheet.write(row, 13, house_rent, center_align_format)  # house rent
+                worksheet.write(row, 14, medical, center_align_format)  # medical
+                worksheet.write(row, 15, transport_allowance, center_align_format)  # conveyance
+                worksheet.write(row, 16, food_allow, center_align_format)  # conveyance
+                worksheet.write(row, 17, gross[0], center_align_format)  # GROSS
+                worksheet.write(row, 18, attendance_bonus, center_align_format)
+                worksheet.write(row, 19, total_gross, center_align_format)
+                worksheet.write(row, 20, absent_deduction, center_align_format)  # total_absent
+                worksheet.write(row, 21, attendance_salary[0], center_align_format)  # total_income
+                worksheet.write(row, 22, arrear[0], center_align_format)  # increment arrear
+                worksheet.write(row, 23, ot_hour_rate, center_align_format)
+                worksheet.write(row, 24, arrear_ot_hour, center_align_format)
+                worksheet.write(row, 25, arrear_ot + arrear_other[0], center_align_format)
+                worksheet.write(row, 26, allowance, center_align_format)  # increment arrear
+                worksheet.write(row, 27, salary_pay, center_align_format)  # increment arrear
+                worksheet.write(row, 28, advance_deduction[0], center_align_format)  # advance_deduction
+                worksheet.write(row, 29, tds_deduction[0], center_align_format)  # stamp_deduction
+                worksheet.write(row, 30, lunch_deduction, center_align_format)  # other_deduction
                 # worksheet.write(row, 20, late_deduction_salary, center_align_format)  # other_deduction
-                worksheet.write(row, 25, total_deduction, center_align_format)  # total_deduction
-                worksheet.write(row, 26, net_salary, center_align_format)  # actual_earn_balance
-                worksheet.write(row, 27, "          ", center_align_format)  # Signature
+                worksheet.write(row, 31, stamp_deduct[0], center_align_format)  # stamp_deduct
+                worksheet.write(row, 32, total_deduction, center_align_format)  # total_deduction
+                worksheet.write(row, 33, net_salary, center_align_format)  # actual_earn_balance
+                worksheet.write(row, 34, "          ", center_align_format)  # Signature
                 # Populate other data for this employee, such as income details.
                 emp_data = {
                     "name": employee,
                     "designation": designation,
                     "job_grade": job_grade,
+                    "employee_grade": employee_grade,
+                    "employee_section_id": employee_section_id,
+                    "employee_line_id": employee_line_id,
                     "join_date": join_date_formatted,
+                    "total_casual_leave": total_casual_leave,
+                    "total_sick_leave": total_sick_leave,
+                    "total_earn_leave": total_earn_leave,
                     "payable_days": round(payable_days, 2),
                     "basic_salary": basic_salary,
                     "house_rent": house_rent,
@@ -949,6 +982,7 @@ class FactorySalarySheetReports(models.TransientModel):
                     "advance": advance_deduction[0],
                     "tds": tds_deduction[0],
                     "lunch_contribution": lunch_deduction,
+                    "stamp_deduct": stamp_deduct,
                     "total_deduction": total_deduction,
                     "consolidated": net_salary,
                     "salary_month": self.date_from,
@@ -1007,48 +1041,52 @@ class FactorySalarySheetReports(models.TransientModel):
             sub_total_department = f"Sub-Total {department_name}"
             worksheet.write(row, 0, row - 4, center_align_format)  # Serial Number
             # department name row
-            worksheet.merge_range(row, 1, row, num_columns - 22, sub_total_department)
+            worksheet.merge_range(row, 1, row, num_columns - 23, sub_total_department)
             # ============ Write the department wise sum for each item =========================
-            worksheet.write(row, num_columns - 22, total_basic_of_department, right_align_format)
+            worksheet.write(row, num_columns - 23, total_basic_of_department, right_align_format)
             grand_basic += total_basic_of_department
-            worksheet.write(row, num_columns - 21, total_hrent_of_department, right_align_format)
+            worksheet.write(row, num_columns - 22, total_hrent_of_department, right_align_format)
             grand_hrent += total_hrent_of_department
-            worksheet.write(row, num_columns - 20, total_medical_of_department, right_align_format)
+            worksheet.write(row, num_columns - 21, total_medical_of_department, right_align_format)
             grand_medical += total_medical_of_department
-            worksheet.write(row, num_columns - 19, total_transport_of_department, right_align_format)
+            worksheet.write(row, num_columns - 20, total_transport_of_department, right_align_format)
             grand_transport += total_transport_of_department
-            worksheet.write(row, num_columns - 18, total_food_allow_of_department, right_align_format)
+            worksheet.write(row, num_columns - 19, total_food_allow_of_department, right_align_format)
             grand_food_allow += total_food_allow_of_department
-            worksheet.write(row, num_columns - 17, total_gross_of_department, right_align_format)
+            worksheet.write(row, num_columns - 18, total_gross_of_department, right_align_format)
             grand_gross += total_gross_of_department
-            worksheet.write(row, num_columns - 16, total_attendance_bonus_of_department, right_align_format)
+            worksheet.write(row, num_columns - 17, total_attendance_bonus_of_department, right_align_format)
             grand_attendance_bonus += total_attendance_bonus_of_department
-            worksheet.write(row, num_columns - 15, total_total_gross_of_department, right_align_format)
+            worksheet.write(row, num_columns - 16, total_total_gross_of_department, right_align_format)
             grand_total_gross += total_total_gross_of_department
-            worksheet.write(row, num_columns - 14, total_absent_of_department, right_align_format)
+            worksheet.write(row, num_columns - 15, total_absent_of_department, right_align_format)
             grand_absent += total_absent_of_department
-            worksheet.write(row, num_columns - 13, total_attendance_salary_of_department, right_align_format)
+            worksheet.write(row, num_columns - 14, total_attendance_salary_of_department, right_align_format)
             grand_attendance_salary += total_attendance_salary_of_department
-            worksheet.write(row, num_columns - 12, total_inc_arrear_of_department, right_align_format)
+            worksheet.write(row, num_columns - 13, total_inc_arrear_of_department, right_align_format)
             grand_inc_arrear += total_inc_arrear_of_department
-            worksheet.write(row, num_columns - 9, total_ot_of_department, right_align_format)
+            worksheet.write(row, num_columns - 10, total_ot_of_department, right_align_format)
             grand_ot += total_ot_of_department
-            worksheet.write(row, num_columns - 8, total_allowance_of_department, right_align_format)
+            worksheet.write(row, num_columns - 9, total_allowance_of_department, right_align_format)
             grand_allowance += total_allowance_of_department
-            worksheet.write(row, num_columns - 7, total_salarypay_of_department, right_align_format)
+            worksheet.write(row, num_columns - 8, total_salarypay_of_department, right_align_format)
             grand_salarypay += total_salarypay_of_department
-            worksheet.write(row, num_columns - 6, total_advance_of_department, right_align_format)
+            worksheet.write(row, num_columns - 7, total_advance_of_department, right_align_format)
             grand_advance += total_advance_of_department
-            worksheet.write(row, num_columns - 5, total_tds_of_department, right_align_format)
+            worksheet.write(row, num_columns - 6, total_tds_of_department, right_align_format)
             grand_tds += total_tds_of_department
-            worksheet.write(row, num_columns - 4, total_lunch_of_department, right_align_format)
+            worksheet.write(row, num_columns - 5, total_lunch_of_department, right_align_format)
             grand_lunch += total_lunch_of_department
             # worksheet.write(row, num_columns - 4, total_latededuct_of_department, right_align_format)
             # grand_latededuct += total_latededuct_of_department
+            worksheet.write(row, num_columns - 4, total_deduction_of_department, right_align_format)
+            grand_stamp_deduction += total_deduction_of_department
             worksheet.write(row, num_columns - 3, total_deduction_of_department, right_align_format)
             grand_deduction += total_deduction_of_department
             worksheet.write(row, num_columns - 2, department_consolidated_sum, right_align_format)
             grand_consolidated_sum += department_consolidated_sum
+
+
         row += 1
         print("data list -------------------", department_data_list)
         # signature start
@@ -1078,7 +1116,7 @@ class FactorySalarySheetReports(models.TransientModel):
         worksheet.write(row, num_columns - 6, grand_advance, right_align_format)
         worksheet.write(row, num_columns - 5, grand_tds, right_align_format)
         worksheet.write(row, num_columns - 4, grand_lunch, right_align_format)
-        # worksheet.write(row, num_columns - 4, grand_latededuct, right_align_format)
+        worksheet.write(row, num_columns - 4, grand_stamp_deduction, right_align_format)
         worksheet.write(row, num_columns - 3, grand_deduction, right_align_format)
         worksheet.write(row, num_columns - 2, grand_consolidated_sum, right_align_format)
         # Iterate through department_data_list and write data to the second sheet=============.

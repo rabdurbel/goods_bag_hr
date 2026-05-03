@@ -26,6 +26,7 @@ class HrContractInherit(models.Model):
     salary_split = fields.Boolean(string="Salary Split", default=False, tracking=True,)
     cost_center_split_ids = fields.One2many('multiple.cost.center', 'cost_center_split_id', string="cost_center_split_ids")
     meal_canteen_id = fields.Many2one('canteen.canteen', string="Meal Canteen")
+    stamp_deduct = fields.Float(string="Stamp Deduct",tracking=True,)
 
     # @api.model
     # def check_state_permission(self, new_state):
